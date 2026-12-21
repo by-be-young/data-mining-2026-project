@@ -111,7 +111,7 @@ def experiment(out):
                                          min_samples_leaf=50, random_state=42)
     pred["Boost"] = last + tree.fit(flat[:n], delta).predict(flat)
     for s in seeds:
-        mlp = MLPRegressor((32,), max_iter=35, random_state=s, shuffle=False, alpha=.1)
+        mlp = MLPRegressor(hidden_layer_sizes=(32,), max_iter=35, random_state=s, shuffle=False, alpha=.1)
         pred[f"MLP{s}"] = last + mlp.fit(flat[:n], delta).predict(flat)
         pred[f"CNN{s}"] = last + cnn(x, delta, s)
     for name in ["MLP", "CNN"]:
