@@ -1,0 +1,24 @@
+name: e3_dinov2_overcluster18_ward_merge
+description: 'E3 over-cluster (KMeans K=18) + Ward hierarchical merge of centroids to K=6 on L2-normalized DINOv2 ViT-B/14 features'
+feature: dinov2_vitb14
+preprocess:
+- l2
+clustering: kmeans_overcluster_merge
+clustering_params:
+  k_over: 18
+  n_init: 20
+  max_iter: 300
+n_clusters: 6
+seeds:
+- 0
+- 1
+- 2
+- 3
+- 4
+- 5
+- 6
+- 7
+- 8
+- 9
+silhouette_metric: cosine
+notes: "Unsupervised: labels (cluster_labels.json) are only used for evaluation after clustering."

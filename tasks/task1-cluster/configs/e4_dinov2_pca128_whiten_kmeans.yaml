@@ -1,0 +1,25 @@
+name: e4_dinov2_pca128_whiten_kmeans
+description: 'E4 ablation: DINOv2 ViT-B/14 L2 -> PCA(128, whitened) -> KMeans'
+feature: dinov2_vitb14
+preprocess:
+- l2
+- pca_whiten: 128
+clustering: kmeans
+clustering_params:
+  n_init: 20
+  max_iter: 300
+n_clusters: 6
+seeds:
+- 0
+- 1
+- 2
+- 3
+- 4
+- 5
+- 6
+- 7
+- 8
+- 9
+silhouette_metric: cosine
+notes: 'Unsupervised: labels (cluster_labels.json) are only used for evaluation after
+  clustering.'

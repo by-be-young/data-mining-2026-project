@@ -1,0 +1,26 @@
+name: e1_handcrafted_kmeans
+description: 'E1 classical feature: concat[colorhist, hog, lbp, glcm, gabor] (1690-d)
+  -> standardize -> L2 -> KMeans'
+feature: handcrafted
+preprocess:
+- standardize
+- l2
+clustering: kmeans
+clustering_params:
+  n_init: 20
+  max_iter: 300
+n_clusters: 6
+seeds:
+- 0
+- 1
+- 2
+- 3
+- 4
+- 5
+- 6
+- 7
+- 8
+- 9
+silhouette_metric: cosine
+notes: 'Unsupervised: labels (cluster_labels.json) are only used for evaluation after
+  clustering.'

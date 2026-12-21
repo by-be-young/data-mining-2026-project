@@ -1,0 +1,95 @@
+{
+  "exp_id": "20261221-2050_e1_gabor_kmeans",
+  "name": "e1_gabor_kmeans",
+  "description": "E1 classical feature: Gabor filter bank (3 wavelengths x 8 orientations) response mean/std (48-d) + KMeans",
+  "run": {
+    "config_path": "D:\\01-项目\\data-mining-2026-project\\tasks\\task1-cluster\\configs\\e1_gabor_kmeans.yaml",
+    "command": "python -m src.run --config D:\\01-项目\\data-mining-2026-project\\tasks\\task1-cluster\\configs\\e1_gabor_kmeans.yaml",
+    "created_at": "2026-12-21T20:50:16+08:00",
+    "git_commit": "0663a02be20bcabddbf3a19d3df4857de14b2b0a"
+  },
+  "experiment": {
+    "name": "e1_gabor_kmeans",
+    "description": "E1 classical feature: Gabor filter bank (3 wavelengths x 8 orientations) response mean/std (48-d) + KMeans",
+    "feature": "gabor",
+    "preprocess": [
+      "standardize",
+      "l2"
+    ],
+    "clustering": "kmeans",
+    "clustering_params": {
+      "n_init": 20,
+      "max_iter": 300
+    },
+    "n_clusters": 6,
+    "seeds": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9
+    ],
+    "silhouette_metric": "cosine",
+    "notes": "Unsupervised: labels (cluster_labels.json) are only used for evaluation after clustering."
+  },
+  "resolved": {
+    "feature_blocks": [
+      {
+        "feature": "gabor",
+        "input_size": 224,
+        "dim": 48,
+        "extract_sec": 11.4,
+        "cache_key": "gabor",
+        "n_samples": 600
+      }
+    ],
+    "feature_dim_clustered": 48,
+    "n_clusters": 6,
+    "seeds": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9
+    ],
+    "deterministic": false,
+    "silhouette_metric": "cosine",
+    "clustering_params": {
+      "n_init": 20,
+      "max_iter": 300
+    }
+  },
+  "environment": {
+    "python": "3.13.9",
+    "platform": "Windows-11-10.0.26300-SP0",
+    "numpy": "2.5.5",
+    "scipy": "1.18.1",
+    "scikit-learn": "1.10.0",
+    "pillow": "13.0.0",
+    "opencv": "5.1.0",
+    "scikit-image": "0.26.0",
+    "torch": "2.16.0+cpu",
+    "torchvision": "0.29.2+cpu",
+    "timm": "1.0.32",
+    "umap-learn": "0.6.1",
+    "matplotlib": "3.11.2",
+    "cuda_available": false,
+    "device": "cpu"
+  },
+  "timing_sec": {
+    "feature": 0.0,
+    "preprocess": 0.0,
+    "clustering": 0.84,
+    "total": 1.13
+  }
+}

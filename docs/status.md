@@ -9,19 +9,19 @@
 | 模块 | Owner | 状态 | 当前分支 | 最新 exp_id | 关键结果 | 下一步 | 阻塞 |
 |---|---|---|---|---|---|---|---|
 | 仓库与文档 | 吴昌骏 | DONE | `main` | — | 私有仓库 + 文档体系 + 报告模板已就绪；两人信息已补全；拓展一已选定（ADR-0003） | 两人 clone 并准备数据 | 无 |
-| 任务 1 图像聚类 | 吴昌骏 | TODO | `task1-cluster` | — | — | 解压数据，跑通 E0 基线（RGB/PCA + KMeans） | 无 |
+| 任务 1 图像聚类 | 吴昌骏 | IN_REVIEW | `task1-cluster` | `20261221-2050_e2_dinov2_vitb14_kmeans` | E0–E4 共 31 个配置全部完成（干净提交 `0663a02`）：主方案 DINOv2 ViT-B/14（L2）+ KMeans 10 seeds ACC/NMI/ARI 1.0000、Silhouette 0.9088、stability 1.0；PCA64 变体 `20261221-2051_e4_dinov2_pca64_l2_kmeans` Silhouette 0.9328；PCA 白化崩溃（ACC 0.43–0.62）、GLCM 0.9267 为唯一未满分 | PR 待林绍宁交叉复核 | 无 |
 | 任务 2 图像异常检测 | 吴昌骏 | TODO | `task2-image-anomaly` | — | — | 解压数据，跑通 E0/E1 基线（单类） | 无 |
 | 任务 3 时序预测 | 林绍宁 | TODO | `task3-weather-forecast` | — | — | 清洗 `-9999`/时间戳异常，切窗口，跑 E0（持续性 + Ridge） | 无 |
 | 任务 4 无监督疾病判断 | 林绍宁 | TODO | `task4-thyroid` | — | — | 跑 E0（Mahalanobis）与 E1（One-Class SVM） | 无 |
 | 拓展一 跨模态异常检测 | 林绍宁（若启动） | DEFERRED | `ext-cross-modal`（若启动） | — | 已选定拓展一，暂不做，有余力再做（ADR-0003） | 待必做主结果与报告核心完成且有余力 | 无 |
-| 报告 | 吴昌骏（整合） | TODO | `main` | — | 模板已改造为两位作者并补全学号/院系（吴昌骏 24371379、林绍宁 24373146，软件学院） | 12/23 起各 owner 写 `report/sections/taskN.tex` | 无 |
+| 报告 | 吴昌骏（整合） | IN_PROGRESS | `task1-cluster`（任务一）/ `main`（整合） | — | 模板已改造为两位作者并补全学号/院系；任务一 `report/sections/task1.tex` 初稿 + 5 张图已就绪（独立编译通过，0 overfull） | 其余任务章节 12/23 起由各 owner 写；12/25 起整合 `course-report.tex` | 无 |
 | 提交包 | 吴昌骏 | TODO | — | — | — | 12/26 演练、12/27 18:00 前提交 | 无 |
 
 ## 2. 各任务实验最佳结果（有结果后填写）
 
 | 任务 | 主指标（最佳） | 基线对比 | 最佳 exp_id | 备注 |
 |---|---|---|---|---|
-| 任务 1 | — | — | — | — |
+| 任务 1 | ACC/NMI/ARI = 1.0000 / 1.0000 / 1.0000（10 seeds，std 0）；Silhouette 0.9088、CH 1100.9、DB 0.5162、stability 1.0（内部指标最优：Silhouette 0.9328） | E0 像素基线已饱和（ACC 1.0000，Sil 0.6138）；E1 中仅 GLCM 未满分（ACC 0.9267）；E1 LBP Sil 0.9384 全表最高 | `20261221-2050_e2_dinov2_vitb14_kmeans`（主方案）；内部指标最优 `20261221-2051_e4_dinov2_pca64_l2_kmeans` | 31 个配置全部 `git_commit=0663a02`；标签仅评估用，未参与选型；报告图 5 张 + `report_assets/summary.md` + `report/sections/task1.tex` 初稿已就绪 |
 | 任务 2 | — | — | — | — |
 | 任务 3 | — | — | — | — |
 | 任务 4 | — | — | — | — |
@@ -33,6 +33,7 @@
 
 - 2026-12-21 | 吴昌骏 | 创建私有仓库 `by-be-young/data-mining-2026-project` 并邀请 Derawaze；完成作业要求梳理、数据事实盘点（含 weather 哨兵值与时间戳异常、thyroid 测试分布与重复样本、图像数据计数）；建立文档体系、分工与评测协议、ADR-0001/0002；报告模板改造为两位作者（吴昌骏、林绍宁）并入库；项目本地目录位于 `D:\01-项目\data-mining-2026-project`；已完成本地 `git init` 并推送 `main`（commit `5ccc97b`，70 个文件），Derawaze 的 write 权限邀请（id 352932792）待对方接受。
 - 2026-12-21 | 吴昌骏 | 同步两人确认事项：更新职责分工表述；补全林绍宁学号 24373146、软件学院（报告作者区、分工表、提交命名）；拓展作业选定拓展一（跨模态异常检测），暂不做、有余力再做，新增 ADR-0003 取代 ADR-0002 并同步全仓文档。
+- 2026-12-21 | 吴昌骏 | **任务一（图像无监督聚类）完成，分支 `task1-cluster` 提交 PR 待林绍宁复核**：`tasks/task1-cluster/` 流水线（`src/` + 31 份 YAML 配置，E0–E4）与全部 31 个实验在干净提交 `0663a02` 上重跑落盘 `results/<exp_id>/`（含 `run.log`，`.gitignore` 已加 `!tasks/*/results/**/run.log` 例外）。主方案 `20261221-2050_e2_dinov2_vitb14_kmeans`（DINOv2 ViT-B/14 + L2 + KMeans，10 seeds）ACC/NMI/ARI 1.0000、Silhouette 0.9088、CH 1100.9、DB 0.5162、stability 1.0；内部指标最优变体 `20261221-2051_e4_dinov2_pca64_l2_kmeans`（64 维，Silhouette 0.9328）。关键发现：任务饱和（31 个配置中 29 个 ACC=1.0000，E0 像素基线 0.6138 已满分）；8 种聚类配置（KMeans/GMM/Ward/average/Spectral×2/过聚类合并）得到同一划分；PCA 白化崩溃（KMeans 0.43–0.62、GMM-full 0.5913±0.1022）；GLCM 0.9267 为唯一未满分（44 pill→bottle 簇）。产出：`report/figures/task1/fig_*.pdf` 5 张、`tasks/task1-cluster/figures/summary_table.{md,csv}`、`report_assets/summary.md`、任务 README、`report/sections/task1.tex` 初稿（独立编译通过、0 overfull）、`report/bib/course-report-references.bib` 追加 21 条任务一文献。标签仅用于最终评估（post-hoc），未参与选型。PR：https://github.com/by-be-young/data-mining-2026-project/pull/1 （已指定 Derawaze Review）。
 
 ## 4. 待决事项
 

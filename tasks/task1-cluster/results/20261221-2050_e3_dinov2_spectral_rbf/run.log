@@ -1,0 +1,33 @@
+========================================================================
+[run] exp_id=20261221-2050_e3_dinov2_spectral_rbf  name=e3_dinov2_spectral_rbf
+[run] config=D:\01-项目\data-mining-2026-project\tasks\task1-cluster\configs\e3_dinov2_spectral_rbf.yaml
+[run] command=python -m src.run --config D:\01-项目\data-mining-2026-project\tasks\task1-cluster\configs\e3_dinov2_spectral_rbf.yaml
+[run] started_at=2026-12-21T20:50:58+08:00
+[run] git_commit=0663a02be20bcabddbf3a19d3df4857de14b2b0a
+[run] env={"python": "3.13.9", "platform": "Windows-11-10.0.26300-SP0", "numpy": "2.5.5", "scipy": "1.18.1", "scikit-learn": "1.10.0", "pillow": "13.0.0", "opencv": "5.1.0", "scikit-image": "0.26.0", "torch": "2.16.0+cpu", "torchvision": "0.29.2+cpu", "timm": "1.0.32", "umap-learn": "0.6.1", "matplotlib": "3.11.2", "cuda_available": false, "device": "cpu"}
+[run] description=E3 Spectral clustering (RBF affinity, gamma=median heuristic, kmeans assignment) on L2-normalized DINOv2 ViT-B/14
+[feature] dinov2_vitb14: shape=(600, 768) | {"feature": "dinov2_vitb14", "model_tag": "vit_base_patch14_dinov2.lvd142m", "hf_hub_id": "timm/vit_base_patch14_dinov2.lvd142m", "hf_hub_url": "", "input_size": 224, "mean": [0.48500001430511475, 0.4560000002384186, 0.4059999883174896], "std": [0.2290000021457672, 0.2240000069141388, 0.22499999403953552], "dim": 768, "n_params_m": 85.7, "device": "cpu", "batch_size": 64, "torch_version": "2.16.0+cpu", "timm_version": "1.0.32", "extract_sec": 86.9, "note": "DINOv2 ViT-B/14 self-supervised (LVD-142M), 768-d (timm / HF Hub)", "cache_key": "dinov2_vitb14", "n_samples": 600}
+[preprocess] input dim=768
+[preprocess] after l2: dim=768
+[cluster] spectral seed=0 params={"affinity": "rbf", "gamma": "median", "assign_labels": "kmeans", "n_init": 10} cluster_sizes=[100, 100, 100, 100, 100, 100]
+[cluster] spectral seed=1 params={"affinity": "rbf", "gamma": "median", "assign_labels": "kmeans", "n_init": 10} cluster_sizes=[100, 100, 100, 100, 100, 100]
+[cluster] spectral seed=2 params={"affinity": "rbf", "gamma": "median", "assign_labels": "kmeans", "n_init": 10} cluster_sizes=[100, 100, 100, 100, 100, 100]
+[cluster] spectral seed=3 params={"affinity": "rbf", "gamma": "median", "assign_labels": "kmeans", "n_init": 10} cluster_sizes=[100, 100, 100, 100, 100, 100]
+[cluster] spectral seed=4 params={"affinity": "rbf", "gamma": "median", "assign_labels": "kmeans", "n_init": 10} cluster_sizes=[100, 100, 100, 100, 100, 100]
+[cluster] spectral seed=5 params={"affinity": "rbf", "gamma": "median", "assign_labels": "kmeans", "n_init": 10} cluster_sizes=[100, 100, 100, 100, 100, 100]
+[cluster] spectral seed=6 params={"affinity": "rbf", "gamma": "median", "assign_labels": "kmeans", "n_init": 10} cluster_sizes=[100, 100, 100, 100, 100, 100]
+[cluster] spectral seed=7 params={"affinity": "rbf", "gamma": "median", "assign_labels": "kmeans", "n_init": 10} cluster_sizes=[100, 100, 100, 100, 100, 100]
+[cluster] spectral seed=8 params={"affinity": "rbf", "gamma": "median", "assign_labels": "kmeans", "n_init": 10} cluster_sizes=[100, 100, 100, 100, 100, 100]
+[cluster] spectral seed=9 params={"affinity": "rbf", "gamma": "median", "assign_labels": "kmeans", "n_init": 10} cluster_sizes=[100, 100, 100, 100, 100, 100]
+[eval] seed=0 {"acc": 1.0, "nmi": 1.0, "ari": 1.0, "silhouette": 0.9088, "calinski_harabasz": 1100.8705, "davies_bouldin": 0.5162}
+[eval] seed=1 {"acc": 1.0, "nmi": 1.0, "ari": 1.0, "silhouette": 0.9088, "calinski_harabasz": 1100.8705, "davies_bouldin": 0.5162}
+[eval] seed=2 {"acc": 1.0, "nmi": 1.0, "ari": 1.0, "silhouette": 0.9088, "calinski_harabasz": 1100.8705, "davies_bouldin": 0.5162}
+[eval] seed=3 {"acc": 1.0, "nmi": 1.0, "ari": 1.0, "silhouette": 0.9088, "calinski_harabasz": 1100.8705, "davies_bouldin": 0.5162}
+[eval] seed=4 {"acc": 1.0, "nmi": 1.0, "ari": 1.0, "silhouette": 0.9088, "calinski_harabasz": 1100.8705, "davies_bouldin": 0.5162}
+[eval] seed=5 {"acc": 1.0, "nmi": 1.0, "ari": 1.0, "silhouette": 0.9088, "calinski_harabasz": 1100.8705, "davies_bouldin": 0.5162}
+[eval] seed=6 {"acc": 1.0, "nmi": 1.0, "ari": 1.0, "silhouette": 0.9088, "calinski_harabasz": 1100.8705, "davies_bouldin": 0.5162}
+[eval] seed=7 {"acc": 1.0, "nmi": 1.0, "ari": 1.0, "silhouette": 0.9088, "calinski_harabasz": 1100.8705, "davies_bouldin": 0.5162}
+[eval] seed=8 {"acc": 1.0, "nmi": 1.0, "ari": 1.0, "silhouette": 0.9088, "calinski_harabasz": 1100.8705, "davies_bouldin": 0.5162}
+[eval] seed=9 {"acc": 1.0, "nmi": 1.0, "ari": 1.0, "silhouette": 0.9088, "calinski_harabasz": 1100.8705, "davies_bouldin": 0.5162}
+[summary] ACC=1.0000±0.0000  NMI=1.0000±0.0000  ARI=1.0000±0.0000  Sil=0.9088 (0.9088±0.0000)  CH=1100.9  DB=0.5162  stability=1.0
+[done] results -> D:\01-项目\data-mining-2026-project\tasks\task1-cluster\results\20261221-2050_e3_dinov2_spectral_rbf  (6.44s)

@@ -1,0 +1,33 @@
+========================================================================
+[run] exp_id=20261221-2050_e2_vit_b16_kmeans  name=e2_vit_b16_kmeans
+[run] config=D:\01-项目\data-mining-2026-project\tasks\task1-cluster\configs\e2_vit_b16_kmeans.yaml
+[run] command=python -m src.run --config D:\01-项目\data-mining-2026-project\tasks\task1-cluster\configs\e2_vit_b16_kmeans.yaml
+[run] started_at=2026-12-21T20:50:41+08:00
+[run] git_commit=0663a02be20bcabddbf3a19d3df4857de14b2b0a
+[run] env={"python": "3.13.9", "platform": "Windows-11-10.0.26300-SP0", "numpy": "2.5.5", "scipy": "1.18.1", "scikit-learn": "1.10.0", "pillow": "13.0.0", "opencv": "5.1.0", "scikit-image": "0.26.0", "torch": "2.16.0+cpu", "torchvision": "0.29.2+cpu", "timm": "1.0.32", "umap-learn": "0.6.1", "matplotlib": "3.11.2", "cuda_available": false, "device": "cpu"}
+[run] description=E2 deep feature: ViT-B/16 (ImageNet-21k pretrain + ImageNet-1k finetune), 224x224 input, global pooled feature + L2 + KMeans
+[feature] vit_b16: shape=(600, 768) | {"feature": "vit_b16", "model_tag": "vit_base_patch16_224.augreg_in21k_ft_in1k", "hf_hub_id": "timm/vit_base_patch16_224.augreg_in21k_ft_in1k", "hf_hub_url": "", "input_size": 224, "mean": [0.5, 0.5, 0.5], "std": [0.5, 0.5, 0.5], "dim": 768, "n_params_m": 85.8, "device": "cpu", "batch_size": 64, "torch_version": "2.16.0+cpu", "timm_version": "1.0.32", "extract_sec": 88.8, "note": "ViT-B/16, ImageNet-21k pretrain + ImageNet-1k finetune (timm / HF Hub)", "cache_key": "vit_b16", "n_samples": 600}
+[preprocess] input dim=768
+[preprocess] after l2: dim=768
+[cluster] kmeans seed=0 params={"n_init": 20, "max_iter": 300} cluster_sizes=[100, 100, 100, 100, 100, 100]
+[cluster] kmeans seed=1 params={"n_init": 20, "max_iter": 300} cluster_sizes=[100, 100, 100, 100, 100, 100]
+[cluster] kmeans seed=2 params={"n_init": 20, "max_iter": 300} cluster_sizes=[100, 100, 100, 100, 100, 100]
+[cluster] kmeans seed=3 params={"n_init": 20, "max_iter": 300} cluster_sizes=[100, 100, 100, 100, 100, 100]
+[cluster] kmeans seed=4 params={"n_init": 20, "max_iter": 300} cluster_sizes=[100, 100, 100, 100, 100, 100]
+[cluster] kmeans seed=5 params={"n_init": 20, "max_iter": 300} cluster_sizes=[100, 100, 100, 100, 100, 100]
+[cluster] kmeans seed=6 params={"n_init": 20, "max_iter": 300} cluster_sizes=[100, 100, 100, 100, 100, 100]
+[cluster] kmeans seed=7 params={"n_init": 20, "max_iter": 300} cluster_sizes=[100, 100, 100, 100, 100, 100]
+[cluster] kmeans seed=8 params={"n_init": 20, "max_iter": 300} cluster_sizes=[100, 100, 100, 100, 100, 100]
+[cluster] kmeans seed=9 params={"n_init": 20, "max_iter": 300} cluster_sizes=[100, 100, 100, 100, 100, 100]
+[eval] seed=0 {"acc": 1.0, "nmi": 1.0, "ari": 1.0, "silhouette": 0.899, "calinski_harabasz": 1021.1829, "davies_bouldin": 0.5078}
+[eval] seed=1 {"acc": 1.0, "nmi": 1.0, "ari": 1.0, "silhouette": 0.899, "calinski_harabasz": 1021.1829, "davies_bouldin": 0.5078}
+[eval] seed=2 {"acc": 1.0, "nmi": 1.0, "ari": 1.0, "silhouette": 0.899, "calinski_harabasz": 1021.1829, "davies_bouldin": 0.5078}
+[eval] seed=3 {"acc": 1.0, "nmi": 1.0, "ari": 1.0, "silhouette": 0.899, "calinski_harabasz": 1021.1829, "davies_bouldin": 0.5078}
+[eval] seed=4 {"acc": 1.0, "nmi": 1.0, "ari": 1.0, "silhouette": 0.899, "calinski_harabasz": 1021.1829, "davies_bouldin": 0.5078}
+[eval] seed=5 {"acc": 1.0, "nmi": 1.0, "ari": 1.0, "silhouette": 0.899, "calinski_harabasz": 1021.1829, "davies_bouldin": 0.5078}
+[eval] seed=6 {"acc": 1.0, "nmi": 1.0, "ari": 1.0, "silhouette": 0.899, "calinski_harabasz": 1021.1829, "davies_bouldin": 0.5078}
+[eval] seed=7 {"acc": 1.0, "nmi": 1.0, "ari": 1.0, "silhouette": 0.899, "calinski_harabasz": 1021.1829, "davies_bouldin": 0.5078}
+[eval] seed=8 {"acc": 1.0, "nmi": 1.0, "ari": 1.0, "silhouette": 0.899, "calinski_harabasz": 1021.1829, "davies_bouldin": 0.5078}
+[eval] seed=9 {"acc": 1.0, "nmi": 1.0, "ari": 1.0, "silhouette": 0.899, "calinski_harabasz": 1021.1829, "davies_bouldin": 0.5078}
+[summary] ACC=1.0000±0.0000  NMI=1.0000±0.0000  ARI=1.0000±0.0000  Sil=0.8990 (0.8990±0.0000)  CH=1021.2  DB=0.5078  stability=1.0
+[done] results -> D:\01-项目\data-mining-2026-project\tasks\task1-cluster\results\20261221-2050_e2_vit_b16_kmeans  (2.36s)
