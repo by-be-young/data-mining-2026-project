@@ -31,7 +31,7 @@
 
 格式：`- YYYY-MM-DD | 成员 | 摘要（含 exp_id / PR 链接 / 决策）`
 
-- 2026-12-21 | 吴昌骏 | 创建私有仓库 `by-be-young/data-mining-2026-project` 并邀请 Derawaze；完成作业要求梳理、数据事实盘点（含 weather 哨兵值与时间戳异常、thyroid 测试分布与重复样本、图像数据计数）；建立文档体系、分工与评测协议、ADR-0001/0002；报告模板改造为两位作者（吴昌骏、林绍宁）并入库；项目本地目录位于 `D:\01-项目\data-mining-2026-project`。
+- 2026-12-21 | 吴昌骏 | 创建私有仓库 `by-be-young/data-mining-2026-project` 并邀请 Derawaze；完成作业要求梳理、数据事实盘点（含 weather 哨兵值与时间戳异常、thyroid 测试分布与重复样本、图像数据计数）；建立文档体系、分工与评测协议、ADR-0001/0002；报告模板改造为两位作者（吴昌骏、林绍宁）并入库；项目本地目录位于 `D:\01-项目\data-mining-2026-project`；已完成本地 `git init` 并推送 `main`（commit `5ccc97b`，70 个文件），Derawaze 的 write 权限邀请（id 352932792）待对方接受。
 
 ## 4. 待决事项
 
