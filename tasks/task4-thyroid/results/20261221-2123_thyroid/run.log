@@ -1,0 +1,3 @@
+python tasks/task4-thyroid/src/run.py
+CPU AMD64 Python 3.12.14 numpy 2.5.5 pandas 3.1.2 sklearn 1.10.0
+20261221-2123_thyroid 81bd0c210828d6935483e78f96248f942f77b2cd 0.638s

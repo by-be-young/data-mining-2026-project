@@ -1,0 +1,26 @@
+{
+  "seed": 42,
+  "primary": "RobustKDE",
+  "split": {
+    "n_fit": 1471,
+    "n_calibration": 368,
+    "n_test": 1933,
+    "permutation": "numpy default_rng(42)"
+  },
+  "thresholds": {
+    "Mahalanobis": 21.34502942334014,
+    "SVM": -1.102645366392459,
+    "LOF": 1.7138620482560927,
+    "KDE": 13.2732774104598,
+    "PCA": 3.927232384049578,
+    "RobustKDE": 16.592383122795262
+  },
+  "threshold_rule": "score > calibration quantile 0.975 (higher)",
+  "scaler": "StandardScaler except RobustKDE median/IQR",
+  "svm_nu": 0.025,
+  "svm_gamma": "scale",
+  "lof_neighbors": 25,
+  "kde_bandwidth": 0.5,
+  "pca_components": 4,
+  "covariance": "empirical"
+}

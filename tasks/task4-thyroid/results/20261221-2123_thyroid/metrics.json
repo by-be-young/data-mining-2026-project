@@ -1,0 +1,218 @@
+{
+  "task": "task4-thyroid",
+  "exp_id": "20261221-2123_thyroid",
+  "git_commit": "81bd0c210828d6935483e78f96248f942f77b2cd",
+  "created_at": "2026-12-21T21:23:07.389960+08:00",
+  "seed": 42,
+  "data": {
+    "n_fit": 1471,
+    "n_calibration": 368,
+    "n_test": 1933,
+    "permutation": "numpy default_rng(42)"
+  },
+  "config": {
+    "seed": 42,
+    "primary": "RobustKDE",
+    "split": {
+      "n_fit": 1471,
+      "n_calibration": 368,
+      "n_test": 1933,
+      "permutation": "numpy default_rng(42)"
+    },
+    "thresholds": {
+      "Mahalanobis": 21.34502942334014,
+      "SVM": -1.102645366392459,
+      "LOF": 1.7138620482560927,
+      "KDE": 13.2732774104598,
+      "PCA": 3.927232384049578,
+      "RobustKDE": 16.592383122795262
+    },
+    "threshold_rule": "score > calibration quantile 0.975 (higher)",
+    "scaler": "StandardScaler except RobustKDE median/IQR",
+    "svm_nu": 0.025,
+    "svm_gamma": "scale",
+    "lof_neighbors": 25,
+    "kde_bandwidth": 0.5,
+    "pca_components": 4,
+    "covariance": "empirical"
+  },
+  "metrics": {
+    "primary": "RobustKDE",
+    "models": {
+      "Mahalanobis": {
+        "auroc": 0.9722039036016336,
+        "auprc": 0.7955847294770978,
+        "precision": 0.5490196078431373,
+        "recall": 0.8936170212765957,
+        "f1": 0.680161943319838,
+        "accuracy": 0.959130884635282,
+        "confusion_matrix": [
+          [
+            1770,
+            69
+          ],
+          [
+            10,
+            84
+          ]
+        ],
+        "threshold": 21.34502942334014
+      },
+      "SVM": {
+        "auroc": 0.9755995973760022,
+        "auprc": 0.7815701339137185,
+        "precision": 0.5944055944055944,
+        "recall": 0.9042553191489362,
+        "f1": 0.7172995780590717,
+        "accuracy": 0.9653388515261252,
+        "confusion_matrix": [
+          [
+            1781,
+            58
+          ],
+          [
+            9,
+            85
+          ]
+        ],
+        "threshold": -1.102645366392459
+      },
+      "LOF": {
+        "auroc": 0.9445582127196789,
+        "auprc": 0.6650491413382159,
+        "precision": 0.484375,
+        "recall": 0.6595744680851063,
+        "f1": 0.5585585585585585,
+        "accuracy": 0.9493016037247801,
+        "confusion_matrix": [
+          [
+            1773,
+            66
+          ],
+          [
+            32,
+            62
+          ]
+        ],
+        "threshold": 1.7138620482560927
+      },
+      "KDE": {
+        "auroc": 0.9761260166834427,
+        "auprc": 0.7896789093282475,
+        "precision": 0.6356589147286822,
+        "recall": 0.8723404255319149,
+        "f1": 0.7354260089686099,
+        "accuracy": 0.9694774961200207,
+        "confusion_matrix": [
+          [
+            1792,
+            47
+          ],
+          [
+            12,
+            82
+          ]
+        ],
+        "threshold": 13.2732774104598
+      },
+      "PCA": {
+        "auroc": 0.6492196267629262,
+        "auprc": 0.07620493919255633,
+        "precision": 0.13636363636363635,
+        "recall": 0.031914893617021274,
+        "f1": 0.05172413793103448,
+        "accuracy": 0.9430936368339369,
+        "confusion_matrix": [
+          [
+            1820,
+            19
+          ],
+          [
+            91,
+            3
+          ]
+        ],
+        "threshold": 3.927232384049578
+      },
+      "RobustKDE": {
+        "auroc": 0.9759987504772484,
+        "auprc": 0.8028234268244644,
+        "precision": 0.6212121212121212,
+        "recall": 0.8723404255319149,
+        "f1": 0.7256637168141593,
+        "accuracy": 0.9679255043973098,
+        "confusion_matrix": [
+          [
+            1789,
+            50
+          ],
+          [
+            12,
+            82
+          ]
+        ],
+        "threshold": 16.592383122795262
+      }
+    },
+    "split": {
+      "n_fit": 1471,
+      "n_calibration": 368,
+      "n_test": 1933,
+      "permutation": "numpy default_rng(42)"
+    },
+    "threshold_rule": "score > calibration quantile 0.975 (higher)",
+    "audit": {
+      "duplicates": 56,
+      "duplicated_cases": 0,
+      "prevalence": 0.04862907397827212,
+      "train_max": 3.1426016548148965,
+      "test_max": 22.537443434381693,
+      "train_std": {
+        "feature_1": 0.992010255605233,
+        "feature_2": 0.1738408123232346,
+        "feature_3": 1.0087260386461794,
+        "feature_4": 0.9793506264472757,
+        "feature_5": 0.9759161716642571,
+        "feature_6": 0.9997723128214303
+      },
+      "unique_test": {
+        "auroc": 0.9752568585100416,
+        "auprc": 0.8028240475523052,
+        "precision": 0.6212121212121212,
+        "recall": 0.8723404255319149,
+        "f1": 0.7256637168141593,
+        "accuracy": 0.9669685668620138,
+        "confusion_matrix": [
+          [
+            1733,
+            50
+          ],
+          [
+            12,
+            82
+          ]
+        ],
+        "threshold": 16.592383122795262
+      }
+    },
+    "auroc": 0.9759987504772484,
+    "auprc": 0.8028234268244644,
+    "precision": 0.6212121212121212,
+    "recall": 0.8723404255319149,
+    "f1": 0.7256637168141593,
+    "accuracy": 0.9679255043973098,
+    "confusion_matrix": [
+      [
+        1789,
+        50
+      ],
+      [
+        12,
+        82
+      ]
+    ],
+    "threshold": 16.592383122795262
+  },
+  "runtime_sec": 0.638,
+  "notes": "CPU, single thread"
+}
