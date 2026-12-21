@@ -9,12 +9,12 @@
 | 模块 | Owner | 状态 | 当前分支 | 最新 exp_id | 关键结果 | 下一步 | 阻塞 |
 |---|---|---|---|---|---|---|---|
 | 仓库与文档 | 吴昌骏 | DONE | `main` | — | 私有仓库 + 文档体系 + 报告模板已就绪；两人信息已补全；拓展一已选定（ADR-0003） | 两人 clone 并准备数据 | 无 |
-| 任务 1 图像聚类 | 吴昌骏 | IN_REVIEW | `task1-cluster` | `20261221-2050_e2_dinov2_vitb14_kmeans` | E0–E4 共 31 个配置全部完成（干净提交 `0663a02`）：主方案 DINOv2 ViT-B/14（L2）+ KMeans 10 seeds ACC/NMI/ARI 1.0000、Silhouette 0.9088、stability 1.0；PCA64 变体 `20261221-2051_e4_dinov2_pca64_l2_kmeans` Silhouette 0.9328；PCA 白化崩溃（ACC 0.43–0.62）、GLCM 0.9267 为唯一未满分 | PR 待林绍宁交叉复核 | 无 |
+| 任务 1 图像聚类 | 吴昌骏 | DONE | `main` | `20261221-2050_e2_dinov2_vitb14_kmeans` | E0–E4 共 31 个配置全部完成（干净提交 `0663a02`）：主方案 DINOv2 ViT-B/14（L2）+ KMeans 10 seeds ACC/NMI/ARI 1.0000、Silhouette 0.9088、stability 1.0；PCA64 变体 `20261221-2051_e4_dinov2_pca64_l2_kmeans` Silhouette 0.9328；PCA 白化崩溃（ACC 0.43–0.62）、GLCM 0.9267 为唯一未满分 | 已并入 `main`（#1，林绍宁复核通过）；待 12/25 统稿编译 | 无 |
 | 任务 2 图像异常检测 | 吴昌骏 | TODO | `task2-image-anomaly` | — | — | 解压数据，跑通 E0/E1 基线（单类） | 无 |
-| 任务 3 时序预测 | 林绍宁 | IN_REVIEW | `task3-weather-forecast` | `20261221-2123_weather-forecast` | RMSE 3.350 ppm，MAE 1.845 ppm，R² 0.9802 | 请吴昌骏复核 | 无 |
-| 任务 4 无监督疾病判断 | 林绍宁 | IN_REVIEW | `task4-thyroid` | `20261221-2123_thyroid` | AUROC 0.9760，AP 0.8028，F1 0.7257 | 请吴昌骏复核 | 无 |
+| 任务 3 时序预测 | 林绍宁 | DONE | `main` | `20261221-2123_weather-forecast` | RMSE 3.350 ppm，MAE 1.845 ppm，R² 0.9802 | 已并入 `main`（#2）；待 12/25 统稿编译 | 无 |
+| 任务 4 无监督疾病判断 | 林绍宁 | DONE | `main` | `20261221-2123_thyroid` | AUROC 0.9760，AP 0.8028，F1 0.7257 | 已并入 `main`（#3）；待 12/25 统稿编译 | 无 |
 | 拓展一 跨模态异常检测 | 林绍宁（若启动） | DEFERRED | `ext-cross-modal`（若启动） | — | 已选定拓展一，暂不做，有余力再做（ADR-0003） | 待必做主结果与报告核心完成且有余力 | 无 |
-| 报告 | 吴昌骏（整合） | IN_PROGRESS | `task1-cluster`（任务一）/ `main`（整合） | — | 模板已改造为两位作者并补全学号/院系；任务一 `report/sections/task1.tex` 初稿 + 5 张图已就绪（独立编译通过，0 overfull） | 其余任务章节 12/23 起由各 owner 写；12/25 起整合 `course-report.tex` | 无 |
+| 报告 | 吴昌骏（整合） | IN_PROGRESS | `main` | — | 模板已改造为两位作者并补全学号/院系；任务一 `task1.tex` + 5 图、任务三 `task3.tex` + 1 图、任务四 `task4.tex` + 1 图初稿已并入 `main`（任务一初稿独立编译通过，0 overfull） | 12/23–12/25 补齐任务二章节与图，整合 `course-report.tex` 并编译检查 | 无 |
 | 提交包 | 吴昌骏 | TODO | — | — | — | 12/26 演练、12/27 18:00 前提交 | 无 |
 
 ## 2. 各任务实验最佳结果（有结果后填写）
@@ -38,6 +38,8 @@
 - 2026-12-21 | 林绍宁 | 任务 3 完成 20261221-2123_weather-forecast、预测复算和章节初稿。另复核任务 1 分支 d3b7b28 的 31 组代表性预测，ACC、NMI、ARI 与首个种子记录一致。
 
 - 2026-12-21 | 林绍宁 | 任务 4 完成 20261221-2123_thyroid、预测复算和章节初稿。
+
+- 2026-12-21 | 吴昌骏 | **复核 PR #2（任务三）、#3（任务四）并 Approve，随后依次 Squash merge**：在干净克隆 + 新建 venv 按 README 复现，两任务输出与已提交 `metrics.json` 逐项一致，并从 `predictions.csv` 独立复算全部指标。顺手修正：任务三 `primary` 改为显式候选列表并注释 `mlp.random_state`（重跑结果不变）；任务四 README 中 LOF 的 AP 由 `.6651` 改为 `.6650`，`task4.tex` 补充 post-hoc 标注。合并提交：`69bfd7c`（#2）、`ceda4be`（#3，合并前将 `main` 并入 `task4-thyroid` 解决 `docs/status.md` 冲突），已删除远程分支 `task3-weather-forecast`、`task4-thyroid`；状态看板同步为 DONE（含任务一 #1 已合并）。
 
 ## 4. 待决事项
 
