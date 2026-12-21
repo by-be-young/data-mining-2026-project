@@ -120,9 +120,11 @@ def experiment(out):
     pred["Delta"] = last + Ridge(alpha=100).fit(flat[:n], delta).predict(flat)
     pred["Blend"] = (pred["Delta"] + pred["Boost"] + pred["CNN"]) / 3
     val = {k: evaluate(y[n:b], p[n:b]) for k, p in pred.items()}
-    primary = min((k for k in pred if not k[-1].isdigit()), key=lambda k: val[k]["rmse"])
+    candidates = ["Persistence", "Ridge", "Boost", "MLP", "CNN", "Delta", "Blend"]
+    primary = min(candidates, key=lambda k: val[k]["rmse"])
     config = dict(seed=seeds, split=split, primary=primary, validation=val,
                   cleaning="keep first timestamp, reject gaps and <=-999; train-only z-score",
+                  # mlp 各项超参对三个种子相同，random_state 记的是循环最后一个种子，全部种子见 seed。
                   window=[12, 21], ridge_alpha=100, boost=tree.get_params(), mlp=mlp.get_params(),
                   cnn="3x21x8 ReLU, SGD lr=.01, 100 batches x 8 epochs, Huber 2",
                   blend="mean(Delta,Boost,CNN)")
