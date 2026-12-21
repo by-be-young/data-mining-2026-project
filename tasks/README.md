@@ -8,7 +8,7 @@
 | 任务 2 图像异常检测（25 分） | `tasks/task2-image-anomaly/` | 吴昌骏 | `task2-image-anomaly` | `docs/tasks/task2-image-anomaly.md` | 未开始 |
 | 任务 3 时序预测（25 分） | `tasks/task3-weather-forecast/` | 林绍宁 | `task3-weather-forecast` | `docs/tasks/task3-weather-forecast.md` | 未开始 |
 | 任务 4 无监督疾病判断（25 分） | `tasks/task4-thyroid/` | 林绍宁 | `task4-thyroid` | `docs/tasks/task4-thyroid.md` | 未开始 |
-| 拓展（二选一，+10 分） | `tasks/extension-financeqa/` | 林绍宁（若 Go） | `ext-financeqa` | `docs/tasks/extension-financeqa.md` | 待决策 |
+| 拓展一 跨模态异常检测（已选定，+10 分，暂不做） | `tasks/extension-cross-modal/` | 林绍宁（有余力再做） | `ext-cross-modal`（若启动） | `docs/tasks/extension-cross-modal.md` | DEFERRED（有余力再做） |
 
 ## 当前状态
 

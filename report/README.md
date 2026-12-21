@@ -3,7 +3,7 @@
 课程 LaTeX 报告模板（来自 `course-report-template.zip`）已复制到本目录并按本组两位成员完成作者区改造：
 
 - 吴昌骏（学号 24371379，软件学院）
-- 林绍宁（作者区当前为 `学号待补`、`院系待补` 占位，**12/25 前由林绍宁提供并补全**）
+- 林绍宁（学号 24373146，软件学院）
 - `\shortauthors{吴昌骏、林绍宁}`
 
 > 模板作者区已按本组两位成员配置；正文示例段落仍为课程模板占位内容，整合时替换。
@@ -49,7 +49,7 @@ cd report
 |---|---|---|
 | `report/course-report.tex` | 吴昌骏（整合人） | 主文件：合并章节、统稿、格式与编译 |
 | `report/sections/task1.tex`、`task2.tex` | 吴昌骏 | 任务 1、2 章节初稿 |
-| `report/sections/task3.tex`、`task4.tex`、`extension.tex` | 林绍宁 | 任务 3、4、拓展章节初稿 |
+| `report/sections/task3.tex`、`task4.tex`、`extension.tex` | 林绍宁 | 任务 3、4 章节初稿；拓展一章节（暂不做，有余力再写） |
 | `report/figures/taskN/` | 对应任务 owner | 最终报告图（矢量 PDF 优先） |
 | `report/bib/course-report-references.bib` | 吴昌骏整合 | 其他人通过 Issue / PR 评论提供真实文献条目 |
 | `report/styles/`、`report/fonts/`、`report/latexmkrc`、`report/build-course-report.sh` | 不修改 | 模板基础设施；字体约 42 MB 属已批准的入库例外 |
@@ -63,5 +63,5 @@ cd report
 
 ## 当前状态（2026-12-21）
 
-- 模板已入库并改造为两位作者；**尚未写任何报告正文**。
+- 模板已入库并改造为两位作者（学号/院系已补全）；**尚未写任何报告正文**。
 - `sections/` 与 `figures/` 目前只有说明文件；章节初稿计划 12/23 起由各 owner 写入，12/25 起整合。

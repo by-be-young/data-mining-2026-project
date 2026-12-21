@@ -1,18 +1,18 @@
 # 数据挖掘导论 2026 课程大作业
 
 > 四个必做任务：图像聚类 · 图像异常检测 · 时间序列预测 · 无监督疾病判断。
-> 拓展作业：待定（见 [ADR-0002](docs/decisions/0002-optional-task-policy.md)）。
+> 拓展作业：已选定**拓展一（跨模态异常检测，无代码分析短文）**，暂不做，有余力再做（见 [ADR-0003](docs/decisions/0003-extension-choice.md)）。
 > **当前阶段：仓库与文档就绪，尚未开始写代码（2026-12-21）。**
 
 ## 团队与分工
 
-| 成员 | GitHub | 角色 | 负责内容 | 分工占比（拟） |
+| 成员 | GitHub | 职责 | 负责内容 | 分工占比（拟） |
 |---|---|---|---|---|
-| 吴昌骏 | [@by-be-young](https://github.com/by-be-young) | 组长 / 仓库管理员 / 报告整合 | 任务 1 图像聚类、任务 2 图像异常检测；仓库与文档治理；报告统稿、编译与提交 | 50% |
-| 林绍宁 | [@Derawaze](https://github.com/Derawaze) | 组员 / 拓展任务负责人（若启动） | 任务 3 时间序列预测、任务 4 无监督疾病判断；拓展二 FinanceQA（若启动） | 50% |
+| 吴昌骏 | [@by-be-young](https://github.com/by-be-young) | 仓库与文档维护 / 报告整合 | 任务 1 图像聚类、任务 2 图像异常检测；仓库与文档治理；报告统稿、编译与提交 | 50% |
+| 林绍宁 | [@Derawaze](https://github.com/Derawaze) | 拓展一撰写（有余力再做） | 任务 3 时间序列预测、任务 4 无监督疾病判断；拓展一（跨模态异常检测，暂不做，有余力再做）；交叉复核任务 1、2 | 50% |
 
 - 按**数据模态**拆分（图像 vs 表格/时序），每人独占两个任务的目录、分支、实验与报告章节，互不阻塞。
-- 交叉复核：林绍宁 Review 任务 1/2；吴昌骏 Review 任务 3/4（及拓展）。
+- 交叉复核：林绍宁 Review 任务 1/2；吴昌骏 Review 任务 3/4（及拓展一）。
 - 完整规则见 [docs/task-division.md](docs/task-division.md)。分工百分比在提交前按实际贡献最终确认。
 
 ## 关键时间
@@ -20,17 +20,17 @@
 - **截止**：2026-12-27（周日）23:59（校历第 16 周周日）
 - **提交物**：实现报告 PDF、代码仓库链接（README 写明环境配置与运行方法）、小组分工明细表 PDF
 - **提交位置与命名**：见 [docs/submission.md](docs/submission.md)
-- **逐日计划与 Go/No-Go 节点**：见 [docs/roadmap.md](docs/roadmap.md)
+- **逐日计划与关键检查点**：见 [docs/roadmap.md](docs/roadmap.md)
 
 ## 任务一览
 
-| 任务 | 内容 | 数据 | 分值 | 负责人 | 上下文包 | 状态 |
+| 任务 | 内容 | 数据 | 分值 | Owner | 上下文包 | 状态 |
 |---|---|---|---|---|---|---|
 | 任务 1 | 图像无监督聚类（6 类 × 100 张） | `Cluster.zip` | 25 | 吴昌骏 | [task1-cluster](docs/tasks/task1-cluster.md) | 未开始 |
 | 任务 2 | 图像异常检测（hazelnut / zipper） | `Image_Anomaly_Detection.zip` | 25 | 吴昌骏 | [task2-image-anomaly](docs/tasks/task2-image-anomaly.md) | 未开始 |
 | 任务 3 | 时间序列预测（预测下一时刻 CO₂） | `weather.csv` | 25 | 林绍宁 | [task3-weather-forecast](docs/tasks/task3-weather-forecast.md) | 未开始 |
 | 任务 4 | 无监督疾病判断（thyroid） | `thyroid.zip` | 25 | 林绍宁 | [task4-thyroid](docs/tasks/task4-thyroid.md) | 未开始 |
-| 拓展 | 二选一：跨模态异常检测 / FinanceQA Agent | `FinanceQA.zip` 等 | +10（封顶 100） | 待定 | [extension-financeqa](docs/tasks/extension-financeqa.md) | 待定 |
+| 拓展一 | 跨模态异常检测（分析短文，无代码；已选定，暂不做） | 任务 2/4 结果 | +10（封顶 100） | 林绍宁（有余力再做） | [extension-cross-modal](docs/tasks/extension-cross-modal.md) | DEFERRED（有余力再做） |
 
 > 必做任务合计 100 分；拓展作业最高加 10 分，总成绩按 100 分封顶。
 
@@ -44,7 +44,7 @@
 ├── docs/                      # 项目文档（需求、数据、架构、分工、协议、路线图、状态）
 │   ├── tasks/                 # 每个任务的上下文包（AI Agent 开工前必读）
 │   └── decisions/             # 架构 / 协作决策记录（ADR）
-├── tasks/                     # 四个必做任务 + 拓展任务的独立工作目录（当前仅 README）
+├── tasks/                     # 四个必做任务 + 拓展一占位目录（当前仅 README）
 ├── shared/                    # 预留公共工具目录（当前为空）
 ├── report/                    # 课程 LaTeX 报告模板（已验证可编译骨架）、章节、图表
 │   ├── sections/              # 按任务拆分的章节文件（owner 各自维护）
@@ -68,12 +68,12 @@
 | [docs/architecture.md](docs/architecture.md) | 目录约定、模块边界、结果落盘格式、环境约定 |
 | [docs/task-division.md](docs/task-division.md) | 分工、目录所有权、分支/PR、交叉复核、报告分工 |
 | [docs/experiment-protocol.md](docs/experiment-protocol.md) | 各任务评测指标、防泄漏规则、结果记录规范 |
-| [docs/roadmap.md](docs/roadmap.md) | 逐日里程碑、交叉复核节点、Go/No-Go 标准 |
+| [docs/roadmap.md](docs/roadmap.md) | 逐日里程碑、交叉复核节点、关键检查点 |
 | [docs/status.md](docs/status.md) | **当前进度看板**（每次工作会话后更新） |
 | [docs/submission.md](docs/submission.md) | 提交清单、压缩包命名与最终检查 |
 | [docs/report-guide.md](docs/report-guide.md) | 报告模板使用、章节结构与写作规范 |
-| [docs/tasks/](docs/tasks/README.md) | 任务 1–4 与拓展任务的上下文包 |
-| [docs/decisions/](docs/decisions/README.md) | ADR：为什么这样分工与布局、拓展策略 |
+| [docs/tasks/](docs/tasks/README.md) | 任务 1–4 与拓展一的上下文包 |
+| [docs/decisions/](docs/decisions/README.md) | ADR：为什么这样分工与布局、拓展选题 |
 | [report/README.md](report/README.md) | 报告工程说明（模板已改造为两位作者） |
 
 ## 给 AI Agent 的入口

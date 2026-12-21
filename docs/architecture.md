@@ -36,7 +36,7 @@
 │   ├── task2-image-anomaly/      # Owner: 吴昌骏
 │   ├── task3-weather-forecast/   # Owner: 林绍宁
 │   ├── task4-thyroid/            # Owner: 林绍宁
-│   └── extension-financeqa/      # Owner: 林绍宁（若启动）
+│   └── extension-cross-modal/    # Owner: 林绍宁（拓展一，有余力再做；当前仅占位 README）
 ├── shared/                       # 预留公共工具（当前为空，见 shared/README.md）
 ├── report/                       # 课程报告工程
 │   ├── course-report.tex         # 主文件（仅吴昌骏整合修改）
@@ -116,7 +116,7 @@ tasks/<task>/results/<exp_id>/
 ### 4.4 结果提交规则
 
 - `results/<exp_id>/` 中的 `config.json`、`metrics.json`、`run.log` 与小型 `predictions.*`（单个 < 5 MB）**提交入库**。
-- 模型权重（`*.pt / *.pth / *.ckpt / *.pkl / *.joblib` 等）**不入库**，由代码 + 固定 seed 重建；确需入库的派生索引须在 PR 说明并经组长同意。
+- 模型权重（`*.pt / *.pth / *.ckpt / *.pkl / *.joblib` 等）**不入库**，由代码 + 固定 seed 重建；确需入库的派生索引须在 PR 说明并经另一名成员同意。
 - 已评估过测试集的实验，任何超参/阈值/特征变化都新建 `exp_id`，保留旧目录。
 
 ## 5. 环境与依赖约定
@@ -124,7 +124,7 @@ tasks/<task>/results/<exp_id>/
 - Python 3.11+（本机已验证 3.13 可用；以各任务 `requirements.txt` 为准）。
 - 每个任务独立 `requirements.txt`，在任务 README 写清安装命令；推荐独立 venv（如 `.venv/`，已 gitignore）。
 - 允许使用预训练模型/外部权重（任务 1、2 等），但必须记录：模型名、权重版本/来源、是否离线缓存、是否在课程数据上继续训练（禁止使用标签）。
-- 需要 LLM API 的拓展任务：密钥一律走环境变量（`.env` 已忽略；可提交 `.env.example` 仅含变量名），不得写入代码/日志/报告。
+- 如后续引入外部服务/API，密钥一律走环境变量（`.env` 已忽略；可提交 `.env.example` 仅含变量名），不得写入代码/日志/报告。拓展一为无代码分析短文，不引入新依赖。
 - 记录硬件与耗时：CPU/GPU 型号、显存、单次实验耗时（用于报告"实验环境"与成本分析）。
 
 ## 6. `shared/` 共享规则

@@ -35,7 +35,7 @@ latexmk -c -outdir=build-course-report
 `report/course-report.tex` 顶部已改为两位作者：
 
 - 吴昌骏（学号 24371379，软件学院）
-- 林绍宁（学号/院系当前为占位 `学号待补`、`院系待补`，**12/25 前由林绍宁提供并补全**）
+- 林绍宁（学号 24373146，软件学院）
 - `\shortauthors{吴昌骏、林绍宁}`
 
 不要恢复模板中的示例姓名。
@@ -66,7 +66,7 @@ latexmk -c -outdir=build-course-report
 | `report/course-report.tex` | 吴昌骏 | 只有整合人修改；负责 `\input{sections/taskN}` 合并与排版 |
 | `report/sections/task1.tex`、`task2.tex` | 吴昌骏 | 任务 1、2 章节 |
 | `report/sections/task3.tex`、`task4.tex` | 林绍宁 | 任务 3、4 章节 |
-| `report/sections/extension.tex` | 林绍宁（若做） | 拓展章节 |
+| `report/sections/extension.tex` | 林绍宁（有余力再做） | 拓展一：跨模态异常检测章节（暂不做） |
 | `report/figures/taskN/` | 对应任务 owner | 最终报告图（PDF/PNG） |
 | `report/bib/course-report-references.bib` | 吴昌骏整合 | 其他人通过 PR 评论/Issue 提交条目 |
 | `report/styles/`、`report/fonts/`、`report/latexmkrc` | 不要修改 | 模板基础设施 |
@@ -88,11 +88,11 @@ latexmk -c -outdir=build-course-report
 
 ## 6. 终稿检查清单
 
-- [ ] 摘要（中英文）写明四个任务 + 拓展的核心方法与量化结果
+- [ ] 摘要（中英文）写明四个必做任务的核心方法与量化结果（若完成拓展一，再补充拓展一）
 - [ ] 每章包含形式化、数据处理、方法、实验结果（含表格/图）与分析
 - [ ] 所有图与 `metrics.json` 一致、可重新生成
 - [ ] 参考文献真实且格式统一
 - [ ] 小组分工表与 `docs/task-division.md` 一致（姓名 + 百分比）
-- [ ] 作者区信息完整（林绍宁学号/院系已补）
+- [ ] 作者区信息完整（吴昌骏 24371379、林绍宁 24373146，软件学院）
 - [ ] 无模板占位文字残留
 - [ ] 最终 `course-report.pdf` 页数/排版符合模板要求

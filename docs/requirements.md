@@ -87,11 +87,11 @@
 - train / test 规则：train 的问题、参考答案与评测反馈可用于开发优化；**test 的参考答案与评分反馈不得用于设计方法或生成回答**；test 需固定方法后自动一次完成全部 19 题，先保存整批预测与日志，再运行 `evaluation_only/evaluate.py` 独立评测。
 - 提交：系统代码与运行说明、数据准备方法、prompt/Skill/memory 初始版本、train/test 预测、真实工具日志、运行配置与依赖版本、模型用量与耗时、独立评测结果与实验分析。
 
-详细数据与规则见 [docs/tasks/extension-financeqa.md](tasks/extension-financeqa.md)。
+详细数据见 [docs/data.md](data.md) 第 7 节。**本组已选定拓展一（跨模态异常检测），暂不做、有余力再做（见 [ADR-0003](decisions/0003-extension-choice.md)）；不选做拓展二 FinanceQA Agent。**
 
 ## 4. 提交要求
 
-1. 由组长提交到北航网盘：
+1. 由吴昌骏提交到北航网盘：
    - 位置：<https://bhpan.buaa.edu.cn/link/AA6BCC225FF5224905A559D17A40BA163D> → 文件夹「数据挖掘导论2026大作业」。
    - 提交压缩包命名：按成员顺序以「学号_姓名」依次以下划线连接，后接 `_数据挖掘导论2026课程大作业`。
 2. 压缩包内容：

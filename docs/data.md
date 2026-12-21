@@ -140,7 +140,9 @@ SWDR (W/m²), PAR (µmol/m²/s), max. PAR (µmol/m²/s), Tlog (degC), CO2 (ppm)
   - 测试集正常样本中有 56 行与训练集某行在 8 位小数精度上完全重复（疑似重复样本，评估时保持原样，不删除）。
 - **使用边界**：`train-set.csv` 用于拟合；`test-set.csv` 的 `label` 只用于最终指标计算。
 
-## 7. 任务 5（拓展二）：`FinanceQA/`
+## 7. 拓展二数据（未选做，仅留档）：`FinanceQA/`
+
+> 本组已选定拓展一（跨模态异常检测），不选做拓展二 FinanceQA Agent；以下数据事实仅作留档备查，不作为待办。
 
 ### 公司、划分与题量
 
@@ -191,7 +193,7 @@ SWDR (W/m²), PAR (µmol/m²/s), max. PAR (µmol/m²/s), Tlog (degC), CO2 (ppm)
 - 不得利用 test 参考答案或评分反馈设计方法；不得按 test 题号人工准备答案。
 - 每题从同一初始 memory 与准备产物开始，题间状态不延续。
 - 预测 JSON 数组仅要求 `question_id` 与 `answer`；工具日志另存；独立评测使用 `evaluation_only/evaluate.py`。
-- 详细规则见 `FinanceQA/TASK.md`、`evaluation_only/评测说明.md` 与 [docs/tasks/extension-financeqa.md](tasks/extension-financeqa.md)。
+- 详细规则见 `FinanceQA/TASK.md` 与 `evaluation_only/评测说明.md`（仅留档；本组不选做拓展二，不执行）。
 
 ## 8. 数据质量核查清单（每个任务开工先跑）
 
@@ -200,4 +202,4 @@ SWDR (W/m²), PAR (µmol/m²/s), max. PAR (µmol/m²/s), Tlog (degC), CO2 (ppm)
 - [ ] 任务 2：train/test 目录计数、测试标签 JSON 条目数 = 102
 - [ ] 任务 3：`-9999` 哨兵值、重复时间戳、100 分钟缺口已处理且写入配置
 - [ ] 任务 4：train 无 label 列；test 标签分布 1839/94；极端值已检查
-- [ ] 拓展：`finance.db` 可打开、9 份年报存在、`companies.json` 题数吻合
+- [ ] 拓展二（未选做，仅留档备查）：`finance.db` 可打开、9 份年报存在、`companies.json` 题数吻合

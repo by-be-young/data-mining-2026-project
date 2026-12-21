@@ -76,20 +76,12 @@
 
 > 报告需说明：为何选择该无监督方法（与正常样本规律的关系：距离/密度/边界/重构）、阈值如何确定、异常分数分布与局限性。
 
-### 拓展二：FinanceQA Agent（若启动）
+### 拓展一：跨模态异常检测（暂不做，有余力再做）
 
-严格遵循 `FinanceQA/TASK.md` 与 `evaluation_only/评测说明.md`，要点：
-
-| 阶段 | 规则 |
-|---|---|
-| train（4 公司 37 题） | 可用问题、参考答案与评测反馈反复开发优化；不训练模型参数 |
-| test（2 公司 19 题） | **先固定**代码、工具、prompt、Skill、初始 memory 与准备产物 → 自动一次完成全部 19 题 → 保存整批预测与真实工具日志 → 再运行 `evaluation_only/evaluate.py` 独立评测 |
-| 禁止 | 用 test 参考答案或评分反馈设计方法；按 test 题号人工准备/修改 SQL；作答阶段读取 `evaluation_only/` 或评分输出 |
-| 每题状态 | 同一初始 memory/准备产物开始，上一题状态不带入下一题 |
-| 评测指标 | `support_percentage`（CORRECT_INFO / 全部题）、`incorrect_percentage`、`insufficient_percentage`、`per_company`、`average_support_percentage`、`api_failed`、`evaluation_complete` |
-| 对比实验 | 基础方法 vs 改进方法使用**同一模型、题目、工具预算、停止条件、检查器配置**；分别记录预处理成本与逐题成本（token 用量、耗时） |
-| 留存 | 预测、工具日志（真实调用/参数/结果/错误/耗时）、配置与依赖版本、prompt/Skill/memory 初始版本、模型用量、耗时、评分结果；首次正式结果不得覆盖 |
-| 输出 | 放在 `tasks/extension-financeqa/`（如 `outputs/<exp>/`、`evaluation_outputs/<exp>/`），不手工修改结果文件 |
+- 无代码、无独立评测流程；若启动，仅写报告分析短文，不产生 `metrics.json`。
+- 只能引用任务 2、任务 4 已冻结的最终 `exp_id` 与 `metrics.json`；不得改动两任务的代码/结果，不得编造数字或引用未冻结结果。
+- 若做补充小实验（非必需），须遵守本协议通用原则（固定 seed、记录配置、不泄漏测试标签），结果存放在 `tasks/extension-cross-modal/` 并在状态看板登记。
+- 本组不选做拓展二 FinanceQA Agent。
 
 ## 3. 结果记录清单（每次实验完成即检查）
 
@@ -118,7 +110,7 @@
 | 任务 2 | AUROC、AP | F1、Precision、Recall、Accuracy、混淆矩阵；分类别 + macro；阈值 |
 | 任务 3 | RMSE、MAE、R² | 持续性基线、线性基线对比；n_test；划分 |
 | 任务 4 | AUROC、AUPRC | F1、Precision、Recall、Accuracy、混淆矩阵；阈值与规则 |
-| 拓展二 | support_percentage | incorrect / insufficient / per_company / api_failed / evaluation_complete |
+| 拓展一 | —（分析短文，无代码/无独立指标；仅引用任务 2、4 已冻结结果） |
 
 ## 6. 复现检查（合并前由 Review 人抽查）
 
