@@ -1,0 +1,169 @@
+{
+  "seed": [
+    42,
+    43,
+    44
+  ],
+  "split": {
+    "val_start": "2020-05-07 08:40:00",
+    "test_start": "2020-06-03 17:10:00",
+    "counts": [
+      18268,
+      3906,
+      3879
+    ],
+    "raw": 26200,
+    "missing": [
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      1,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      10,
+      0,
+      34
+    ],
+    "duplicates": 1,
+    "gaps": 1
+  },
+  "primary": "Boost",
+  "validation": {
+    "Persistence": {
+      "rmse": 2.9181516956793754,
+      "mae": 1.5935227854582688,
+      "r2": 0.976269507539028
+    },
+    "Ridge": {
+      "rmse": 2.8669232775395863,
+      "mae": 1.6262271534174102,
+      "r2": 0.9770953761492986
+    },
+    "Boost": {
+      "rmse": 2.7047164079094133,
+      "mae": 1.479298975690866,
+      "r2": 0.9796138838813486
+    },
+    "MLP42": {
+      "rmse": 2.759975619465253,
+      "mae": 1.6425136793643396,
+      "r2": 0.9787723697799537
+    },
+    "CNN42": {
+      "rmse": 2.8415187769595387,
+      "mae": 1.5321279411090556,
+      "r2": 0.9774995044651015
+    },
+    "MLP43": {
+      "rmse": 2.78840594717141,
+      "mae": 1.6921241815055483,
+      "r2": 0.9783327884807989
+    },
+    "CNN43": {
+      "rmse": 2.802037930318907,
+      "mae": 1.5130194993246062,
+      "r2": 0.9781204169219807
+    },
+    "MLP44": {
+      "rmse": 2.8399565046339204,
+      "mae": 1.764322551576446,
+      "r2": 0.977524239292463
+    },
+    "CNN44": {
+      "rmse": 2.8080269060534984,
+      "mae": 1.5206838171701407,
+      "r2": 0.9780267876910115
+    },
+    "MLP": {
+      "rmse": 2.787419930735398,
+      "mae": 1.6896514283994994,
+      "r2": 0.9783481093843915
+    },
+    "CNN": {
+      "rmse": 2.813332732954901,
+      "mae": 1.5128389582549289,
+      "r2": 0.9779436715309379
+    },
+    "Delta": {
+      "rmse": 2.7745569564584525,
+      "mae": 1.5371527015907873,
+      "r2": 0.9785474802081564
+    },
+    "Blend": {
+      "rmse": 2.731800464626132,
+      "mae": 1.4696170888025093,
+      "r2": 0.9792035612443344
+    }
+  },
+  "cleaning": "keep first timestamp, reject gaps and <=-999; train-only z-score",
+  "window": [
+    12,
+    21
+  ],
+  "ridge_alpha": 100,
+  "boost": {
+    "categorical_features": "from_dtype",
+    "early_stopping": false,
+    "interaction_cst": null,
+    "l2_regularization": 0.0,
+    "learning_rate": 0.1,
+    "loss": "squared_error",
+    "max_bins": 255,
+    "max_depth": null,
+    "max_features": 1.0,
+    "max_iter": 80,
+    "max_leaf_nodes": 12,
+    "min_samples_leaf": 50,
+    "monotonic_cst": null,
+    "n_iter_no_change": 10,
+    "quantile": null,
+    "random_state": 42,
+    "scoring": "loss",
+    "tol": 1e-07,
+    "validation_fraction": 0.1,
+    "verbose": 0,
+    "warm_start": false
+  },
+  "mlp": {
+    "activation": "relu",
+    "alpha": 0.1,
+    "batch_size": "auto",
+    "beta_1": 0.9,
+    "beta_2": 0.999,
+    "early_stopping": false,
+    "epsilon": 1e-08,
+    "hidden_layer_sizes": [
+      32
+    ],
+    "learning_rate": "constant",
+    "learning_rate_init": 0.001,
+    "loss": "squared_error",
+    "max_fun": 15000,
+    "max_iter": 35,
+    "momentum": 0.9,
+    "n_iter_no_change": 10,
+    "nesterovs_momentum": true,
+    "power_t": 0.5,
+    "random_state": 44,
+    "shuffle": false,
+    "solver": "adam",
+    "tol": 0.0001,
+    "validation_fraction": 0.1,
+    "verbose": false,
+    "warm_start": false
+  },
+  "cnn": "3x21x8 ReLU, SGD lr=.01, 100 batches x 8 epochs, Huber 2",
+  "blend": "mean(Delta,Boost,CNN)"
+}
