@@ -39,8 +39,10 @@ def git_commit() -> str:
         sha = subprocess.check_output(
             ["git", "rev-parse", "HEAD"], cwd=str(REPO_ROOT), stderr=subprocess.DEVNULL
         ).decode().strip()
+        # untracked-files=no: result files written by this run are untracked until
+        # committed and must not flip the flag; only edits to tracked files count.
         dirty = subprocess.check_output(
-            ["git", "status", "--porcelain"], cwd=str(REPO_ROOT), stderr=subprocess.DEVNULL
+            ["git", "status", "--porcelain", "--untracked-files=no"], cwd=str(REPO_ROOT), stderr=subprocess.DEVNULL
         ).decode().strip()
         return sha + ("-dirty" if dirty else "")
     except Exception:
