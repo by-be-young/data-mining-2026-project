@@ -1,0 +1,148 @@
+{
+  "task": "task1-cluster",
+  "exp_id": "20261221-2050_e3_dinov2_agglomerative_average_cosine",
+  "created_at": "2026-12-21T20:50:44+08:00",
+  "seed": 0,
+  "seeds": [
+    0
+  ],
+  "git_commit": "0663a02be20bcabddbf3a19d3df4857de14b2b0a",
+  "data": {
+    "dataset": "Cluster",
+    "n_samples": 600,
+    "n_clusters": 6
+  },
+  "config": {
+    "name": "e3_dinov2_agglomerative_average_cosine",
+    "feature": "dinov2_vitb14",
+    "preprocess": [
+      "l2"
+    ],
+    "model": "agglomerative",
+    "key_hyperparams": {
+      "linkage": "average",
+      "metric": "cosine"
+    },
+    "feature_dim_clustered": 768
+  },
+  "metrics": {
+    "acc": 1.0,
+    "acc_std": 0.0,
+    "nmi": 1.0,
+    "nmi_std": 0.0,
+    "ari": 1.0,
+    "ari_std": 0.0,
+    "silhouette": 0.9087709471809355,
+    "silhouette_std": 0.0,
+    "calinski_harabasz": 1100.870494271844,
+    "calinski_harabasz_std": 0.0,
+    "davies_bouldin": 0.5162271196937678,
+    "davies_bouldin_std": 0.0,
+    "per_seed": {
+      "acc": [
+        1.0
+      ],
+      "nmi": [
+        1.0
+      ],
+      "ari": [
+        1.0
+      ],
+      "silhouette": [
+        0.9087709471809355
+      ],
+      "calinski_harabasz": [
+        1100.870494271844
+      ],
+      "davies_bouldin": [
+        0.5162271196937678
+      ]
+    },
+    "stability_ari": null,
+    "silhouette_metric": "cosine",
+    "n_seeds": 1
+  },
+  "representative_seed": 0,
+  "confusion_matrix": [
+    [
+      0,
+      100,
+      0,
+      0,
+      0,
+      0
+    ],
+    [
+      0,
+      0,
+      0,
+      0,
+      100,
+      0
+    ],
+    [
+      0,
+      0,
+      100,
+      0,
+      0,
+      0
+    ],
+    [
+      0,
+      0,
+      0,
+      0,
+      0,
+      100
+    ],
+    [
+      100,
+      0,
+      0,
+      0,
+      0,
+      0
+    ],
+    [
+      0,
+      0,
+      0,
+      100,
+      0,
+      0
+    ]
+  ],
+  "confusion_matrix_rows_clusters": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5
+  ],
+  "confusion_matrix_cols_classes": [
+    "bottle",
+    "cable",
+    "leather",
+    "pill",
+    "tile",
+    "transistor"
+  ],
+  "label_mapping": {
+    "0": "cable",
+    "1": "tile",
+    "2": "leather",
+    "3": "transistor",
+    "4": "bottle",
+    "5": "pill"
+  },
+  "runtime_sec": 0.77,
+  "timing_sec": {
+    "feature": 0.0,
+    "preprocess": 0.0,
+    "clustering": 0.14,
+    "total": 0.77
+  },
+  "notes": "Unsupervised: labels (cluster_labels.json) are only used for evaluation after clustering."
+}

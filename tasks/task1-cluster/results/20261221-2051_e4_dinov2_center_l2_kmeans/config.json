@@ -1,0 +1,114 @@
+{
+  "exp_id": "20261221-2051_e4_dinov2_center_l2_kmeans",
+  "name": "e4_dinov2_center_l2_kmeans",
+  "description": "E4 ablation: DINOv2 ViT-B/14 center (subtract column mean) -> L2 -> KMeans",
+  "run": {
+    "config_path": "D:\\01-项目\\data-mining-2026-project\\tasks\\task1-cluster\\configs\\e4_dinov2_center_l2_kmeans.yaml",
+    "command": "python -m src.run --config D:\\01-项目\\data-mining-2026-project\\tasks\\task1-cluster\\configs\\e4_dinov2_center_l2_kmeans.yaml",
+    "created_at": "2026-12-21T20:51:06+08:00",
+    "git_commit": "0663a02be20bcabddbf3a19d3df4857de14b2b0a"
+  },
+  "experiment": {
+    "name": "e4_dinov2_center_l2_kmeans",
+    "description": "E4 ablation: DINOv2 ViT-B/14 center (subtract column mean) -> L2 -> KMeans",
+    "feature": "dinov2_vitb14",
+    "preprocess": [
+      "center",
+      "l2"
+    ],
+    "clustering": "kmeans",
+    "clustering_params": {
+      "n_init": 20,
+      "max_iter": 300
+    },
+    "n_clusters": 6,
+    "seeds": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9
+    ],
+    "silhouette_metric": "cosine",
+    "notes": "Unsupervised: labels (cluster_labels.json) are only used for evaluation after clustering."
+  },
+  "resolved": {
+    "feature_blocks": [
+      {
+        "feature": "dinov2_vitb14",
+        "model_tag": "vit_base_patch14_dinov2.lvd142m",
+        "hf_hub_id": "timm/vit_base_patch14_dinov2.lvd142m",
+        "hf_hub_url": "",
+        "input_size": 224,
+        "mean": [
+          0.48500001430511475,
+          0.4560000002384186,
+          0.4059999883174896
+        ],
+        "std": [
+          0.2290000021457672,
+          0.2240000069141388,
+          0.22499999403953552
+        ],
+        "dim": 768,
+        "n_params_m": 85.7,
+        "device": "cpu",
+        "batch_size": 64,
+        "torch_version": "2.16.0+cpu",
+        "timm_version": "1.0.32",
+        "extract_sec": 86.9,
+        "note": "DINOv2 ViT-B/14 self-supervised (LVD-142M), 768-d (timm / HF Hub)",
+        "cache_key": "dinov2_vitb14",
+        "n_samples": 600
+      }
+    ],
+    "feature_dim_clustered": 768,
+    "n_clusters": 6,
+    "seeds": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9
+    ],
+    "deterministic": false,
+    "silhouette_metric": "cosine",
+    "clustering_params": {
+      "n_init": 20,
+      "max_iter": 300
+    }
+  },
+  "environment": {
+    "python": "3.13.9",
+    "platform": "Windows-11-10.0.26300-SP0",
+    "numpy": "2.5.5",
+    "scipy": "1.18.1",
+    "scikit-learn": "1.10.0",
+    "pillow": "13.0.0",
+    "opencv": "5.1.0",
+    "scikit-image": "0.26.0",
+    "torch": "2.16.0+cpu",
+    "torchvision": "0.29.2+cpu",
+    "timm": "1.0.32",
+    "umap-learn": "0.6.1",
+    "matplotlib": "3.11.2",
+    "cuda_available": false,
+    "device": "cpu"
+  },
+  "timing_sec": {
+    "feature": 0.0,
+    "preprocess": 0.0,
+    "clustering": 1.46,
+    "total": 1.86
+  }
+}

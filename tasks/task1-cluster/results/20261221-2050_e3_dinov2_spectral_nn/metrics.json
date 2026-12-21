@@ -1,0 +1,213 @@
+{
+  "task": "task1-cluster",
+  "exp_id": "20261221-2050_e3_dinov2_spectral_nn",
+  "created_at": "2026-12-21T20:50:58+08:00",
+  "seed": 0,
+  "seeds": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9
+  ],
+  "git_commit": "0663a02be20bcabddbf3a19d3df4857de14b2b0a",
+  "data": {
+    "dataset": "Cluster",
+    "n_samples": 600,
+    "n_clusters": 6
+  },
+  "config": {
+    "name": "e3_dinov2_spectral_nn",
+    "feature": "dinov2_vitb14",
+    "preprocess": [
+      "l2"
+    ],
+    "model": "spectral",
+    "key_hyperparams": {
+      "affinity": "nearest_neighbors",
+      "n_neighbors": 15,
+      "assign_labels": "kmeans",
+      "n_init": 10
+    },
+    "feature_dim_clustered": 768
+  },
+  "metrics": {
+    "acc": 1.0,
+    "acc_std": 0.0,
+    "nmi": 1.0,
+    "nmi_std": 0.0,
+    "ari": 1.0,
+    "ari_std": 0.0,
+    "silhouette": 0.9087709471809354,
+    "silhouette_std": 1.1102230246251565e-16,
+    "calinski_harabasz": 1100.8704942718443,
+    "calinski_harabasz_std": 1.9023446532948482e-13,
+    "davies_bouldin": 0.5162271196937678,
+    "davies_bouldin_std": 6.080941944488117e-17,
+    "per_seed": {
+      "acc": [
+        1.0,
+        1.0,
+        1.0,
+        1.0,
+        1.0,
+        1.0,
+        1.0,
+        1.0,
+        1.0,
+        1.0
+      ],
+      "nmi": [
+        1.0,
+        1.0,
+        1.0,
+        1.0,
+        1.0,
+        1.0,
+        1.0,
+        1.0,
+        1.0,
+        1.0
+      ],
+      "ari": [
+        1.0,
+        1.0,
+        1.0,
+        1.0,
+        1.0,
+        1.0,
+        1.0,
+        1.0,
+        1.0,
+        1.0
+      ],
+      "silhouette": [
+        0.9087709471809355,
+        0.9087709471809355,
+        0.9087709471809355,
+        0.9087709471809355,
+        0.9087709471809355,
+        0.9087709471809355,
+        0.9087709471809355,
+        0.9087709471809355,
+        0.9087709471809355,
+        0.9087709471809355
+      ],
+      "calinski_harabasz": [
+        1100.8704942718448,
+        1100.8704942718443,
+        1100.870494271844,
+        1100.8704942718443,
+        1100.8704942718443,
+        1100.870494271844,
+        1100.8704942718443,
+        1100.8704942718443,
+        1100.8704942718443,
+        1100.870494271844
+      ],
+      "davies_bouldin": [
+        0.5162271196937677,
+        0.5162271196937678,
+        0.5162271196937677,
+        0.5162271196937678,
+        0.5162271196937678,
+        0.5162271196937678,
+        0.5162271196937678,
+        0.5162271196937678,
+        0.5162271196937677,
+        0.5162271196937678
+      ]
+    },
+    "stability_ari": 1.0,
+    "silhouette_metric": "cosine",
+    "n_seeds": 10
+  },
+  "representative_seed": 0,
+  "confusion_matrix": [
+    [
+      0,
+      100,
+      0,
+      0,
+      0,
+      0
+    ],
+    [
+      0,
+      0,
+      0,
+      100,
+      0,
+      0
+    ],
+    [
+      0,
+      0,
+      0,
+      0,
+      0,
+      100
+    ],
+    [
+      0,
+      0,
+      0,
+      0,
+      100,
+      0
+    ],
+    [
+      100,
+      0,
+      0,
+      0,
+      0,
+      0
+    ],
+    [
+      0,
+      0,
+      100,
+      0,
+      0,
+      0
+    ]
+  ],
+  "confusion_matrix_rows_clusters": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5
+  ],
+  "confusion_matrix_cols_classes": [
+    "bottle",
+    "cable",
+    "leather",
+    "pill",
+    "tile",
+    "transistor"
+  ],
+  "label_mapping": {
+    "0": "cable",
+    "1": "pill",
+    "2": "transistor",
+    "3": "tile",
+    "4": "bottle",
+    "5": "leather"
+  },
+  "runtime_sec": 1.18,
+  "timing_sec": {
+    "feature": 0.0,
+    "preprocess": 0.0,
+    "clustering": 0.79,
+    "total": 1.18
+  },
+  "notes": "Unsupervised: labels (cluster_labels.json) are only used for evaluation after clustering."
+}

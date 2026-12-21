@@ -1,0 +1,33 @@
+========================================================================
+[run] exp_id=20261221-2049_e0_pixel32_l2_kmeans  name=e0_pixel32_l2_kmeans
+[run] config=D:\01-项目\data-mining-2026-project\tasks\task1-cluster\configs\e0_pixel32_l2_kmeans.yaml
+[run] command=python -m src.run --config D:\01-项目\data-mining-2026-project\tasks\task1-cluster\configs\e0_pixel32_l2_kmeans.yaml
+[run] started_at=2026-12-21T20:49:59+08:00
+[run] git_commit=0663a02be20bcabddbf3a19d3df4857de14b2b0a
+[run] env={"python": "3.13.9", "platform": "Windows-11-10.0.26300-SP0", "numpy": "2.5.5", "scipy": "1.18.1", "scikit-learn": "1.10.0", "pillow": "13.0.0", "opencv": "5.1.0", "scikit-image": "0.26.0", "torch": "2.16.0+cpu", "torchvision": "0.29.2+cpu", "timm": "1.0.32", "umap-learn": "0.6.1", "matplotlib": "3.11.2", "cuda_available": false, "device": "cpu"}
+[run] description=E0 baseline: raw 32x32 RGB pixels (3072-d) + L2 normalization + KMeans
+[feature] pixel: shape=(600, 3072) | {"feature": "pixel", "size": 32, "dim": 3072, "cache_key": "pixel_32", "n_samples": 600}
+[preprocess] input dim=3072
+[preprocess] after l2: dim=3072
+[cluster] kmeans seed=0 params={"n_init": 20, "max_iter": 300} cluster_sizes=[100, 100, 100, 100, 100, 100]
+[cluster] kmeans seed=1 params={"n_init": 20, "max_iter": 300} cluster_sizes=[100, 100, 100, 100, 100, 100]
+[cluster] kmeans seed=2 params={"n_init": 20, "max_iter": 300} cluster_sizes=[100, 100, 100, 100, 100, 100]
+[cluster] kmeans seed=3 params={"n_init": 20, "max_iter": 300} cluster_sizes=[100, 100, 100, 100, 100, 100]
+[cluster] kmeans seed=4 params={"n_init": 20, "max_iter": 300} cluster_sizes=[100, 100, 100, 100, 100, 100]
+[cluster] kmeans seed=5 params={"n_init": 20, "max_iter": 300} cluster_sizes=[100, 100, 100, 100, 100, 100]
+[cluster] kmeans seed=6 params={"n_init": 20, "max_iter": 300} cluster_sizes=[100, 100, 100, 100, 100, 100]
+[cluster] kmeans seed=7 params={"n_init": 20, "max_iter": 300} cluster_sizes=[100, 100, 100, 100, 100, 100]
+[cluster] kmeans seed=8 params={"n_init": 20, "max_iter": 300} cluster_sizes=[100, 100, 100, 100, 100, 100]
+[cluster] kmeans seed=9 params={"n_init": 20, "max_iter": 300} cluster_sizes=[100, 100, 100, 100, 100, 100]
+[eval] seed=0 {"acc": 1.0, "nmi": 1.0, "ari": 1.0, "silhouette": 0.6138, "calinski_harabasz": 1126.4573, "davies_bouldin": 0.7227}
+[eval] seed=1 {"acc": 1.0, "nmi": 1.0, "ari": 1.0, "silhouette": 0.6138, "calinski_harabasz": 1126.4573, "davies_bouldin": 0.7227}
+[eval] seed=2 {"acc": 1.0, "nmi": 1.0, "ari": 1.0, "silhouette": 0.6138, "calinski_harabasz": 1126.4573, "davies_bouldin": 0.7227}
+[eval] seed=3 {"acc": 1.0, "nmi": 1.0, "ari": 1.0, "silhouette": 0.6138, "calinski_harabasz": 1126.4573, "davies_bouldin": 0.7227}
+[eval] seed=4 {"acc": 1.0, "nmi": 1.0, "ari": 1.0, "silhouette": 0.6138, "calinski_harabasz": 1126.4573, "davies_bouldin": 0.7227}
+[eval] seed=5 {"acc": 1.0, "nmi": 1.0, "ari": 1.0, "silhouette": 0.6138, "calinski_harabasz": 1126.4573, "davies_bouldin": 0.7227}
+[eval] seed=6 {"acc": 1.0, "nmi": 1.0, "ari": 1.0, "silhouette": 0.6138, "calinski_harabasz": 1126.4573, "davies_bouldin": 0.7227}
+[eval] seed=7 {"acc": 1.0, "nmi": 1.0, "ari": 1.0, "silhouette": 0.6138, "calinski_harabasz": 1126.4573, "davies_bouldin": 0.7227}
+[eval] seed=8 {"acc": 1.0, "nmi": 1.0, "ari": 1.0, "silhouette": 0.6138, "calinski_harabasz": 1126.4573, "davies_bouldin": 0.7227}
+[eval] seed=9 {"acc": 1.0, "nmi": 1.0, "ari": 1.0, "silhouette": 0.6138, "calinski_harabasz": 1126.4573, "davies_bouldin": 0.7227}
+[summary] ACC=1.0000±0.0000  NMI=1.0000±0.0000  ARI=1.0000±0.0000  Sil=0.6138 (0.6138±0.0000)  CH=1126.5  DB=0.7227  stability=1.0
+[done] results -> D:\01-项目\data-mining-2026-project\tasks\task1-cluster\results\20261221-2049_e0_pixel32_l2_kmeans  (12.07s)

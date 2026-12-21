@@ -1,0 +1,34 @@
+========================================================================
+[run] exp_id=20261221-2050_e1_handcrafted_kmeans  name=e1_handcrafted_kmeans
+[run] config=D:\01-项目\data-mining-2026-project\tasks\task1-cluster\configs\e1_handcrafted_kmeans.yaml
+[run] command=python -m src.run --config D:\01-项目\data-mining-2026-project\tasks\task1-cluster\configs\e1_handcrafted_kmeans.yaml
+[run] started_at=2026-12-21T20:50:18+08:00
+[run] git_commit=0663a02be20bcabddbf3a19d3df4857de14b2b0a
+[run] env={"python": "3.13.9", "platform": "Windows-11-10.0.26300-SP0", "numpy": "2.5.5", "scipy": "1.18.1", "scikit-learn": "1.10.0", "pillow": "13.0.0", "opencv": "5.1.0", "scikit-image": "0.26.0", "torch": "2.16.0+cpu", "torchvision": "0.29.2+cpu", "timm": "1.0.32", "umap-learn": "0.6.1", "matplotlib": "3.11.2", "cuda_available": false, "device": "cpu"}
+[run] description=E1 classical feature: concat[colorhist, hog, lbp, glcm, gabor] (1690-d) -> standardize -> L2 -> KMeans
+[feature] handcrafted: shape=(600, 1690) | {"feature": "handcrafted", "components": ["colorhist", "hog", "lbp", "glcm", "gabor"], "component_dims": [288, 1296, 40, 18, 48], "input_size": 224, "dim": 1690, "cache_key": "handcrafted", "n_samples": 600}
+[preprocess] input dim=1690
+[preprocess] after standardize: dim=1690
+[preprocess] after l2: dim=1690
+[cluster] kmeans seed=0 params={"n_init": 20, "max_iter": 300} cluster_sizes=[100, 100, 100, 100, 100, 100]
+[cluster] kmeans seed=1 params={"n_init": 20, "max_iter": 300} cluster_sizes=[100, 100, 100, 100, 100, 100]
+[cluster] kmeans seed=2 params={"n_init": 20, "max_iter": 300} cluster_sizes=[100, 100, 100, 100, 100, 100]
+[cluster] kmeans seed=3 params={"n_init": 20, "max_iter": 300} cluster_sizes=[100, 100, 100, 100, 100, 100]
+[cluster] kmeans seed=4 params={"n_init": 20, "max_iter": 300} cluster_sizes=[100, 100, 100, 100, 100, 100]
+[cluster] kmeans seed=5 params={"n_init": 20, "max_iter": 300} cluster_sizes=[100, 100, 100, 100, 100, 100]
+[cluster] kmeans seed=6 params={"n_init": 20, "max_iter": 300} cluster_sizes=[100, 100, 100, 100, 100, 100]
+[cluster] kmeans seed=7 params={"n_init": 20, "max_iter": 300} cluster_sizes=[100, 100, 100, 100, 100, 100]
+[cluster] kmeans seed=8 params={"n_init": 20, "max_iter": 300} cluster_sizes=[100, 100, 100, 100, 100, 100]
+[cluster] kmeans seed=9 params={"n_init": 20, "max_iter": 300} cluster_sizes=[100, 100, 100, 100, 100, 100]
+[eval] seed=0 {"acc": 1.0, "nmi": 1.0, "ari": 1.0, "silhouette": 0.7865, "calinski_harabasz": 507.9737, "davies_bouldin": 0.797}
+[eval] seed=1 {"acc": 1.0, "nmi": 1.0, "ari": 1.0, "silhouette": 0.7865, "calinski_harabasz": 507.9737, "davies_bouldin": 0.797}
+[eval] seed=2 {"acc": 1.0, "nmi": 1.0, "ari": 1.0, "silhouette": 0.7865, "calinski_harabasz": 507.9737, "davies_bouldin": 0.797}
+[eval] seed=3 {"acc": 1.0, "nmi": 1.0, "ari": 1.0, "silhouette": 0.7865, "calinski_harabasz": 507.9737, "davies_bouldin": 0.797}
+[eval] seed=4 {"acc": 1.0, "nmi": 1.0, "ari": 1.0, "silhouette": 0.7865, "calinski_harabasz": 507.9737, "davies_bouldin": 0.797}
+[eval] seed=5 {"acc": 1.0, "nmi": 1.0, "ari": 1.0, "silhouette": 0.7865, "calinski_harabasz": 507.9737, "davies_bouldin": 0.797}
+[eval] seed=6 {"acc": 1.0, "nmi": 1.0, "ari": 1.0, "silhouette": 0.7865, "calinski_harabasz": 507.9737, "davies_bouldin": 0.797}
+[eval] seed=7 {"acc": 1.0, "nmi": 1.0, "ari": 1.0, "silhouette": 0.7865, "calinski_harabasz": 507.9737, "davies_bouldin": 0.797}
+[eval] seed=8 {"acc": 1.0, "nmi": 1.0, "ari": 1.0, "silhouette": 0.7865, "calinski_harabasz": 507.9737, "davies_bouldin": 0.797}
+[eval] seed=9 {"acc": 1.0, "nmi": 1.0, "ari": 1.0, "silhouette": 0.7865, "calinski_harabasz": 507.9737, "davies_bouldin": 0.797}
+[summary] ACC=1.0000±0.0000  NMI=1.0000±0.0000  ARI=1.0000±0.0000  Sil=0.7865 (0.7865±0.0000)  CH=508.0  DB=0.7970  stability=1.0
+[done] results -> D:\01-项目\data-mining-2026-project\tasks\task1-cluster\results\20261221-2050_e1_handcrafted_kmeans  (3.64s)
