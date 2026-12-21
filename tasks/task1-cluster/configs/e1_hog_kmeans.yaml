@@ -1,0 +1,25 @@
+name: e1_hog_kmeans
+description: 'E1 classical feature: HOG descriptor, 32px cells, 2x2 blocks, 9 orientations
+  (1296-d) + KMeans'
+feature: hog
+preprocess:
+- l2
+clustering: kmeans
+clustering_params:
+  n_init: 20
+  max_iter: 300
+n_clusters: 6
+seeds:
+- 0
+- 1
+- 2
+- 3
+- 4
+- 5
+- 6
+- 7
+- 8
+- 9
+silhouette_metric: cosine
+notes: 'Unsupervised: labels (cluster_labels.json) are only used for evaluation after
+  clustering.'

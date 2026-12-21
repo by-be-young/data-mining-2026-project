@@ -1,0 +1,34 @@
+========================================================================
+[run] exp_id=20261221-2050_e1_glcm_kmeans  name=e1_glcm_kmeans
+[run] config=D:\01-项目\data-mining-2026-project\tasks\task1-cluster\configs\e1_glcm_kmeans.yaml
+[run] command=python -m src.run --config D:\01-项目\data-mining-2026-project\tasks\task1-cluster\configs\e1_glcm_kmeans.yaml
+[run] started_at=2026-12-21T20:50:16+08:00
+[run] git_commit=0663a02be20bcabddbf3a19d3df4857de14b2b0a
+[run] env={"python": "3.13.9", "platform": "Windows-11-10.0.26300-SP0", "numpy": "2.5.5", "scipy": "1.18.1", "scikit-learn": "1.10.0", "pillow": "13.0.0", "opencv": "5.1.0", "scikit-image": "0.26.0", "torch": "2.16.0+cpu", "torchvision": "0.29.2+cpu", "timm": "1.0.32", "umap-learn": "0.6.1", "matplotlib": "3.11.2", "cuda_available": false, "device": "cpu"}
+[run] description=E1 classical feature: GLCM contrast/dissimilarity/homogeneity/energy/correlation/ASM, 3 distances averaged over 4 angles (18-d) + KMeans
+[feature] glcm: shape=(600, 18) | {"feature": "glcm", "input_size": 224, "dim": 18, "extract_sec": 1.1, "cache_key": "glcm", "n_samples": 600}
+[preprocess] input dim=18
+[preprocess] after standardize: dim=18
+[preprocess] after l2: dim=18
+[cluster] kmeans seed=0 params={"n_init": 20, "max_iter": 300} cluster_sizes=[144, 100, 100, 100, 100, 56]
+[cluster] kmeans seed=1 params={"n_init": 20, "max_iter": 300} cluster_sizes=[144, 100, 100, 100, 100, 56]
+[cluster] kmeans seed=2 params={"n_init": 20, "max_iter": 300} cluster_sizes=[56, 100, 100, 100, 144, 100]
+[cluster] kmeans seed=3 params={"n_init": 20, "max_iter": 300} cluster_sizes=[100, 56, 100, 100, 144, 100]
+[cluster] kmeans seed=4 params={"n_init": 20, "max_iter": 300} cluster_sizes=[144, 100, 100, 100, 100, 56]
+[cluster] kmeans seed=5 params={"n_init": 20, "max_iter": 300} cluster_sizes=[100, 144, 100, 100, 100, 56]
+[cluster] kmeans seed=6 params={"n_init": 20, "max_iter": 300} cluster_sizes=[100, 144, 100, 100, 100, 56]
+[cluster] kmeans seed=7 params={"n_init": 20, "max_iter": 300} cluster_sizes=[144, 100, 100, 100, 100, 56]
+[cluster] kmeans seed=8 params={"n_init": 20, "max_iter": 300} cluster_sizes=[100, 100, 56, 100, 100, 144]
+[cluster] kmeans seed=9 params={"n_init": 20, "max_iter": 300} cluster_sizes=[100, 56, 100, 100, 144, 100]
+[eval] seed=0 {"acc": 0.9267, "nmi": 0.9262, "ari": 0.8651, "silhouette": 0.8684, "calinski_harabasz": 4324.8911, "davies_bouldin": 0.3972}
+[eval] seed=1 {"acc": 0.9267, "nmi": 0.9262, "ari": 0.8651, "silhouette": 0.8684, "calinski_harabasz": 4324.8911, "davies_bouldin": 0.3972}
+[eval] seed=2 {"acc": 0.9267, "nmi": 0.9262, "ari": 0.8651, "silhouette": 0.8684, "calinski_harabasz": 4324.8911, "davies_bouldin": 0.3972}
+[eval] seed=3 {"acc": 0.9267, "nmi": 0.9262, "ari": 0.8651, "silhouette": 0.8684, "calinski_harabasz": 4324.8911, "davies_bouldin": 0.3972}
+[eval] seed=4 {"acc": 0.9267, "nmi": 0.9262, "ari": 0.8651, "silhouette": 0.8684, "calinski_harabasz": 4324.8911, "davies_bouldin": 0.3972}
+[eval] seed=5 {"acc": 0.9267, "nmi": 0.9262, "ari": 0.8651, "silhouette": 0.8684, "calinski_harabasz": 4324.8911, "davies_bouldin": 0.3972}
+[eval] seed=6 {"acc": 0.9267, "nmi": 0.9262, "ari": 0.8651, "silhouette": 0.8684, "calinski_harabasz": 4324.8911, "davies_bouldin": 0.3972}
+[eval] seed=7 {"acc": 0.9267, "nmi": 0.9262, "ari": 0.8651, "silhouette": 0.8684, "calinski_harabasz": 4324.8911, "davies_bouldin": 0.3972}
+[eval] seed=8 {"acc": 0.9267, "nmi": 0.9262, "ari": 0.8651, "silhouette": 0.8684, "calinski_harabasz": 4324.8911, "davies_bouldin": 0.3972}
+[eval] seed=9 {"acc": 0.9267, "nmi": 0.9262, "ari": 0.8651, "silhouette": 0.8684, "calinski_harabasz": 4324.8911, "davies_bouldin": 0.3972}
+[summary] ACC=0.9267±0.0000  NMI=0.9262±0.0000  ARI=0.8651±0.0000  Sil=0.8684 (0.8684±0.0000)  CH=4324.9  DB=0.3972  stability=1.0
+[done] results -> D:\01-项目\data-mining-2026-project\tasks\task1-cluster\results\20261221-2050_e1_glcm_kmeans  (1.7s)

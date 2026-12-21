@@ -1,0 +1,25 @@
+name: e3_dinov2_gmm_diag
+description: E3 GMM (diag covariance) on L2-normalized DINOv2 ViT-B/14 features (768-d)
+feature: dinov2_vitb14
+preprocess:
+- l2
+clustering: gmm
+clustering_params:
+  covariance_type: diag
+  n_init: 5
+  max_iter: 200
+n_clusters: 6
+seeds:
+- 0
+- 1
+- 2
+- 3
+- 4
+- 5
+- 6
+- 7
+- 8
+- 9
+silhouette_metric: cosine
+notes: 'Unsupervised: labels (cluster_labels.json) are only used for evaluation after
+  clustering.'

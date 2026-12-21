@@ -1,0 +1,25 @@
+name: e2_convnext_tiny_kmeans
+description: 'E2 deep feature: ConvNeXt-Tiny (ImageNet-1k supervised), 224x224 input,
+  global pooled feature + L2 + KMeans'
+feature: convnext_tiny
+preprocess:
+- l2
+clustering: kmeans
+clustering_params:
+  n_init: 20
+  max_iter: 300
+n_clusters: 6
+seeds:
+- 0
+- 1
+- 2
+- 3
+- 4
+- 5
+- 6
+- 7
+- 8
+- 9
+silhouette_metric: cosine
+notes: 'Unsupervised: labels (cluster_labels.json) are only used for evaluation after
+  clustering.'

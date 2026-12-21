@@ -1,0 +1,35 @@
+========================================================================
+[run] exp_id=20261221-2051_e4_dinov2_pca128_whiten_kmeans  name=e4_dinov2_pca128_whiten_kmeans
+[run] config=D:\01-项目\data-mining-2026-project\tasks\task1-cluster\configs\e4_dinov2_pca128_whiten_kmeans.yaml
+[run] command=python -m src.run --config D:\01-项目\data-mining-2026-project\tasks\task1-cluster\configs\e4_dinov2_pca128_whiten_kmeans.yaml
+[run] started_at=2026-12-21T20:51:09+08:00
+[run] git_commit=0663a02be20bcabddbf3a19d3df4857de14b2b0a
+[run] env={"python": "3.13.9", "platform": "Windows-11-10.0.26300-SP0", "numpy": "2.5.5", "scipy": "1.18.1", "scikit-learn": "1.10.0", "pillow": "13.0.0", "opencv": "5.1.0", "scikit-image": "0.26.0", "torch": "2.16.0+cpu", "torchvision": "0.29.2+cpu", "timm": "1.0.32", "umap-learn": "0.6.1", "matplotlib": "3.11.2", "cuda_available": false, "device": "cpu"}
+[run] description=E4 ablation: DINOv2 ViT-B/14 L2 -> PCA(128, whitened) -> KMeans
+[feature] dinov2_vitb14: shape=(600, 768) | {"feature": "dinov2_vitb14", "model_tag": "vit_base_patch14_dinov2.lvd142m", "hf_hub_id": "timm/vit_base_patch14_dinov2.lvd142m", "hf_hub_url": "", "input_size": 224, "mean": [0.48500001430511475, 0.4560000002384186, 0.4059999883174896], "std": [0.2290000021457672, 0.2240000069141388, 0.22499999403953552], "dim": 768, "n_params_m": 85.7, "device": "cpu", "batch_size": 64, "torch_version": "2.16.0+cpu", "timm_version": "1.0.32", "extract_sec": 86.9, "note": "DINOv2 ViT-B/14 self-supervised (LVD-142M), 768-d (timm / HF Hub)", "cache_key": "dinov2_vitb14", "n_samples": 600}
+[preprocess] input dim=768
+[preprocess] after l2: dim=768
+[preprocess] pca_whiten -> 128 (explained var=0.9871)
+[preprocess] after {'pca_whiten': 128}: dim=128
+[cluster] kmeans seed=0 params={"n_init": 20, "max_iter": 300} cluster_sizes=[44, 48, 116, 133, 90, 169]
+[cluster] kmeans seed=1 params={"n_init": 20, "max_iter": 300} cluster_sizes=[53, 26, 23, 115, 293, 90]
+[cluster] kmeans seed=2 params={"n_init": 20, "max_iter": 300} cluster_sizes=[13, 29, 439, 51, 32, 36]
+[cluster] kmeans seed=3 params={"n_init": 20, "max_iter": 300} cluster_sizes=[19, 45, 37, 363, 93, 43]
+[cluster] kmeans seed=4 params={"n_init": 20, "max_iter": 300} cluster_sizes=[44, 39, 34, 407, 38, 38]
+[cluster] kmeans seed=5 params={"n_init": 20, "max_iter": 300} cluster_sizes=[322, 48, 34, 156, 22, 18]
+[cluster] kmeans seed=6 params={"n_init": 20, "max_iter": 300} cluster_sizes=[32, 364, 74, 42, 64, 24]
+[cluster] kmeans seed=7 params={"n_init": 20, "max_iter": 300} cluster_sizes=[105, 23, 148, 21, 274, 29]
+[cluster] kmeans seed=8 params={"n_init": 20, "max_iter": 300} cluster_sizes=[34, 39, 143, 268, 65, 51]
+[cluster] kmeans seed=9 params={"n_init": 20, "max_iter": 300} cluster_sizes=[40, 24, 52, 212, 249, 23]
+[eval] seed=0 {"acc": 0.4683, "nmi": 0.35, "ari": 0.2272, "silhouette": 0.022, "calinski_harabasz": 3.6692, "davies_bouldin": 7.9488}
+[eval] seed=1 {"acc": 0.4817, "nmi": 0.3699, "ari": 0.1821, "silhouette": 0.0189, "calinski_harabasz": 3.723, "davies_bouldin": 7.2633}
+[eval] seed=2 {"acc": 0.3883, "nmi": 0.3714, "ari": 0.0858, "silhouette": 0.0159, "calinski_harabasz": 3.6023, "davies_bouldin": 5.3766}
+[eval] seed=3 {"acc": 0.425, "nmi": 0.3254, "ari": 0.0765, "silhouette": 0.0173, "calinski_harabasz": 3.733, "davies_bouldin": 6.7312}
+[eval] seed=4 {"acc": 0.4217, "nmi": 0.4058, "ari": 0.1081, "silhouette": 0.0217, "calinski_harabasz": 3.8966, "davies_bouldin": 5.7269}
+[eval] seed=5 {"acc": 0.3783, "nmi": 0.3086, "ari": 0.1112, "silhouette": 0.0149, "calinski_harabasz": 3.6276, "davies_bouldin": 6.9755}
+[eval] seed=6 {"acc": 0.42, "nmi": 0.3848, "ari": 0.1256, "silhouette": 0.0196, "calinski_harabasz": 3.7125, "davies_bouldin": 6.5775}
+[eval] seed=7 {"acc": 0.51, "nmi": 0.4628, "ari": 0.2997, "silhouette": 0.0167, "calinski_harabasz": 3.7038, "davies_bouldin": 6.9785}
+[eval] seed=8 {"acc": 0.4733, "nmi": 0.3554, "ari": 0.1478, "silhouette": 0.0232, "calinski_harabasz": 3.7435, "davies_bouldin": 7.517}
+[eval] seed=9 {"acc": 0.3783, "nmi": 0.282, "ari": 0.0938, "silhouette": 0.0182, "calinski_harabasz": 3.6746, "davies_bouldin": 7.3278}
+[summary] ACC=0.4345±0.0441  NMI=0.3616±0.0485  ARI=0.1458±0.0677  Sil=0.0188 (0.0188±0.0026)  CH=3.7  DB=6.8423  stability=0.0435
+[done] results -> D:\01-项目\data-mining-2026-project\tasks\task1-cluster\results\20261221-2051_e4_dinov2_pca128_whiten_kmeans  (1.45s)

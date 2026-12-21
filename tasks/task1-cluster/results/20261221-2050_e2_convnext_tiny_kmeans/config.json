@@ -1,0 +1,113 @@
+{
+  "exp_id": "20261221-2050_e2_convnext_tiny_kmeans",
+  "name": "e2_convnext_tiny_kmeans",
+  "description": "E2 deep feature: ConvNeXt-Tiny (ImageNet-1k supervised), 224x224 input, global pooled feature + L2 + KMeans",
+  "run": {
+    "config_path": "D:\\01-项目\\data-mining-2026-project\\tasks\\task1-cluster\\configs\\e2_convnext_tiny_kmeans.yaml",
+    "command": "python -m src.run --config D:\\01-项目\\data-mining-2026-project\\tasks\\task1-cluster\\configs\\e2_convnext_tiny_kmeans.yaml",
+    "created_at": "2026-12-21T20:50:31+08:00",
+    "git_commit": "0663a02be20bcabddbf3a19d3df4857de14b2b0a"
+  },
+  "experiment": {
+    "name": "e2_convnext_tiny_kmeans",
+    "description": "E2 deep feature: ConvNeXt-Tiny (ImageNet-1k supervised), 224x224 input, global pooled feature + L2 + KMeans",
+    "feature": "convnext_tiny",
+    "preprocess": [
+      "l2"
+    ],
+    "clustering": "kmeans",
+    "clustering_params": {
+      "n_init": 20,
+      "max_iter": 300
+    },
+    "n_clusters": 6,
+    "seeds": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9
+    ],
+    "silhouette_metric": "cosine",
+    "notes": "Unsupervised: labels (cluster_labels.json) are only used for evaluation after clustering."
+  },
+  "resolved": {
+    "feature_blocks": [
+      {
+        "feature": "convnext_tiny",
+        "model_tag": "convnext_tiny.in12k_ft_in1k",
+        "hf_hub_id": "timm/convnext_tiny.in12k_ft_in1k",
+        "hf_hub_url": "",
+        "input_size": 224,
+        "mean": [
+          0.48500001430511475,
+          0.4560000002384186,
+          0.4059999883174896
+        ],
+        "std": [
+          0.2290000021457672,
+          0.2240000069141388,
+          0.22499999403953552
+        ],
+        "dim": 768,
+        "n_params_m": 27.8,
+        "device": "cpu",
+        "batch_size": 64,
+        "torch_version": "2.16.0+cpu",
+        "timm_version": "1.0.32",
+        "extract_sec": 24.4,
+        "note": "ConvNeXt-Tiny, ImageNet-1k supervised (timm / HF Hub)",
+        "cache_key": "convnext_tiny",
+        "n_samples": 600
+      }
+    ],
+    "feature_dim_clustered": 768,
+    "n_clusters": 6,
+    "seeds": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9
+    ],
+    "deterministic": false,
+    "silhouette_metric": "cosine",
+    "clustering_params": {
+      "n_init": 20,
+      "max_iter": 300
+    }
+  },
+  "environment": {
+    "python": "3.13.9",
+    "platform": "Windows-11-10.0.26300-SP0",
+    "numpy": "2.5.5",
+    "scipy": "1.18.1",
+    "scikit-learn": "1.10.0",
+    "pillow": "13.0.0",
+    "opencv": "5.1.0",
+    "scikit-image": "0.26.0",
+    "torch": "2.16.0+cpu",
+    "torchvision": "0.29.2+cpu",
+    "timm": "1.0.32",
+    "umap-learn": "0.6.1",
+    "matplotlib": "3.11.2",
+    "cuda_available": false,
+    "device": "cpu"
+  },
+  "timing_sec": {
+    "feature": 0.0,
+    "preprocess": 0.0,
+    "clustering": 1.93,
+    "total": 2.52
+  }
+}

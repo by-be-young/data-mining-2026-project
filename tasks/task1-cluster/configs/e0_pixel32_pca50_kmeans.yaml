@@ -1,0 +1,29 @@
+name: e0_pixel32_pca50_kmeans
+description: 'E0 baseline: raw 32x32 pixels -> standardize -> PCA(50) -> L2 -> KMeans'
+feature:
+  name: pixel
+  params:
+    size: 32
+preprocess:
+- standardize
+- pca: 50
+- l2
+clustering: kmeans
+clustering_params:
+  n_init: 20
+  max_iter: 300
+n_clusters: 6
+seeds:
+- 0
+- 1
+- 2
+- 3
+- 4
+- 5
+- 6
+- 7
+- 8
+- 9
+silhouette_metric: cosine
+notes: 'Unsupervised: labels (cluster_labels.json) are only used for evaluation after
+  clustering.'

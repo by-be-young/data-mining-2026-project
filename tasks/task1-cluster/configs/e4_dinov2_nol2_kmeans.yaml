@@ -1,0 +1,23 @@
+name: e4_dinov2_nol2_kmeans
+description: 'E4 ablation: raw DINOv2 ViT-B/14 features (no L2 normalization) -> KMeans'
+feature: dinov2_vitb14
+preprocess: []
+clustering: kmeans
+clustering_params:
+  n_init: 20
+  max_iter: 300
+n_clusters: 6
+seeds:
+- 0
+- 1
+- 2
+- 3
+- 4
+- 5
+- 6
+- 7
+- 8
+- 9
+silhouette_metric: euclidean
+notes: 'Unsupervised: labels (cluster_labels.json) are only used for evaluation after
+  clustering.'

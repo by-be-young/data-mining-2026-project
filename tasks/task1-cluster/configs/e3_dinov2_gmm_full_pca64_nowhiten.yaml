@@ -1,0 +1,26 @@
+name: e3_dinov2_gmm_full_pca64_nowhiten
+description: 'E3 GMM (full covariance) on PCA(64)-reduced (no whitening) L2 features of DINOv2 ViT-B/14'
+feature: dinov2_vitb14
+preprocess:
+- l2
+- pca: 64
+- l2
+clustering: gmm
+clustering_params:
+  covariance_type: full
+  n_init: 5
+  max_iter: 200
+n_clusters: 6
+seeds:
+- 0
+- 1
+- 2
+- 3
+- 4
+- 5
+- 6
+- 7
+- 8
+- 9
+silhouette_metric: cosine
+notes: "Unsupervised: labels (cluster_labels.json) are only used for evaluation after clustering."
