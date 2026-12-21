@@ -43,6 +43,8 @@ report/**/build-*/
 *.xdv
 *.synctex.gz
 *.log
+# 例外：实验结果目录下的 run.log 必须入库（docs/experiment-protocol.md 结果记录清单）
+!tasks/*/results/**/run.log
 
 # ---- 系统与编辑器 ----
 .DS_Store

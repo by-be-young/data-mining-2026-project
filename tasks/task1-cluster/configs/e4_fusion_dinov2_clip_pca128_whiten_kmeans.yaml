@@ -1,0 +1,30 @@
+name: e4_fusion_dinov2_clip_pca128_whiten_kmeans
+description: 'E4 fusion: L2(DINOv2) concat L2(CLIP) -> L2 -> PCA(128, whitened) ->
+  KMeans'
+feature:
+  fusion:
+  - dinov2_vitb14
+  - clip_vitb16
+  mode: l2_concat
+preprocess:
+- l2
+- pca_whiten: 128
+clustering: kmeans
+clustering_params:
+  n_init: 20
+  max_iter: 300
+n_clusters: 6
+seeds:
+- 0
+- 1
+- 2
+- 3
+- 4
+- 5
+- 6
+- 7
+- 8
+- 9
+silhouette_metric: cosine
+notes: 'Unsupervised: labels (cluster_labels.json) are only used for evaluation after
+  clustering.'

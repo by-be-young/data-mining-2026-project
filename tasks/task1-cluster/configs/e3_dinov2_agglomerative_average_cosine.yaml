@@ -1,0 +1,16 @@
+name: e3_dinov2_agglomerative_average_cosine
+description: E3 Agglomerative (average linkage, cosine) on L2-normalized DINOv2 ViT-B/14
+  features; deterministic
+feature: dinov2_vitb14
+preprocess:
+- l2
+clustering: agglomerative
+clustering_params:
+  linkage: average
+  metric: cosine
+n_clusters: 6
+seeds:
+- 0
+silhouette_metric: cosine
+notes: 'Unsupervised: labels (cluster_labels.json) are only used for evaluation after
+  clustering.'
