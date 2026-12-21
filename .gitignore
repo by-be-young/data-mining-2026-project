@@ -1,0 +1,51 @@
+# ---- 数据：原始 / 派生 / 外部资源一律不入库 ----
+/data/raw/
+/data/processed/
+/data/external/
+data/raw/
+data/processed/
+data/external/
+
+# ---- Python ----
+__pycache__/
+*.py[cod]
+*.egg-info/
+.venv/
+venv/
+.env
+.env.*
+.ipynb_checkpoints/
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+
+# ---- 模型权重与大型二进制 ----
+*.pt
+*.pth
+*.ckpt
+*.safetensors
+*.onnx
+*.h5
+*.pkl
+*.joblib
+
+# ---- LaTeX 编译产物 ----
+report/build-course-report/
+report/course-report.pdf
+report/**/build-*/
+*.aux
+*.bbl
+*.blg
+*.fdb_latexmk
+*.fls
+*.out
+*.toc
+*.xdv
+*.synctex.gz
+*.log
+
+# ---- 系统与编辑器 ----
+.DS_Store
+Thumbs.db
+.idea/
+.vscode/
