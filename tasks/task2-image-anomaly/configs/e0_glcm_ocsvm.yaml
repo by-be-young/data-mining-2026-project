@@ -1,0 +1,33 @@
+name: e0_glcm_ocsvm
+group: E0
+paradigm: single_class
+feature: glcm
+preprocess:
+- standardize
+model: ocsvm
+param_grid:
+- nu: 0.01
+  gamma: scale
+- nu: 0.01
+  gamma: 0.001
+- nu: 0.01
+  gamma: 0.01
+- nu: 0.05
+  gamma: scale
+- nu: 0.05
+  gamma: 0.001
+- nu: 0.05
+  gamma: 0.01
+- nu: 0.1
+  gamma: scale
+- nu: 0.1
+  gamma: 0.001
+- nu: 0.1
+  gamma: 0.01
+threshold_rule: val_f1
+seeds:
+- 0
+- 1
+- 2
+description: 'E0 single-feature comparison: glcm + StandardScaler + One-Class SVM
+  (nu/gamma grid on val)'

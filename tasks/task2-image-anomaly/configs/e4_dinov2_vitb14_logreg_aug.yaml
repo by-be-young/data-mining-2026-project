@@ -1,0 +1,36 @@
+name: e4_dinov2_vitb14_logreg_aug
+group: E4
+paradigm: supervised
+feature: dinov2_vitb14
+preprocess:
+- standardize
+model: logreg
+param_grid:
+- C: 0.01
+  class_weight: null
+- C: 0.01
+  class_weight: balanced
+- C: 0.1
+  class_weight: null
+- C: 0.1
+  class_weight: balanced
+- C: 1.0
+  class_weight: null
+- C: 1.0
+  class_weight: balanced
+- C: 10.0
+  class_weight: null
+- C: 10.0
+  class_weight: balanced
+augment:
+- hflip
+- vflip
+tta:
+- none
+threshold_rule: val_f1
+seeds:
+- 0
+- 1
+- 2
+description: 'E4 ablation (augmentation): DINOv2 ViT-B/14 + LogReg; training set augmented
+  with hflip+vflip features (2x rows), no TTA'

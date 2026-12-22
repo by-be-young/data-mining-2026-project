@@ -1,0 +1,46 @@
+name: e3_padim_dinov2_vitb14
+group: E3
+paradigm: single_class
+feature: patch_dinov2_vitb14
+model: padim
+param_grid:
+- d_sel: 64
+  cov_reg: 0.01
+  agg: max
+  topk: 5
+- d_sel: 64
+  cov_reg: 0.01
+  agg: topk_mean
+  topk: 5
+- d_sel: 64
+  cov_reg: 0.05
+  agg: max
+  topk: 5
+- d_sel: 64
+  cov_reg: 0.05
+  agg: topk_mean
+  topk: 5
+- d_sel: 128
+  cov_reg: 0.01
+  agg: max
+  topk: 5
+- d_sel: 128
+  cov_reg: 0.01
+  agg: topk_mean
+  topk: 5
+- d_sel: 128
+  cov_reg: 0.05
+  agg: max
+  topk: 5
+- d_sel: 128
+  cov_reg: 0.05
+  agg: topk_mean
+  topk: 5
+threshold_rule: val_f1
+seeds:
+- 0
+- 1
+- 2
+description: 'E3: PaDiM-style position-wise Gaussian on DINOv2 ViT-B/14 patch tokens
+  (16x16 grid); grid = d_sel {64,128} x cov_reg {0.01,0.05} x agg {max, top-5 mean}
+  chosen on val AUROC'

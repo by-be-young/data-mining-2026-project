@@ -1,0 +1,20 @@
+name: e1_dinov2_vitb14_pca_recon
+group: E1
+paradigm: single_class
+feature: dinov2_vitb14
+preprocess:
+- standardize
+model: pca_recon
+param_grid:
+- n_components: 16
+- n_components: 32
+- n_components: 64
+- n_components: 128
+- n_components: 256
+threshold_rule: val_f1
+seeds:
+- 0
+- 1
+- 2
+description: 'E1: DINOv2 ViT-B/14 + StandardScaler + PCA reconstruction error (good
+  only; k grid on val)'

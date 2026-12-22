@@ -1,0 +1,31 @@
+name: e4_dinov2_vitb14_logreg_thr_goodq95
+group: E4
+paradigm: supervised
+feature: dinov2_vitb14
+preprocess:
+- standardize
+model: logreg
+param_grid:
+- C: 0.01
+  class_weight: null
+- C: 0.01
+  class_weight: balanced
+- C: 0.1
+  class_weight: null
+- C: 0.1
+  class_weight: balanced
+- C: 1.0
+  class_weight: null
+- C: 1.0
+  class_weight: balanced
+- C: 10.0
+  class_weight: null
+- C: 10.0
+  class_weight: balanced
+threshold_rule: good_q95
+seeds:
+- 0
+- 1
+- 2
+description: 'E4 ablation (threshold rule=good_q95): threshold = 95th percentile of
+  train-part GOOD scores'

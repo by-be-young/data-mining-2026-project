@@ -1,0 +1,18 @@
+name: e0_classical_iforest
+group: E0
+paradigm: single_class
+feature: classical
+preprocess: []
+model: iforest
+param_grid:
+- n_estimators: 300
+  max_samples: auto
+- n_estimators: 300
+  max_samples: 0.5
+threshold_rule: val_f1
+seeds:
+- 0
+- 1
+- 2
+description: 'E0 baseline: classical concat + Isolation Forest (max_samples grid on
+  val)'

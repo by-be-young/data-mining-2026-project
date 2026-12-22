@@ -1,0 +1,34 @@
+name: e4_fusion_dinov2_resnet50_logreg
+group: E4
+paradigm: supervised
+feature:
+  fusion:
+  - dinov2_vitb14
+  - resnet50
+  mode: l2_concat
+preprocess: []
+model: logreg
+param_grid:
+- C: 0.01
+  class_weight: null
+- C: 0.01
+  class_weight: balanced
+- C: 0.1
+  class_weight: null
+- C: 0.1
+  class_weight: balanced
+- C: 1.0
+  class_weight: null
+- C: 1.0
+  class_weight: balanced
+- C: 10.0
+  class_weight: null
+- C: 10.0
+  class_weight: balanced
+threshold_rule: val_f1
+seeds:
+- 0
+- 1
+- 2
+description: 'E4 ablation (feature-level fusion): L2-normalised concat of DINOv2 ViT-B/14
+  (768d) + ResNet-50 (2048d) = 2816d + LogReg'

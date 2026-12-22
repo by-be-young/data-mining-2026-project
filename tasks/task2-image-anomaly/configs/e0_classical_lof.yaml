@@ -1,0 +1,20 @@
+name: e0_classical_lof
+group: E0
+paradigm: single_class
+feature: classical
+preprocess:
+- standardize
+model: lof
+param_grid:
+- n_neighbors: 5
+  metric: euclidean
+- n_neighbors: 10
+  metric: euclidean
+- n_neighbors: 20
+  metric: euclidean
+threshold_rule: val_f1
+seeds:
+- 0
+- 1
+- 2
+description: 'E0 baseline: classical concat + LOF novelty (n_neighbors grid on val)'

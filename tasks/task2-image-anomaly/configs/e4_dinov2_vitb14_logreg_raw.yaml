@@ -1,0 +1,30 @@
+name: e4_dinov2_vitb14_logreg_raw
+group: E4
+paradigm: supervised
+feature: dinov2_vitb14
+preprocess: []
+model: logreg
+param_grid:
+- C: 0.01
+  class_weight: null
+- C: 0.01
+  class_weight: balanced
+- C: 0.1
+  class_weight: null
+- C: 0.1
+  class_weight: balanced
+- C: 1.0
+  class_weight: null
+- C: 1.0
+  class_weight: balanced
+- C: 10.0
+  class_weight: null
+- C: 10.0
+  class_weight: balanced
+threshold_rule: val_f1
+seeds:
+- 0
+- 1
+- 2
+description: 'E4 ablation (scaling): DINOv2 ViT-B/14 + LogReg WITHOUT StandardScaler
+  (raw features)'
