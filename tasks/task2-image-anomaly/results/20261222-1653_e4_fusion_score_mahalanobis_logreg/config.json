@@ -1,0 +1,74 @@
+{
+  "exp_id": "20261222-1653_e4_fusion_score_mahalanobis_logreg",
+  "name": "e4_fusion_score_mahalanobis_logreg",
+  "description": "E4 ablation (score-level fusion): z-scored Mahalanobis (single-class) and LogReg (supervised) scores on DINOv2, weight chosen on val AUROC",
+  "run": {
+    "config_path": "D:\\01-项目\\data-mining-2026-project\\tasks\\task2-image-anomaly\\configs\\e4_fusion_score_mahalanobis_logreg.yaml",
+    "command": "python -m src.run --config D:\\01-项目\\data-mining-2026-project\\tasks\\task2-image-anomaly\\configs\\e4_fusion_score_mahalanobis_logreg.yaml",
+    "created_at": "2026-12-22T16:54:00+08:00",
+    "git_commit": "456420538cd6d967dd8012c47153c93a31b051c9"
+  },
+  "experiment": {
+    "name": "e4_fusion_score_mahalanobis_logreg",
+    "group": "E4",
+    "feature": "dinov2_vitb14",
+    "model": "fusion",
+    "threshold_rule": "val_f1",
+    "seeds": [
+      0,
+      1,
+      2
+    ],
+    "fusion": {
+      "components": [
+        {
+          "model": "mahalanobis",
+          "feature": "dinov2_vitb14",
+          "preprocess": [
+            "standardize"
+          ],
+          "model_params": {}
+        },
+        {
+          "model": "logreg",
+          "feature": "dinov2_vitb14",
+          "preprocess": [
+            "standardize"
+          ],
+          "model_params": {
+            "C": 0.01,
+            "class_weight": null
+          }
+        }
+      ],
+      "weight_grid": [
+        0.0,
+        0.25,
+        0.5,
+        0.75,
+        1.0
+      ]
+    },
+    "description": "E4 ablation (score-level fusion): z-scored Mahalanobis (single-class) and LogReg (supervised) scores on DINOv2, weight chosen on val AUROC"
+  },
+  "environment": {
+    "python": "3.13.16",
+    "platform": "Windows-11-10.0.26300-SP0",
+    "numpy": "2.5.5",
+    "scipy": "1.18.1",
+    "scikit-learn": "1.10.0",
+    "pillow": "13.0.0",
+    "opencv": "5.1.0",
+    "scikit-image": "0.26.0",
+    "torch": "2.16.0+cpu",
+    "torchvision": "0.29.2+cpu",
+    "timm": "1.0.32",
+    "matplotlib": "3.11.2",
+    "cuda_available": false,
+    "device": "cpu"
+  },
+  "timing_sec": {
+    "feature_and_fit": 3.0,
+    "total": 8.7
+  }
+}

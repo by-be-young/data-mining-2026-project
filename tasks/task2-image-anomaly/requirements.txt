@@ -1,0 +1,20 @@
+# task2-image-anomaly 任务级依赖（Python 3.11+；已在 Python 3.13.9 / Windows 11 / 纯 CPU 验证）
+# 安装（在 tasks/task2-image-anomaly 目录）：
+#   python -m venv .venv
+#   .\.venv\Scripts\python.exe -m pip install -r requirements.txt
+numpy==2.5.5
+scipy==1.18.1
+scikit-learn==1.10.0
+scikit-image==0.26.0
+pillow==13.0.0
+opencv-python-headless==5.1.0.95
+matplotlib==3.11.2
+pandas==3.1.2
+PyYAML==6.0.5
+tqdm==4.70.2
+# 深度特征与微调：CPU 版 torch（Windows PyPI wheel 为 CPU 构建）
+torch==2.16.0
+torchvision==0.29.2
+timm==1.0.32
+huggingface_hub==2.8.0
+safetensors==0.8.0

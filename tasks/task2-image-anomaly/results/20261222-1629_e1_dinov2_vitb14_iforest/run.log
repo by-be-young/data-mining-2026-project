@@ -1,0 +1,50 @@
+==============================================================================
+[run] exp_id=20261222-1629_e1_dinov2_vitb14_iforest  name=e1_dinov2_vitb14_iforest  group=E1  paradigm=single_class
+[run] config=D:\01-项目\data-mining-2026-project\tasks\task2-image-anomaly\configs\e1_dinov2_vitb14_iforest.yaml
+[run] command=python -m src.run --config D:\01-项目\data-mining-2026-project\tasks\task2-image-anomaly\configs\e1_dinov2_vitb14_iforest.yaml
+[run] started_at=2026-12-22T16:29:56+08:00
+[run] git_commit=456420538cd6d967dd8012c47153c93a31b051c9
+[run] env={"python": "3.13.16", "platform": "Windows-11-10.0.26300-SP0", "numpy": "2.5.5", "scipy": "1.18.1", "scikit-learn": "1.10.0", "pillow": "13.0.0", "opencv": "5.1.0", "scikit-image": "0.26.0", "torch": "2.16.0+cpu", "torchvision": "0.29.2+cpu", "timm": "1.0.32", "matplotlib": "3.11.2", "cuda_available": false, "device": "cpu"}
+[run] description=E1: DINOv2 ViT-B/14 + Isolation Forest (max_samples grid on val)
+[data] n_train=500 n_test=102 categories=['hazelnut', 'zipper'] test_counts={'hazelnut': 55, 'zipper': 47}
+[seed 0] split (val_fraction=0.2): hazelnut: train=200 val=50 test=55, zipper: train=200 val=50 test=47
+[feature] transform=none shape=(602, 768) (0.0s) :: dinov2_vitb14 dim=768 tag=vit_base_patch14_dinov2.lvd142m src=hub
+[grid] cat=hazelnut params={"n_estimators": 300, "max_samples": "auto"} val_auroc=0.7825 val_ap=0.5397
+[grid] cat=hazelnut params={"n_estimators": 300, "max_samples": 0.5} val_auroc=0.7800 val_ap=0.5652
+[grid] cat=hazelnut -> chosen={"n_estimators": 300, "max_samples": "auto"}
+[grid] cat=zipper params={"n_estimators": 300, "max_samples": "auto"} val_auroc=0.9950 val_ap=0.9809
+[grid] cat=zipper params={"n_estimators": 300, "max_samples": 0.5} val_auroc=0.9975 val_ap=0.9909
+[grid] cat=zipper -> chosen={"n_estimators": 300, "max_samples": 0.5}
+[seed 0] cat=hazelnut threshold=0.467457 rule=val_f1 | VAL auroc=0.7825 ap=0.5397 f1=0.6250 | TEST auroc=0.8350 ap=0.7675 f1=0.6154 P=0.7273 R=0.5333 Acc=0.8182 conf={'tn': 37, 'fp': 3, 'fn': 7, 'tp': 8}
+[seed 0] cat=hazelnut info={"model": "iforest", "params": {"n_estimators": 300, "max_samples": "auto"}, "preprocess": [], "n_fit": 160, "fit_dim": 768, "resolved": {"n_estimators": 300, "max_samples": "auto"}, "chosen_params": {"n_estimators": 300, "max_samples": "auto"}}
+[seed 0] cat=zipper threshold=0.50507 rule=val_f1 | VAL auroc=0.9975 ap=0.9909 f1=0.9524 | TEST auroc=0.9667 ap=0.9321 f1=0.7742 P=0.7500 R=0.8000 Acc=0.8511 conf={'tn': 28, 'fp': 4, 'fn': 3, 'tp': 12}
+[seed 0] cat=zipper info={"model": "iforest", "params": {"n_estimators": 300, "max_samples": 0.5}, "preprocess": [], "n_fit": 160, "fit_dim": 768, "resolved": {"n_estimators": 300, "max_samples": 0.5}, "chosen_params": {"n_estimators": 300, "max_samples": 0.5}}
+[seed 0] done in 1.44s
+[seed 1] split (val_fraction=0.2): hazelnut: train=200 val=50 test=55, zipper: train=200 val=50 test=47
+[grid] cat=hazelnut params={"n_estimators": 300, "max_samples": "auto"} val_auroc=0.8575 val_ap=0.4950
+[grid] cat=hazelnut params={"n_estimators": 300, "max_samples": 0.5} val_auroc=0.8325 val_ap=0.4591
+[grid] cat=hazelnut -> chosen={"n_estimators": 300, "max_samples": "auto"}
+[grid] cat=zipper params={"n_estimators": 300, "max_samples": "auto"} val_auroc=0.9425 val_ap=0.8448
+[grid] cat=zipper params={"n_estimators": 300, "max_samples": 0.5} val_auroc=0.9175 val_ap=0.8001
+[grid] cat=zipper -> chosen={"n_estimators": 300, "max_samples": "auto"}
+[seed 1] cat=hazelnut threshold=0.443271 rule=val_f1 | VAL auroc=0.8575 ap=0.4950 f1=0.6452 | TEST auroc=0.8383 ap=0.7873 f1=0.6842 P=0.5652 R=0.8667 Acc=0.7818 conf={'tn': 30, 'fp': 10, 'fn': 2, 'tp': 13}
+[seed 1] cat=hazelnut info={"model": "iforest", "params": {"n_estimators": 300, "max_samples": "auto"}, "preprocess": [], "n_fit": 160, "fit_dim": 768, "resolved": {"n_estimators": 300, "max_samples": "auto"}, "chosen_params": {"n_estimators": 300, "max_samples": "auto"}}
+[seed 1] cat=zipper threshold=0.493275 rule=val_f1 | VAL auroc=0.9425 ap=0.8448 f1=0.7778 | TEST auroc=0.9812 ap=0.9590 f1=0.9091 P=0.8333 R=1.0000 Acc=0.9362 conf={'tn': 29, 'fp': 3, 'fn': 0, 'tp': 15}
+[seed 1] cat=zipper info={"model": "iforest", "params": {"n_estimators": 300, "max_samples": "auto"}, "preprocess": [], "n_fit": 160, "fit_dim": 768, "resolved": {"n_estimators": 300, "max_samples": "auto"}, "chosen_params": {"n_estimators": 300, "max_samples": "auto"}}
+[seed 1] done in 1.47s
+[seed 2] split (val_fraction=0.2): hazelnut: train=200 val=50 test=55, zipper: train=200 val=50 test=47
+[grid] cat=hazelnut params={"n_estimators": 300, "max_samples": "auto"} val_auroc=0.6600 val_ap=0.4259
+[grid] cat=hazelnut params={"n_estimators": 300, "max_samples": 0.5} val_auroc=0.7125 val_ap=0.4515
+[grid] cat=hazelnut -> chosen={"n_estimators": 300, "max_samples": 0.5}
+[grid] cat=zipper params={"n_estimators": 300, "max_samples": "auto"} val_auroc=0.9875 val_ap=0.9430
+[grid] cat=zipper params={"n_estimators": 300, "max_samples": 0.5} val_auroc=0.9775 val_ap=0.9249
+[grid] cat=zipper -> chosen={"n_estimators": 300, "max_samples": "auto"}
+[seed 2] cat=hazelnut threshold=0.460304 rule=val_f1 | VAL auroc=0.7125 ap=0.4515 f1=0.5161 | TEST auroc=0.8083 ap=0.7375 f1=0.6000 P=0.4800 R=0.8000 Acc=0.7091 conf={'tn': 27, 'fp': 13, 'fn': 3, 'tp': 12}
+[seed 2] cat=hazelnut info={"model": "iforest", "params": {"n_estimators": 300, "max_samples": 0.5}, "preprocess": [], "n_fit": 160, "fit_dim": 768, "resolved": {"n_estimators": 300, "max_samples": 0.5}, "chosen_params": {"n_estimators": 300, "max_samples": 0.5}}
+[seed 2] cat=zipper threshold=0.500479 rule=val_f1 | VAL auroc=0.9875 ap=0.9430 f1=0.9524 | TEST auroc=0.9729 ap=0.9365 f1=0.8667 P=0.8667 R=0.8667 Acc=0.9149 conf={'tn': 30, 'fp': 2, 'fn': 2, 'tp': 13}
+[seed 2] cat=zipper info={"model": "iforest", "params": {"n_estimators": 300, "max_samples": "auto"}, "preprocess": [], "n_fit": 160, "fit_dim": 768, "resolved": {"n_estimators": 300, "max_samples": "auto"}, "chosen_params": {"n_estimators": 300, "max_samples": "auto"}}
+[seed 2] done in 1.45s
+[summary] TEST macro (mean±std over 3 seeds): AUROC=0.9004±0.0078  AP=0.8533±0.0150  F1=0.7416±0.0420  P=0.7037  R=0.8111  Acc=0.8352
+[summary] hazelnut AUROC=0.8272±0.0134 AP=0.7641±0.0205 F1=0.6332±0.0366 (threshold_mean=0.457011)
+[summary] zipper   AUROC=0.9736±0.0060 AP=0.9425±0.0118 F1=0.8500±0.0563 (threshold_mean=0.499608)
+[done] results -> D:\01-项目\data-mining-2026-project\tasks\task2-image-anomaly\results\20261222-1629_e1_dinov2_vitb14_iforest  (7.76s)

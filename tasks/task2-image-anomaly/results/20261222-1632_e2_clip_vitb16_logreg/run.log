@@ -1,0 +1,85 @@
+==============================================================================
+[run] exp_id=20261222-1632_e2_clip_vitb16_logreg  name=e2_clip_vitb16_logreg  group=E2  paradigm=supervised
+[run] config=D:\01-项目\data-mining-2026-project\tasks\task2-image-anomaly\configs\e2_clip_vitb16_logreg.yaml
+[run] command=python -m src.run --config D:\01-项目\data-mining-2026-project\tasks\task2-image-anomaly\configs\e2_clip_vitb16_logreg.yaml
+[run] started_at=2026-12-22T16:32:21+08:00
+[run] git_commit=456420538cd6d967dd8012c47153c93a31b051c9
+[run] env={"python": "3.13.16", "platform": "Windows-11-10.0.26300-SP0", "numpy": "2.5.5", "scipy": "1.18.1", "scikit-learn": "1.10.0", "pillow": "13.0.0", "opencv": "5.1.0", "scikit-image": "0.26.0", "torch": "2.16.0+cpu", "torchvision": "0.29.2+cpu", "timm": "1.0.32", "matplotlib": "3.11.2", "cuda_available": false, "device": "cpu"}
+[run] description=E2 backbone comparison: clip_vitb16 + StandardScaler + Logistic Regression (C x class_weight grid on val)
+[data] n_train=500 n_test=102 categories=['hazelnut', 'zipper'] test_counts={'hazelnut': 55, 'zipper': 47}
+[seed 0] split (val_fraction=0.2): hazelnut: train=200 val=50 test=55, zipper: train=200 val=50 test=47
+[grid] cat=hazelnut params={"C": 0.01, "class_weight": null} val_auroc=0.9925 val_ap=0.9769
+[grid] cat=hazelnut params={"C": 0.01, "class_weight": "balanced"} val_auroc=0.9925 val_ap=0.9769
+[grid] cat=hazelnut params={"C": 0.1, "class_weight": null} val_auroc=1.0000 val_ap=1.0000
+[grid] cat=hazelnut params={"C": 0.1, "class_weight": "balanced"} val_auroc=1.0000 val_ap=1.0000
+[grid] cat=hazelnut params={"C": 1.0, "class_weight": null} val_auroc=1.0000 val_ap=1.0000
+[grid] cat=hazelnut params={"C": 1.0, "class_weight": "balanced"} val_auroc=1.0000 val_ap=1.0000
+[grid] cat=hazelnut params={"C": 10.0, "class_weight": null} val_auroc=1.0000 val_ap=1.0000
+[grid] cat=hazelnut params={"C": 10.0, "class_weight": "balanced"} val_auroc=1.0000 val_ap=1.0000
+[grid] cat=hazelnut -> chosen={"C": 0.1, "class_weight": null}
+[grid] cat=zipper params={"C": 0.01, "class_weight": null} val_auroc=1.0000 val_ap=1.0000
+[grid] cat=zipper params={"C": 0.01, "class_weight": "balanced"} val_auroc=1.0000 val_ap=1.0000
+[grid] cat=zipper params={"C": 0.1, "class_weight": null} val_auroc=1.0000 val_ap=1.0000
+[grid] cat=zipper params={"C": 0.1, "class_weight": "balanced"} val_auroc=1.0000 val_ap=1.0000
+[grid] cat=zipper params={"C": 1.0, "class_weight": null} val_auroc=1.0000 val_ap=1.0000
+[grid] cat=zipper params={"C": 1.0, "class_weight": "balanced"} val_auroc=1.0000 val_ap=1.0000
+[grid] cat=zipper params={"C": 10.0, "class_weight": null} val_auroc=1.0000 val_ap=1.0000
+[grid] cat=zipper params={"C": 10.0, "class_weight": "balanced"} val_auroc=1.0000 val_ap=1.0000
+[grid] cat=zipper -> chosen={"C": 0.01, "class_weight": null}
+[seed 0] cat=hazelnut threshold=0.156182 rule=val_f1 | VAL auroc=1.0000 ap=1.0000 f1=1.0000 | TEST auroc=0.9300 ap=0.9013 f1=0.7222 P=0.6190 R=0.8667 Acc=0.8182 conf={'tn': 32, 'fp': 8, 'fn': 2, 'tp': 13}
+[seed 0] cat=hazelnut info={"model": "logreg", "params": {"C": 0.1, "class_weight": null}, "preprocess": ["standardize"], "n_fit": 200, "fit_dim": 768, "resolved": {"C": 0.1, "alpha": 10.0, "class_weight": null, "solver": "lbfgs"}, "chosen_params": {"C": 0.1, "class_weight": null}}
+[seed 0] cat=zipper threshold=0.844422 rule=val_f1 | VAL auroc=1.0000 ap=1.0000 f1=1.0000 | TEST auroc=0.9771 ap=0.9718 f1=0.6364 P=1.0000 R=0.4667 Acc=0.8298 conf={'tn': 32, 'fp': 0, 'fn': 8, 'tp': 7}
+[seed 0] cat=zipper info={"model": "logreg", "params": {"C": 0.01, "class_weight": null}, "preprocess": ["standardize"], "n_fit": 200, "fit_dim": 768, "resolved": {"C": 0.01, "alpha": 100.0, "class_weight": null, "solver": "lbfgs"}, "chosen_params": {"C": 0.01, "class_weight": null}}
+[seed 0] done in 0.28s
+[seed 1] split (val_fraction=0.2): hazelnut: train=200 val=50 test=55, zipper: train=200 val=50 test=47
+[grid] cat=hazelnut params={"C": 0.01, "class_weight": null} val_auroc=1.0000 val_ap=1.0000
+[grid] cat=hazelnut params={"C": 0.01, "class_weight": "balanced"} val_auroc=1.0000 val_ap=1.0000
+[grid] cat=hazelnut params={"C": 0.1, "class_weight": null} val_auroc=1.0000 val_ap=1.0000
+[grid] cat=hazelnut params={"C": 0.1, "class_weight": "balanced"} val_auroc=1.0000 val_ap=1.0000
+[grid] cat=hazelnut params={"C": 1.0, "class_weight": null} val_auroc=1.0000 val_ap=1.0000
+[grid] cat=hazelnut params={"C": 1.0, "class_weight": "balanced"} val_auroc=1.0000 val_ap=1.0000
+[grid] cat=hazelnut params={"C": 10.0, "class_weight": null} val_auroc=1.0000 val_ap=1.0000
+[grid] cat=hazelnut params={"C": 10.0, "class_weight": "balanced"} val_auroc=1.0000 val_ap=1.0000
+[grid] cat=hazelnut -> chosen={"C": 0.01, "class_weight": null}
+[grid] cat=zipper params={"C": 0.01, "class_weight": null} val_auroc=1.0000 val_ap=1.0000
+[grid] cat=zipper params={"C": 0.01, "class_weight": "balanced"} val_auroc=1.0000 val_ap=1.0000
+[grid] cat=zipper params={"C": 0.1, "class_weight": null} val_auroc=1.0000 val_ap=1.0000
+[grid] cat=zipper params={"C": 0.1, "class_weight": "balanced"} val_auroc=1.0000 val_ap=1.0000
+[grid] cat=zipper params={"C": 1.0, "class_weight": null} val_auroc=1.0000 val_ap=1.0000
+[grid] cat=zipper params={"C": 1.0, "class_weight": "balanced"} val_auroc=1.0000 val_ap=1.0000
+[grid] cat=zipper params={"C": 10.0, "class_weight": null} val_auroc=1.0000 val_ap=1.0000
+[grid] cat=zipper params={"C": 10.0, "class_weight": "balanced"} val_auroc=1.0000 val_ap=1.0000
+[grid] cat=zipper -> chosen={"C": 0.01, "class_weight": null}
+[seed 1] cat=hazelnut threshold=0.381804 rule=val_f1 | VAL auroc=1.0000 ap=1.0000 f1=1.0000 | TEST auroc=0.9233 ap=0.8820 f1=0.8125 P=0.7647 R=0.8667 Acc=0.8909 conf={'tn': 36, 'fp': 4, 'fn': 2, 'tp': 13}
+[seed 1] cat=hazelnut info={"model": "logreg", "params": {"C": 0.01, "class_weight": null}, "preprocess": ["standardize"], "n_fit": 200, "fit_dim": 768, "resolved": {"C": 0.01, "alpha": 100.0, "class_weight": null, "solver": "lbfgs"}, "chosen_params": {"C": 0.01, "class_weight": null}}
+[seed 1] cat=zipper threshold=0.215438 rule=val_f1 | VAL auroc=1.0000 ap=1.0000 f1=1.0000 | TEST auroc=0.9792 ap=0.9733 f1=0.9333 P=0.9333 R=0.9333 Acc=0.9574 conf={'tn': 31, 'fp': 1, 'fn': 1, 'tp': 14}
+[seed 1] cat=zipper info={"model": "logreg", "params": {"C": 0.01, "class_weight": null}, "preprocess": ["standardize"], "n_fit": 200, "fit_dim": 768, "resolved": {"C": 0.01, "alpha": 100.0, "class_weight": null, "solver": "lbfgs"}, "chosen_params": {"C": 0.01, "class_weight": null}}
+[seed 1] done in 0.28s
+[seed 2] split (val_fraction=0.2): hazelnut: train=200 val=50 test=55, zipper: train=200 val=50 test=47
+[grid] cat=hazelnut params={"C": 0.01, "class_weight": null} val_auroc=0.9950 val_ap=0.9833
+[grid] cat=hazelnut params={"C": 0.01, "class_weight": "balanced"} val_auroc=0.9950 val_ap=0.9833
+[grid] cat=hazelnut params={"C": 0.1, "class_weight": null} val_auroc=0.9950 val_ap=0.9833
+[grid] cat=hazelnut params={"C": 0.1, "class_weight": "balanced"} val_auroc=0.9950 val_ap=0.9833
+[grid] cat=hazelnut params={"C": 1.0, "class_weight": null} val_auroc=0.9950 val_ap=0.9833
+[grid] cat=hazelnut params={"C": 1.0, "class_weight": "balanced"} val_auroc=0.9975 val_ap=0.9909
+[grid] cat=hazelnut params={"C": 10.0, "class_weight": null} val_auroc=1.0000 val_ap=1.0000
+[grid] cat=hazelnut params={"C": 10.0, "class_weight": "balanced"} val_auroc=0.9975 val_ap=0.9909
+[grid] cat=hazelnut -> chosen={"C": 10.0, "class_weight": null}
+[grid] cat=zipper params={"C": 0.01, "class_weight": null} val_auroc=0.9975 val_ap=0.9909
+[grid] cat=zipper params={"C": 0.01, "class_weight": "balanced"} val_auroc=0.9975 val_ap=0.9909
+[grid] cat=zipper params={"C": 0.1, "class_weight": null} val_auroc=0.9975 val_ap=0.9909
+[grid] cat=zipper params={"C": 0.1, "class_weight": "balanced"} val_auroc=0.9975 val_ap=0.9909
+[grid] cat=zipper params={"C": 1.0, "class_weight": null} val_auroc=0.9975 val_ap=0.9909
+[grid] cat=zipper params={"C": 1.0, "class_weight": "balanced"} val_auroc=0.9975 val_ap=0.9909
+[grid] cat=zipper params={"C": 10.0, "class_weight": null} val_auroc=1.0000 val_ap=1.0000
+[grid] cat=zipper params={"C": 10.0, "class_weight": "balanced"} val_auroc=1.0000 val_ap=1.0000
+[grid] cat=zipper -> chosen={"C": 10.0, "class_weight": null}
+[seed 2] cat=hazelnut threshold=0.466389 rule=val_f1 | VAL auroc=1.0000 ap=1.0000 f1=1.0000 | TEST auroc=0.9433 ap=0.9202 f1=0.8966 P=0.9286 R=0.8667 Acc=0.9455 conf={'tn': 39, 'fp': 1, 'fn': 2, 'tp': 13}
+[seed 2] cat=hazelnut info={"model": "logreg", "params": {"C": 10.0, "class_weight": null}, "preprocess": ["standardize"], "n_fit": 200, "fit_dim": 768, "resolved": {"C": 10.0, "alpha": 0.1, "class_weight": null, "solver": "lbfgs"}, "chosen_params": {"C": 10.0, "class_weight": null}}
+[seed 2] cat=zipper threshold=0.850002 rule=val_f1 | VAL auroc=1.0000 ap=1.0000 f1=1.0000 | TEST auroc=0.9688 ap=0.9607 f1=0.9286 P=1.0000 R=0.8667 Acc=0.9574 conf={'tn': 32, 'fp': 0, 'fn': 2, 'tp': 13}
+[seed 2] cat=zipper info={"model": "logreg", "params": {"C": 10.0, "class_weight": null}, "preprocess": ["standardize"], "n_fit": 200, "fit_dim": 768, "resolved": {"C": 10.0, "alpha": 0.1, "class_weight": null, "solver": "lbfgs"}, "chosen_params": {"C": 10.0, "class_weight": null}}
+[seed 2] done in 0.28s
+[summary] TEST macro (mean±std over 3 seeds): AUROC=0.9536±0.0020  AP=0.9349±0.0054  F1=0.8216±0.1019  P=0.8743  R=0.8111  Acc=0.8999
+[summary] hazelnut AUROC=0.9322±0.0083 AP=0.9011±0.0156 F1=0.8104±0.0712 (threshold_mean=0.334792)
+[summary] zipper   AUROC=0.9750±0.0045 AP=0.9686±0.0056 F1=0.8328±0.1389 (threshold_mean=0.636621)
+[done] results -> D:\01-项目\data-mining-2026-project\tasks\task2-image-anomaly\results\20261222-1632_e2_clip_vitb16_logreg  (4.41s)

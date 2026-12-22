@@ -1,0 +1,22 @@
+name: e4_dinov2_vitb14_mahalanobis_aug_tta
+group: E4
+paradigm: single_class
+feature: dinov2_vitb14
+preprocess:
+- standardize
+model: mahalanobis
+model_params: {}
+augment:
+- hflip
+- vflip
+tta:
+- none
+- hflip
+- vflip
+threshold_rule: val_f1
+seeds:
+- 0
+- 1
+- 2
+description: 'E4 ablation (augmentation + TTA on single-class): DINOv2 ViT-B/14 +
+  Ledoit-Wolf Mahalanobis fitted on augmented GOOD features, TTA averaged'

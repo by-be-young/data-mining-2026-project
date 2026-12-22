@@ -1,0 +1,632 @@
+{
+  "task": "task2-image-anomaly",
+  "exp_id": "20261222-1627_e0_classical_lof",
+  "created_at": "2026-12-22T16:27:25+08:00",
+  "seed": 0,
+  "seeds": [
+    0,
+    1,
+    2
+  ],
+  "git_commit": "456420538cd6d967dd8012c47153c93a31b051c9",
+  "paradigm": "single_class",
+  "threshold_rule": "val_f1",
+  "config": {
+    "name": "e0_classical_lof",
+    "group": "E0",
+    "feature": "classical",
+    "augment": [],
+    "tta": [
+      "none"
+    ],
+    "preprocess": [
+      "standardize"
+    ],
+    "model": "lof",
+    "model_params": {},
+    "param_grid": [
+      {
+        "n_neighbors": 5,
+        "metric": "euclidean"
+      },
+      {
+        "n_neighbors": 10,
+        "metric": "euclidean"
+      },
+      {
+        "n_neighbors": 20,
+        "metric": "euclidean"
+      }
+    ],
+    "val_fraction": 0.2,
+    "scope": "per_category",
+    "fusion": null
+  },
+  "data": {
+    "dataset": "Image_Anomaly_Detection",
+    "n_train": 500,
+    "n_test": 102,
+    "n_test_labeled": 102,
+    "val_fraction": 0.2,
+    "split": "per-category stratified holdout inside train pool (good/bad 80/20), split seeds = seeds",
+    "test_counts": {
+      "hazelnut": {
+        "good": 40,
+        "bad": 15
+      },
+      "zipper": {
+        "good": 32,
+        "bad": 15
+      }
+    }
+  },
+  "auroc": 0.809931,
+  "ap": 0.742446,
+  "f1": 0.663714,
+  "precision": 0.680578,
+  "recall": 0.666667,
+  "accuracy": 0.803868,
+  "threshold": {
+    "hazelnut": -0.443431,
+    "zipper": -0.396672
+  },
+  "per_category": {
+    "hazelnut": {
+      "auroc": 0.6416666666666667,
+      "ap": 0.617692753160098,
+      "f1": 0.5,
+      "precision": 0.47058823529411764,
+      "recall": 0.5333333333333333,
+      "accuracy": 0.7090909090909091,
+      "threshold": -0.4434313661699145,
+      "confusion": {
+        "tn": 31,
+        "fp": 9,
+        "fn": 7,
+        "tp": 8
+      },
+      "confusion_matrix": [
+        [
+          31,
+          9
+        ],
+        [
+          7,
+          8
+        ]
+      ],
+      "confusion_matrix_labels": [
+        "good",
+        "bad"
+      ]
+    },
+    "zipper": {
+      "auroc": 0.9583333333333334,
+      "ap": 0.8698595361753257,
+      "f1": 0.9032258064516129,
+      "precision": 0.875,
+      "recall": 0.9333333333333333,
+      "accuracy": 0.9361702127659575,
+      "threshold": -0.3966721972049756,
+      "confusion": {
+        "tn": 30,
+        "fp": 2,
+        "fn": 1,
+        "tp": 14
+      },
+      "confusion_matrix": [
+        [
+          30,
+          2
+        ],
+        [
+          1,
+          14
+        ]
+      ],
+      "confusion_matrix_labels": [
+        "good",
+        "bad"
+      ]
+    }
+  },
+  "confusion_matrix": {
+    "hazelnut": {
+      "tn": 31,
+      "fp": 9,
+      "fn": 7,
+      "tp": 8
+    },
+    "zipper": {
+      "tn": 30,
+      "fp": 2,
+      "fn": 1,
+      "tp": 14
+    }
+  },
+  "metrics": {
+    "macro": {
+      "auroc": 0.809931,
+      "auroc_std": 0.008254,
+      "ap": 0.742446,
+      "ap_std": 0.003084,
+      "f1": 0.663714,
+      "f1_std": 0.029295,
+      "precision": 0.680578,
+      "precision_std": 0.008051,
+      "recall": 0.666667,
+      "recall_std": 0.04714,
+      "accuracy": 0.803868,
+      "accuracy_std": 0.023328
+    },
+    "per_category": {
+      "hazelnut": {
+        "threshold_mean": -0.434255,
+        "threshold_per_seed": [
+          -0.443431,
+          -0.408393,
+          -0.45094
+        ],
+        "auroc": 0.665,
+        "auroc_std": 0.019052,
+        "ap": 0.619929,
+        "ap_std": 0.004274,
+        "f1": 0.519686,
+        "f1_std": 0.016571,
+        "precision": 0.502822,
+        "precision_std": 0.057305,
+        "recall": 0.555556,
+        "recall_std": 0.083148,
+        "accuracy": 0.721212,
+        "accuracy_std": 0.030903
+      },
+      "zipper": {
+        "threshold_mean": -0.376896,
+        "threshold_per_seed": [
+          -0.396672,
+          -0.399663,
+          -0.334352
+        ],
+        "auroc": 0.954861,
+        "auroc_std": 0.002598,
+        "ap": 0.864964,
+        "ap_std": 0.00395,
+        "f1": 0.807742,
+        "f1_std": 0.075002,
+        "precision": 0.858333,
+        "precision_std": 0.042492,
+        "recall": 0.777778,
+        "recall_std": 0.136987,
+        "accuracy": 0.886525,
+        "accuracy_std": 0.036163
+      }
+    },
+    "pooled_overall": {
+      "f1": 0.659328,
+      "f1_std": 0.035293,
+      "precision": 0.654707,
+      "precision_std": 0.045678,
+      "recall": 0.666667,
+      "recall_std": 0.04714,
+      "accuracy": 0.797386,
+      "accuracy_std": 0.023108
+    }
+  },
+  "val": {
+    "macro": {
+      "auroc": 0.905833,
+      "auroc_std": 0.008559,
+      "ap": 0.791554,
+      "ap_std": 0.035553,
+      "f1": 0.7428,
+      "f1_std": 0.067706,
+      "precision": 0.753968,
+      "precision_std": 0.084506,
+      "recall": 0.783333,
+      "recall_std": 0.02357,
+      "accuracy": 0.88,
+      "accuracy_std": 0.049666
+    },
+    "per_category": {
+      "hazelnut": {
+        "auroc": 0.848333,
+        "auroc_std": 0.015321,
+        "ap": 0.680871,
+        "ap_std": 0.037878,
+        "f1": 0.653814,
+        "f1_std": 0.061911,
+        "precision": 0.592593,
+        "precision_std": 0.147568,
+        "recall": 0.8,
+        "recall_std": 0.141421,
+        "accuracy": 0.82,
+        "accuracy_std": 0.074833
+      },
+      "zipper": {
+        "auroc": 0.963333,
+        "auroc_std": 0.03171,
+        "ap": 0.902237,
+        "ap_std": 0.077968,
+        "f1": 0.831785,
+        "f1_std": 0.098856,
+        "precision": 0.915344,
+        "precision_std": 0.061248,
+        "recall": 0.766667,
+        "recall_std": 0.124722,
+        "accuracy": 0.94,
+        "accuracy_std": 0.03266
+      }
+    }
+  },
+  "test_per_seed": {
+    "0": {
+      "threshold": {
+        "hazelnut": -0.443431,
+        "zipper": -0.396672
+      },
+      "per_category": {
+        "hazelnut": {
+          "auroc": 0.6416666666666667,
+          "ap": 0.617692753160098,
+          "f1": 0.5,
+          "precision": 0.47058823529411764,
+          "recall": 0.5333333333333333,
+          "accuracy": 0.7090909090909091,
+          "threshold": -0.4434313661699145,
+          "n": 55,
+          "n_pos": 15,
+          "confusion": {
+            "tn": 31,
+            "fp": 9,
+            "fn": 7,
+            "tp": 8
+          }
+        },
+        "zipper": {
+          "auroc": 0.9583333333333334,
+          "ap": 0.8698595361753257,
+          "f1": 0.9032258064516129,
+          "precision": 0.875,
+          "recall": 0.9333333333333333,
+          "accuracy": 0.9361702127659575,
+          "threshold": -0.3966721972049756,
+          "n": 47,
+          "n_pos": 15,
+          "confusion": {
+            "tn": 30,
+            "fp": 2,
+            "fn": 1,
+            "tp": 14
+          }
+        }
+      },
+      "macro": {
+        "auroc": 0.8,
+        "ap": 0.7437761446677118,
+        "f1": 0.7016129032258065,
+        "precision": 0.6727941176470589,
+        "recall": 0.7333333333333334,
+        "accuracy": 0.8226305609284332
+      },
+      "pooled": {
+        "f1": 0.6984126984126984,
+        "precision": 0.6666666666666666,
+        "recall": 0.7333333333333333,
+        "accuracy": 0.8137254901960784,
+        "confusion": {
+          "tn": 61,
+          "fp": 11,
+          "fn": 8,
+          "tp": 22
+        }
+      }
+    },
+    "1": {
+      "threshold": {
+        "hazelnut": -0.408393,
+        "zipper": -0.399663
+      },
+      "per_category": {
+        "hazelnut": {
+          "auroc": 0.6883333333333334,
+          "ap": 0.6161838682744608,
+          "f1": 0.5185185185185185,
+          "precision": 0.5833333333333334,
+          "recall": 0.4666666666666667,
+          "accuracy": 0.7636363636363637,
+          "threshold": -0.4083931644797887,
+          "n": 55,
+          "n_pos": 15,
+          "confusion": {
+            "tn": 35,
+            "fp": 5,
+            "fn": 8,
+            "tp": 7
+          }
+        },
+        "zipper": {
+          "auroc": 0.9520833333333334,
+          "ap": 0.8601854735678266,
+          "f1": 0.8,
+          "precision": 0.8,
+          "recall": 0.8,
+          "accuracy": 0.8723404255319149,
+          "threshold": -0.39966289218110274,
+          "n": 47,
+          "n_pos": 15,
+          "confusion": {
+            "tn": 29,
+            "fp": 3,
+            "fn": 3,
+            "tp": 12
+          }
+        }
+      },
+      "macro": {
+        "auroc": 0.8202083333333334,
+        "ap": 0.7381846709211437,
+        "f1": 0.6592592592592592,
+        "precision": 0.6916666666666667,
+        "recall": 0.6333333333333333,
+        "accuracy": 0.8179883945841393
+      },
+      "pooled": {
+        "f1": 0.6666666666666666,
+        "precision": 0.7037037037037037,
+        "recall": 0.6333333333333333,
+        "accuracy": 0.8137254901960784,
+        "confusion": {
+          "tn": 64,
+          "fp": 8,
+          "fn": 11,
+          "tp": 19
+        }
+      }
+    },
+    "2": {
+      "threshold": {
+        "hazelnut": -0.45094,
+        "zipper": -0.334352
+      },
+      "per_category": {
+        "hazelnut": {
+          "auroc": 0.6649999999999999,
+          "ap": 0.625909726192745,
+          "f1": 0.5405405405405406,
+          "precision": 0.45454545454545453,
+          "recall": 0.6666666666666666,
+          "accuracy": 0.6909090909090909,
+          "threshold": -0.45094031885359187,
+          "n": 55,
+          "n_pos": 15,
+          "confusion": {
+            "tn": 28,
+            "fp": 12,
+            "fn": 5,
+            "tp": 10
+          }
+        },
+        "zipper": {
+          "auroc": 0.9541666666666667,
+          "ap": 0.8648470048470048,
+          "f1": 0.72,
+          "precision": 0.9,
+          "recall": 0.6,
+          "accuracy": 0.851063829787234,
+          "threshold": -0.33435235636496996,
+          "n": 47,
+          "n_pos": 15,
+          "confusion": {
+            "tn": 31,
+            "fp": 1,
+            "fn": 6,
+            "tp": 9
+          }
+        }
+      },
+      "macro": {
+        "auroc": 0.8095833333333333,
+        "ap": 0.7453783655198749,
+        "f1": 0.6302702702702703,
+        "precision": 0.6772727272727272,
+        "recall": 0.6333333333333333,
+        "accuracy": 0.7709864603481624
+      },
+      "pooled": {
+        "f1": 0.6129032258064516,
+        "precision": 0.59375,
+        "recall": 0.6333333333333333,
+        "accuracy": 0.7647058823529411,
+        "confusion": {
+          "tn": 59,
+          "fp": 13,
+          "fn": 11,
+          "tp": 19
+        }
+      }
+    }
+  },
+  "ci95_test_posthoc": {
+    "n_boot": 1000,
+    "method": "stratified bootstrap within category (pos/neg counts fixed), percentile 95% CI",
+    "note": "post-hoc analysis on the frozen test predictions; not used for any tuning",
+    "per_category": {
+      "hazelnut": {
+        "auroc": [
+          0.41,
+          0.835
+        ],
+        "ap": [
+          0.4162,
+          0.8182
+        ],
+        "f1": [
+          0.2857,
+          0.6875
+        ]
+      },
+      "zipper": {
+        "auroc": [
+          0.8917,
+          1.0
+        ],
+        "ap": [
+          0.6855,
+          1.0
+        ],
+        "f1": [
+          0.7879,
+          1.0
+        ]
+      }
+    },
+    "macro": {
+      "auroc": [
+        0.6745,
+        0.905
+      ],
+      "ap": [
+        0.6103,
+        0.8814
+      ],
+      "f1": [
+        0.5824,
+        0.8048
+      ]
+    }
+  },
+  "chosen_per_seed": {
+    "0": {
+      "hazelnut": {
+        "model": "lof",
+        "params": {
+          "n_neighbors": 5,
+          "metric": "euclidean"
+        },
+        "preprocess": [
+          "standardize"
+        ],
+        "n_fit": 160,
+        "fit_dim": 1693,
+        "resolved": {
+          "n_neighbors": 5,
+          "metric": "euclidean"
+        },
+        "chosen_params": {
+          "n_neighbors": 5,
+          "metric": "euclidean"
+        }
+      },
+      "zipper": {
+        "model": "lof",
+        "params": {
+          "n_neighbors": 5,
+          "metric": "euclidean"
+        },
+        "preprocess": [
+          "standardize"
+        ],
+        "n_fit": 160,
+        "fit_dim": 1693,
+        "resolved": {
+          "n_neighbors": 5,
+          "metric": "euclidean"
+        },
+        "chosen_params": {
+          "n_neighbors": 5,
+          "metric": "euclidean"
+        }
+      }
+    },
+    "1": {
+      "hazelnut": {
+        "model": "lof",
+        "params": {
+          "n_neighbors": 5,
+          "metric": "euclidean"
+        },
+        "preprocess": [
+          "standardize"
+        ],
+        "n_fit": 160,
+        "fit_dim": 1693,
+        "resolved": {
+          "n_neighbors": 5,
+          "metric": "euclidean"
+        },
+        "chosen_params": {
+          "n_neighbors": 5,
+          "metric": "euclidean"
+        }
+      },
+      "zipper": {
+        "model": "lof",
+        "params": {
+          "n_neighbors": 5,
+          "metric": "euclidean"
+        },
+        "preprocess": [
+          "standardize"
+        ],
+        "n_fit": 160,
+        "fit_dim": 1693,
+        "resolved": {
+          "n_neighbors": 5,
+          "metric": "euclidean"
+        },
+        "chosen_params": {
+          "n_neighbors": 5,
+          "metric": "euclidean"
+        }
+      }
+    },
+    "2": {
+      "hazelnut": {
+        "model": "lof",
+        "params": {
+          "n_neighbors": 5,
+          "metric": "euclidean"
+        },
+        "preprocess": [
+          "standardize"
+        ],
+        "n_fit": 160,
+        "fit_dim": 1693,
+        "resolved": {
+          "n_neighbors": 5,
+          "metric": "euclidean"
+        },
+        "chosen_params": {
+          "n_neighbors": 5,
+          "metric": "euclidean"
+        }
+      },
+      "zipper": {
+        "model": "lof",
+        "params": {
+          "n_neighbors": 5,
+          "metric": "euclidean"
+        },
+        "preprocess": [
+          "standardize"
+        ],
+        "n_fit": 160,
+        "fit_dim": 1693,
+        "resolved": {
+          "n_neighbors": 5,
+          "metric": "euclidean"
+        },
+        "chosen_params": {
+          "n_neighbors": 5,
+          "metric": "euclidean"
+        }
+      }
+    }
+  },
+  "runtime_sec": 4.08,
+  "timing_sec": {
+    "feature_and_fit": 0.75,
+    "total": 4.08
+  },
+  "notes": ""
+}

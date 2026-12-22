@@ -1,0 +1,31 @@
+name: e4_fusion_score_mahalanobis_logreg
+group: E4
+feature: dinov2_vitb14
+model: fusion
+threshold_rule: val_f1
+seeds:
+- 0
+- 1
+- 2
+fusion:
+  components:
+  - model: mahalanobis
+    feature: dinov2_vitb14
+    preprocess:
+    - standardize
+    model_params: {}
+  - model: logreg
+    feature: dinov2_vitb14
+    preprocess:
+    - standardize
+    model_params:
+      C: 0.01
+      class_weight: null
+  weight_grid:
+  - 0.0
+  - 0.25
+  - 0.5
+  - 0.75
+  - 1.0
+description: 'E4 ablation (score-level fusion): z-scored Mahalanobis (single-class)
+  and LogReg (supervised) scores on DINOv2, weight chosen on val AUROC'

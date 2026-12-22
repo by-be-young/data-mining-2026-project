@@ -1,0 +1,55 @@
+==============================================================================
+[run] exp_id=20261222-1627_e0_classical_lof  name=e0_classical_lof  group=E0  paradigm=single_class
+[run] config=D:\01-项目\data-mining-2026-project\tasks\task2-image-anomaly\configs\e0_classical_lof.yaml
+[run] command=python -m src.run --config D:\01-项目\data-mining-2026-project\tasks\task2-image-anomaly\configs\e0_classical_lof.yaml
+[run] started_at=2026-12-22T16:27:21+08:00
+[run] git_commit=456420538cd6d967dd8012c47153c93a31b051c9
+[run] env={"python": "3.13.16", "platform": "Windows-11-10.0.26300-SP0", "numpy": "2.5.5", "scipy": "1.18.1", "scikit-learn": "1.10.0", "pillow": "13.0.0", "opencv": "5.1.0", "scikit-image": "0.26.0", "torch": "2.16.0+cpu", "torchvision": "0.29.2+cpu", "timm": "1.0.32", "matplotlib": "3.11.2", "cuda_available": false, "device": "cpu"}
+[run] description=E0 baseline: classical concat + LOF novelty (n_neighbors grid on val)
+[data] n_train=500 n_test=102 categories=['hazelnut', 'zipper'] test_counts={'hazelnut': 55, 'zipper': 47}
+[seed 0] split (val_fraction=0.2): hazelnut: train=200 val=50 test=55, zipper: train=200 val=50 test=47
+[grid] cat=hazelnut params={"n_neighbors": 5, "metric": "euclidean"} val_auroc=0.8300 val_ap=0.6315
+[grid] cat=hazelnut params={"n_neighbors": 10, "metric": "euclidean"} val_auroc=0.7275 val_ap=0.5809
+[grid] cat=hazelnut params={"n_neighbors": 20, "metric": "euclidean"} val_auroc=0.7225 val_ap=0.5769
+[grid] cat=hazelnut -> chosen={"n_neighbors": 5, "metric": "euclidean"}
+[grid] cat=zipper params={"n_neighbors": 5, "metric": "euclidean"} val_auroc=0.9950 val_ap=0.9833
+[grid] cat=zipper params={"n_neighbors": 10, "metric": "euclidean"} val_auroc=0.9850 val_ap=0.9567
+[grid] cat=zipper params={"n_neighbors": 20, "metric": "euclidean"} val_auroc=0.9800 val_ap=0.9488
+[grid] cat=zipper -> chosen={"n_neighbors": 5, "metric": "euclidean"}
+[seed 0] cat=hazelnut threshold=-0.443431 rule=val_f1 | VAL auroc=0.8300 ap=0.6315 f1=0.6364 | TEST auroc=0.6417 ap=0.6177 f1=0.5000 P=0.4706 R=0.5333 Acc=0.7091 conf={'tn': 31, 'fp': 9, 'fn': 7, 'tp': 8}
+[seed 0] cat=hazelnut info={"model": "lof", "params": {"n_neighbors": 5, "metric": "euclidean"}, "preprocess": ["standardize"], "n_fit": 160, "fit_dim": 1693, "resolved": {"n_neighbors": 5, "metric": "euclidean"}, "chosen_params": {"n_neighbors": 5, "metric": "euclidean"}}
+[seed 0] cat=zipper threshold=-0.396672 rule=val_f1 | VAL auroc=0.9950 ap=0.9833 f1=0.9474 | TEST auroc=0.9583 ap=0.8699 f1=0.9032 P=0.8750 R=0.9333 Acc=0.9362 conf={'tn': 30, 'fp': 2, 'fn': 1, 'tp': 14}
+[seed 0] cat=zipper info={"model": "lof", "params": {"n_neighbors": 5, "metric": "euclidean"}, "preprocess": ["standardize"], "n_fit": 160, "fit_dim": 1693, "resolved": {"n_neighbors": 5, "metric": "euclidean"}, "chosen_params": {"n_neighbors": 5, "metric": "euclidean"}}
+[seed 0] done in 0.3s
+[seed 1] split (val_fraction=0.2): hazelnut: train=200 val=50 test=55, zipper: train=200 val=50 test=47
+[grid] cat=hazelnut params={"n_neighbors": 5, "metric": "euclidean"} val_auroc=0.8475 val_ap=0.7235
+[grid] cat=hazelnut params={"n_neighbors": 10, "metric": "euclidean"} val_auroc=0.8275 val_ap=0.6864
+[grid] cat=hazelnut params={"n_neighbors": 20, "metric": "euclidean"} val_auroc=0.7700 val_ap=0.6384
+[grid] cat=hazelnut -> chosen={"n_neighbors": 5, "metric": "euclidean"}
+[grid] cat=zipper params={"n_neighbors": 5, "metric": "euclidean"} val_auroc=0.9750 val_ap=0.9264
+[grid] cat=zipper params={"n_neighbors": 10, "metric": "euclidean"} val_auroc=0.9650 val_ap=0.9243
+[grid] cat=zipper params={"n_neighbors": 20, "metric": "euclidean"} val_auroc=0.9325 val_ap=0.8800
+[grid] cat=zipper -> chosen={"n_neighbors": 5, "metric": "euclidean"}
+[seed 1] cat=hazelnut threshold=-0.408393 rule=val_f1 | VAL auroc=0.8475 ap=0.7235 f1=0.7368 | TEST auroc=0.6883 ap=0.6162 f1=0.5185 P=0.5833 R=0.4667 Acc=0.7636 conf={'tn': 35, 'fp': 5, 'fn': 8, 'tp': 7}
+[seed 1] cat=hazelnut info={"model": "lof", "params": {"n_neighbors": 5, "metric": "euclidean"}, "preprocess": ["standardize"], "n_fit": 160, "fit_dim": 1693, "resolved": {"n_neighbors": 5, "metric": "euclidean"}, "chosen_params": {"n_neighbors": 5, "metric": "euclidean"}}
+[seed 1] cat=zipper threshold=-0.399663 rule=val_f1 | VAL auroc=0.9750 ap=0.9264 f1=0.8421 | TEST auroc=0.9521 ap=0.8602 f1=0.8000 P=0.8000 R=0.8000 Acc=0.8723 conf={'tn': 29, 'fp': 3, 'fn': 3, 'tp': 12}
+[seed 1] cat=zipper info={"model": "lof", "params": {"n_neighbors": 5, "metric": "euclidean"}, "preprocess": ["standardize"], "n_fit": 160, "fit_dim": 1693, "resolved": {"n_neighbors": 5, "metric": "euclidean"}, "chosen_params": {"n_neighbors": 5, "metric": "euclidean"}}
+[seed 1] done in 0.22s
+[seed 2] split (val_fraction=0.2): hazelnut: train=200 val=50 test=55, zipper: train=200 val=50 test=47
+[grid] cat=hazelnut params={"n_neighbors": 5, "metric": "euclidean"} val_auroc=0.8675 val_ap=0.6876
+[grid] cat=hazelnut params={"n_neighbors": 10, "metric": "euclidean"} val_auroc=0.8200 val_ap=0.6699
+[grid] cat=hazelnut params={"n_neighbors": 20, "metric": "euclidean"} val_auroc=0.7900 val_ap=0.6468
+[grid] cat=hazelnut -> chosen={"n_neighbors": 5, "metric": "euclidean"}
+[grid] cat=zipper params={"n_neighbors": 5, "metric": "euclidean"} val_auroc=0.9200 val_ap=0.7970
+[grid] cat=zipper params={"n_neighbors": 10, "metric": "euclidean"} val_auroc=0.9000 val_ap=0.7329
+[grid] cat=zipper params={"n_neighbors": 20, "metric": "euclidean"} val_auroc=0.8900 val_ap=0.7138
+[grid] cat=zipper -> chosen={"n_neighbors": 5, "metric": "euclidean"}
+[seed 2] cat=hazelnut threshold=-0.45094 rule=val_f1 | VAL auroc=0.8675 ap=0.6876 f1=0.5882 | TEST auroc=0.6650 ap=0.6259 f1=0.5405 P=0.4545 R=0.6667 Acc=0.6909 conf={'tn': 28, 'fp': 12, 'fn': 5, 'tp': 10}
+[seed 2] cat=hazelnut info={"model": "lof", "params": {"n_neighbors": 5, "metric": "euclidean"}, "preprocess": ["standardize"], "n_fit": 160, "fit_dim": 1693, "resolved": {"n_neighbors": 5, "metric": "euclidean"}, "chosen_params": {"n_neighbors": 5, "metric": "euclidean"}}
+[seed 2] cat=zipper threshold=-0.334352 rule=val_f1 | VAL auroc=0.9200 ap=0.7970 f1=0.7059 | TEST auroc=0.9542 ap=0.8648 f1=0.7200 P=0.9000 R=0.6000 Acc=0.8511 conf={'tn': 31, 'fp': 1, 'fn': 6, 'tp': 9}
+[seed 2] cat=zipper info={"model": "lof", "params": {"n_neighbors": 5, "metric": "euclidean"}, "preprocess": ["standardize"], "n_fit": 160, "fit_dim": 1693, "resolved": {"n_neighbors": 5, "metric": "euclidean"}, "chosen_params": {"n_neighbors": 5, "metric": "euclidean"}}
+[seed 2] done in 0.23s
+[summary] TEST macro (mean±std over 3 seeds): AUROC=0.8099±0.0083  AP=0.7424±0.0031  F1=0.6637±0.0293  P=0.6806  R=0.6667  Acc=0.8039
+[summary] hazelnut AUROC=0.6650±0.0191 AP=0.6199±0.0043 F1=0.5197±0.0166 (threshold_mean=-0.434255)
+[summary] zipper   AUROC=0.9549±0.0026 AP=0.8650±0.0040 F1=0.8077±0.0750 (threshold_mean=-0.376896)
+[done] results -> D:\01-项目\data-mining-2026-project\tasks\task2-image-anomaly\results\20261222-1627_e0_classical_lof  (4.08s)

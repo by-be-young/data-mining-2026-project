@@ -1,0 +1,32 @@
+==============================================================================
+[run] exp_id=20261222-1629_e1_convnext_tiny_mahalanobis  name=e1_convnext_tiny_mahalanobis  group=E1  paradigm=single_class
+[run] config=D:\01-项目\data-mining-2026-project\tasks\task2-image-anomaly\configs\e1_convnext_tiny_mahalanobis.yaml
+[run] command=python -m src.run --config D:\01-项目\data-mining-2026-project\tasks\task2-image-anomaly\configs\e1_convnext_tiny_mahalanobis.yaml
+[run] started_at=2026-12-22T16:29:31+08:00
+[run] git_commit=456420538cd6d967dd8012c47153c93a31b051c9
+[run] env={"python": "3.13.16", "platform": "Windows-11-10.0.26300-SP0", "numpy": "2.5.5", "scipy": "1.18.1", "scikit-learn": "1.10.0", "pillow": "13.0.0", "opencv": "5.1.0", "scikit-image": "0.26.0", "torch": "2.16.0+cpu", "torchvision": "0.29.2+cpu", "timm": "1.0.32", "matplotlib": "3.11.2", "cuda_available": false, "device": "cpu"}
+[run] description=E1 backbone comparison: convnext_tiny frozen embedding + StandardScaler + Ledoit-Wolf Mahalanobis
+[data] n_train=500 n_test=102 categories=['hazelnut', 'zipper'] test_counts={'hazelnut': 55, 'zipper': 47}
+[seed 0] split (val_fraction=0.2): hazelnut: train=200 val=50 test=55, zipper: train=200 val=50 test=47
+[feature] transform=none shape=(602, 768) (17.8s) :: convnext_tiny dim=768 tag=convnext_tiny.in12k_ft_in1k src=hub
+[seed 0] cat=hazelnut threshold=1679.06 rule=val_f1 | VAL auroc=0.9825 ap=0.9408 f1=0.8696 | TEST auroc=0.9683 ap=0.9453 f1=0.8889 P=1.0000 R=0.8000 Acc=0.9455 conf={'tn': 40, 'fp': 0, 'fn': 3, 'tp': 12}
+[seed 0] cat=hazelnut info={"model": "mahalanobis", "params": {}, "preprocess": ["standardize"], "n_fit": 160, "fit_dim": 768, "resolved": {"cov": "LedoitWolf(shrinkage)", "shrinkage": 0.1365}, "chosen_params": {}}
+[seed 0] cat=zipper threshold=2033.23 rule=val_f1 | VAL auroc=1.0000 ap=1.0000 f1=1.0000 | TEST auroc=0.9688 ap=0.9398 f1=0.7407 P=0.8333 R=0.6667 Acc=0.8511 conf={'tn': 30, 'fp': 2, 'fn': 5, 'tp': 10}
+[seed 0] cat=zipper info={"model": "mahalanobis", "params": {}, "preprocess": ["standardize"], "n_fit": 160, "fit_dim": 768, "resolved": {"cov": "LedoitWolf(shrinkage)", "shrinkage": 0.0694}, "chosen_params": {}}
+[seed 0] done in 19.43s
+[seed 1] split (val_fraction=0.2): hazelnut: train=200 val=50 test=55, zipper: train=200 val=50 test=47
+[seed 1] cat=hazelnut threshold=1525.01 rule=val_f1 | VAL auroc=0.9700 ap=0.9009 f1=0.8333 | TEST auroc=0.9683 ap=0.9453 f1=0.8667 P=0.8667 R=0.8667 Acc=0.9273 conf={'tn': 38, 'fp': 2, 'fn': 2, 'tp': 13}
+[seed 1] cat=hazelnut info={"model": "mahalanobis", "params": {}, "preprocess": ["standardize"], "n_fit": 160, "fit_dim": 768, "resolved": {"cov": "LedoitWolf(shrinkage)", "shrinkage": 0.1358}, "chosen_params": {}}
+[seed 1] cat=zipper threshold=2075 rule=val_f1 | VAL auroc=0.9800 ap=0.9235 f1=0.9000 | TEST auroc=0.9625 ap=0.9297 f1=0.7857 P=0.8462 R=0.7333 Acc=0.8723 conf={'tn': 30, 'fp': 2, 'fn': 4, 'tp': 11}
+[seed 1] cat=zipper info={"model": "mahalanobis", "params": {}, "preprocess": ["standardize"], "n_fit": 160, "fit_dim": 768, "resolved": {"cov": "LedoitWolf(shrinkage)", "shrinkage": 0.0643}, "chosen_params": {}}
+[seed 1] done in 0.93s
+[seed 2] split (val_fraction=0.2): hazelnut: train=200 val=50 test=55, zipper: train=200 val=50 test=47
+[seed 2] cat=hazelnut threshold=2148.09 rule=val_f1 | VAL auroc=0.9275 ap=0.8603 f1=0.8235 | TEST auroc=0.9650 ap=0.9358 f1=0.8462 P=1.0000 R=0.7333 Acc=0.9273 conf={'tn': 40, 'fp': 0, 'fn': 4, 'tp': 11}
+[seed 2] cat=hazelnut info={"model": "mahalanobis", "params": {}, "preprocess": ["standardize"], "n_fit": 160, "fit_dim": 768, "resolved": {"cov": "LedoitWolf(shrinkage)", "shrinkage": 0.1387}, "chosen_params": {}}
+[seed 2] cat=zipper threshold=1540.36 rule=val_f1 | VAL auroc=1.0000 ap=1.0000 f1=1.0000 | TEST auroc=0.9708 ap=0.9429 f1=0.8235 P=0.7368 R=0.9333 Acc=0.8723 conf={'tn': 27, 'fp': 5, 'fn': 1, 'tp': 14}
+[seed 2] cat=zipper info={"model": "mahalanobis", "params": {}, "preprocess": ["standardize"], "n_fit": 160, "fit_dim": 768, "resolved": {"cov": "LedoitWolf(shrinkage)", "shrinkage": 0.0719}, "chosen_params": {}}
+[seed 2] done in 0.51s
+[summary] TEST macro (mean±std over 3 seeds): AUROC=0.9673±0.0014  AP=0.9398±0.0021  F1=0.8253±0.0082  P=0.8805  R=0.7889  Acc=0.8993
+[summary] hazelnut AUROC=0.9672±0.0016 AP=0.9422±0.0045 F1=0.8672±0.0175 (threshold_mean=1784.05)
+[summary] zipper   AUROC=0.9674±0.0035 AP=0.9375±0.0056 F1=0.7833±0.0338 (threshold_mean=1882.86)
+[done] results -> D:\01-项目\data-mining-2026-project\tasks\task2-image-anomaly\results\20261222-1629_e1_convnext_tiny_mahalanobis  (24.26s)

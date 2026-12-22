@@ -1,0 +1,33 @@
+name: e0_classical_ocsvm
+group: E0
+paradigm: single_class
+feature: classical
+preprocess:
+- standardize
+model: ocsvm
+param_grid:
+- nu: 0.01
+  gamma: scale
+- nu: 0.01
+  gamma: 0.001
+- nu: 0.01
+  gamma: 0.01
+- nu: 0.05
+  gamma: scale
+- nu: 0.05
+  gamma: 0.001
+- nu: 0.05
+  gamma: 0.01
+- nu: 0.1
+  gamma: scale
+- nu: 0.1
+  gamma: 0.001
+- nu: 0.1
+  gamma: 0.01
+threshold_rule: val_f1
+seeds:
+- 0
+- 1
+- 2
+description: 'E0 baseline: 6 classical feature blocks concat (1693d) + StandardScaler
+  + One-Class SVM (RBF, nu/gamma grid on val)'

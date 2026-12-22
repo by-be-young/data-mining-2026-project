@@ -1,0 +1,31 @@
+name: e2_dinov2_vitb14_logreg
+group: E2
+paradigm: supervised
+feature: dinov2_vitb14
+preprocess:
+- standardize
+model: logreg
+param_grid:
+- C: 0.01
+  class_weight: null
+- C: 0.01
+  class_weight: balanced
+- C: 0.1
+  class_weight: null
+- C: 0.1
+  class_weight: balanced
+- C: 1.0
+  class_weight: null
+- C: 1.0
+  class_weight: balanced
+- C: 10.0
+  class_weight: null
+- C: 10.0
+  class_weight: balanced
+threshold_rule: val_f1
+seeds:
+- 0
+- 1
+- 2
+description: 'E2: DINOv2 ViT-B/14 + StandardScaler + Logistic Regression (C x class_weight
+  grid on val)'

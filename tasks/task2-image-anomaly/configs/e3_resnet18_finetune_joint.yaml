@@ -1,0 +1,24 @@
+name: e3_resnet18_finetune_joint
+group: E3
+paradigm: supervised
+feature: null
+scope: joint
+model: finetune_resnet18
+model_params:
+  max_epochs: 12
+  patience: 3
+  lr: 0.001
+  weight_decay: 0.0001
+  batch_size: 16
+  augment:
+  - hflip
+  - vflip
+  - rot90
+  pos_weight: null
+threshold_rule: val_f1
+seeds:
+- 0
+- 1
+- 2
+description: 'E3: fine-tuned ResNet-18 trained jointly on both categories (per-category
+  thresholds)'

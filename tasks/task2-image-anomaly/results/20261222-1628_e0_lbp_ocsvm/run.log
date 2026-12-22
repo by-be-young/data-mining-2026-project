@@ -1,0 +1,92 @@
+==============================================================================
+[run] exp_id=20261222-1628_e0_lbp_ocsvm  name=e0_lbp_ocsvm  group=E0  paradigm=single_class
+[run] config=D:\01-项目\data-mining-2026-project\tasks\task2-image-anomaly\configs\e0_lbp_ocsvm.yaml
+[run] command=python -m src.run --config D:\01-项目\data-mining-2026-project\tasks\task2-image-anomaly\configs\e0_lbp_ocsvm.yaml
+[run] started_at=2026-12-22T16:28:07+08:00
+[run] git_commit=456420538cd6d967dd8012c47153c93a31b051c9
+[run] env={"python": "3.13.16", "platform": "Windows-11-10.0.26300-SP0", "numpy": "2.5.5", "scipy": "1.18.1", "scikit-learn": "1.10.0", "pillow": "13.0.0", "opencv": "5.1.0", "scikit-image": "0.26.0", "torch": "2.16.0+cpu", "torchvision": "0.29.2+cpu", "timm": "1.0.32", "matplotlib": "3.11.2", "cuda_available": false, "device": "cpu"}
+[run] description=E0 single-feature comparison: lbp + StandardScaler + One-Class SVM (nu/gamma grid on val)
+[data] n_train=500 n_test=102 categories=['hazelnut', 'zipper'] test_counts={'hazelnut': 55, 'zipper': 47}
+[seed 0] split (val_fraction=0.2): hazelnut: train=200 val=50 test=55, zipper: train=200 val=50 test=47
+[feature] transform=none shape=(602, 40) (3.3s) :: lbp dim=40
+[grid] cat=hazelnut params={"nu": 0.01, "gamma": "scale"} val_auroc=0.6525 val_ap=0.3503
+[grid] cat=hazelnut params={"nu": 0.01, "gamma": 0.001} val_auroc=0.5775 val_ap=0.3261
+[grid] cat=hazelnut params={"nu": 0.01, "gamma": 0.01} val_auroc=0.6300 val_ap=0.3544
+[grid] cat=hazelnut params={"nu": 0.05, "gamma": "scale"} val_auroc=0.6525 val_ap=0.3503
+[grid] cat=hazelnut params={"nu": 0.05, "gamma": 0.001} val_auroc=0.5825 val_ap=0.3386
+[grid] cat=hazelnut params={"nu": 0.05, "gamma": 0.01} val_auroc=0.6300 val_ap=0.3544
+[grid] cat=hazelnut params={"nu": 0.1, "gamma": "scale"} val_auroc=0.6525 val_ap=0.3503
+[grid] cat=hazelnut params={"nu": 0.1, "gamma": 0.001} val_auroc=0.5950 val_ap=0.3428
+[grid] cat=hazelnut params={"nu": 0.1, "gamma": 0.01} val_auroc=0.6350 val_ap=0.3681
+[grid] cat=hazelnut -> chosen={"nu": 0.01, "gamma": "scale"}
+[grid] cat=zipper params={"nu": 0.01, "gamma": "scale"} val_auroc=0.5025 val_ap=0.2846
+[grid] cat=zipper params={"nu": 0.01, "gamma": 0.001} val_auroc=0.5375 val_ap=0.2437
+[grid] cat=zipper params={"nu": 0.01, "gamma": 0.01} val_auroc=0.5200 val_ap=0.2398
+[grid] cat=zipper params={"nu": 0.05, "gamma": "scale"} val_auroc=0.5025 val_ap=0.2846
+[grid] cat=zipper params={"nu": 0.05, "gamma": 0.001} val_auroc=0.5275 val_ap=0.2361
+[grid] cat=zipper params={"nu": 0.05, "gamma": 0.01} val_auroc=0.5200 val_ap=0.2392
+[grid] cat=zipper params={"nu": 0.1, "gamma": "scale"} val_auroc=0.5025 val_ap=0.2846
+[grid] cat=zipper params={"nu": 0.1, "gamma": 0.001} val_auroc=0.5450 val_ap=0.2541
+[grid] cat=zipper params={"nu": 0.1, "gamma": 0.01} val_auroc=0.5250 val_ap=0.2519
+[grid] cat=zipper -> chosen={"nu": 0.1, "gamma": 0.001}
+[seed 0] cat=hazelnut threshold=-0.00518952 rule=val_f1 | VAL auroc=0.6525 ap=0.3503 f1=0.4848 | TEST auroc=0.6167 ap=0.3898 f1=0.4706 P=0.3333 R=0.8000 Acc=0.5091 conf={'tn': 16, 'fp': 24, 'fn': 3, 'tp': 12}
+[seed 0] cat=hazelnut info={"model": "ocsvm", "params": {"nu": 0.01, "gamma": "scale"}, "preprocess": ["standardize"], "n_fit": 160, "fit_dim": 40, "resolved": {"nu": 0.01, "gamma": "scale", "kernel": "rbf"}, "chosen_params": {"nu": 0.01, "gamma": "scale"}}
+[seed 0] cat=zipper threshold=-0.284849 rule=val_f1 | VAL auroc=0.5450 ap=0.2541 f1=0.4000 | TEST auroc=0.6167 ap=0.4316 f1=0.4571 P=0.4000 R=0.5333 Acc=0.5957 conf={'tn': 20, 'fp': 12, 'fn': 7, 'tp': 8}
+[seed 0] cat=zipper info={"model": "ocsvm", "params": {"nu": 0.1, "gamma": 0.001}, "preprocess": ["standardize"], "n_fit": 160, "fit_dim": 40, "resolved": {"nu": 0.1, "gamma": 0.001, "kernel": "rbf"}, "chosen_params": {"nu": 0.1, "gamma": 0.001}}
+[seed 0] done in 3.4s
+[seed 1] split (val_fraction=0.2): hazelnut: train=200 val=50 test=55, zipper: train=200 val=50 test=47
+[grid] cat=hazelnut params={"nu": 0.01, "gamma": "scale"} val_auroc=0.7000 val_ap=0.4819
+[grid] cat=hazelnut params={"nu": 0.01, "gamma": 0.001} val_auroc=0.6225 val_ap=0.4995
+[grid] cat=hazelnut params={"nu": 0.01, "gamma": 0.01} val_auroc=0.6475 val_ap=0.4391
+[grid] cat=hazelnut params={"nu": 0.05, "gamma": "scale"} val_auroc=0.7000 val_ap=0.4819
+[grid] cat=hazelnut params={"nu": 0.05, "gamma": 0.001} val_auroc=0.6000 val_ap=0.4907
+[grid] cat=hazelnut params={"nu": 0.05, "gamma": 0.01} val_auroc=0.6475 val_ap=0.4391
+[grid] cat=hazelnut params={"nu": 0.1, "gamma": "scale"} val_auroc=0.7000 val_ap=0.4819
+[grid] cat=hazelnut params={"nu": 0.1, "gamma": 0.001} val_auroc=0.6075 val_ap=0.4365
+[grid] cat=hazelnut params={"nu": 0.1, "gamma": 0.01} val_auroc=0.6450 val_ap=0.4239
+[grid] cat=hazelnut -> chosen={"nu": 0.01, "gamma": "scale"}
+[grid] cat=zipper params={"nu": 0.01, "gamma": "scale"} val_auroc=0.6425 val_ap=0.3036
+[grid] cat=zipper params={"nu": 0.01, "gamma": 0.001} val_auroc=0.5900 val_ap=0.2682
+[grid] cat=zipper params={"nu": 0.01, "gamma": 0.01} val_auroc=0.6150 val_ap=0.3113
+[grid] cat=zipper params={"nu": 0.05, "gamma": "scale"} val_auroc=0.6425 val_ap=0.3036
+[grid] cat=zipper params={"nu": 0.05, "gamma": 0.001} val_auroc=0.5650 val_ap=0.2361
+[grid] cat=zipper params={"nu": 0.05, "gamma": 0.01} val_auroc=0.6150 val_ap=0.3113
+[grid] cat=zipper params={"nu": 0.1, "gamma": "scale"} val_auroc=0.6425 val_ap=0.3036
+[grid] cat=zipper params={"nu": 0.1, "gamma": 0.001} val_auroc=0.6000 val_ap=0.2555
+[grid] cat=zipper params={"nu": 0.1, "gamma": 0.01} val_auroc=0.6000 val_ap=0.3058
+[grid] cat=zipper -> chosen={"nu": 0.01, "gamma": "scale"}
+[seed 1] cat=hazelnut threshold=0.013165 rule=val_f1 | VAL auroc=0.7000 ap=0.4819 f1=0.5556 | TEST auroc=0.6667 ap=0.4267 f1=0.3333 P=0.2857 R=0.4000 Acc=0.5636 conf={'tn': 25, 'fp': 15, 'fn': 9, 'tp': 6}
+[seed 1] cat=hazelnut info={"model": "ocsvm", "params": {"nu": 0.01, "gamma": "scale"}, "preprocess": ["standardize"], "n_fit": 160, "fit_dim": 40, "resolved": {"nu": 0.01, "gamma": "scale", "kernel": "rbf"}, "chosen_params": {"nu": 0.01, "gamma": "scale"}}
+[seed 1] cat=zipper threshold=-0.0177378 rule=val_f1 | VAL auroc=0.6425 ap=0.3036 f1=0.4211 | TEST auroc=0.7292 ap=0.5555 f1=0.6000 P=0.4800 R=0.8000 Acc=0.6596 conf={'tn': 19, 'fp': 13, 'fn': 3, 'tp': 12}
+[seed 1] cat=zipper info={"model": "ocsvm", "params": {"nu": 0.01, "gamma": "scale"}, "preprocess": ["standardize"], "n_fit": 160, "fit_dim": 40, "resolved": {"nu": 0.01, "gamma": "scale", "kernel": "rbf"}, "chosen_params": {"nu": 0.01, "gamma": "scale"}}
+[seed 1] done in 0.06s
+[seed 2] split (val_fraction=0.2): hazelnut: train=200 val=50 test=55, zipper: train=200 val=50 test=47
+[grid] cat=hazelnut params={"nu": 0.01, "gamma": "scale"} val_auroc=0.3925 val_ap=0.1919
+[grid] cat=hazelnut params={"nu": 0.01, "gamma": 0.001} val_auroc=0.3875 val_ap=0.1712
+[grid] cat=hazelnut params={"nu": 0.01, "gamma": 0.01} val_auroc=0.4025 val_ap=0.1815
+[grid] cat=hazelnut params={"nu": 0.05, "gamma": "scale"} val_auroc=0.3925 val_ap=0.1919
+[grid] cat=hazelnut params={"nu": 0.05, "gamma": 0.001} val_auroc=0.3900 val_ap=0.1721
+[grid] cat=hazelnut params={"nu": 0.05, "gamma": 0.01} val_auroc=0.4025 val_ap=0.1815
+[grid] cat=hazelnut params={"nu": 0.1, "gamma": "scale"} val_auroc=0.3925 val_ap=0.1919
+[grid] cat=hazelnut params={"nu": 0.1, "gamma": 0.001} val_auroc=0.4125 val_ap=0.1793
+[grid] cat=hazelnut params={"nu": 0.1, "gamma": 0.01} val_auroc=0.4025 val_ap=0.1796
+[grid] cat=hazelnut -> chosen={"nu": 0.1, "gamma": 0.001}
+[grid] cat=zipper params={"nu": 0.01, "gamma": "scale"} val_auroc=0.5900 val_ap=0.4066
+[grid] cat=zipper params={"nu": 0.01, "gamma": 0.001} val_auroc=0.5475 val_ap=0.2598
+[grid] cat=zipper params={"nu": 0.01, "gamma": 0.01} val_auroc=0.5850 val_ap=0.3434
+[grid] cat=zipper params={"nu": 0.05, "gamma": "scale"} val_auroc=0.5900 val_ap=0.4066
+[grid] cat=zipper params={"nu": 0.05, "gamma": 0.001} val_auroc=0.5625 val_ap=0.2822
+[grid] cat=zipper params={"nu": 0.05, "gamma": 0.01} val_auroc=0.5850 val_ap=0.3434
+[grid] cat=zipper params={"nu": 0.1, "gamma": "scale"} val_auroc=0.5900 val_ap=0.4066
+[grid] cat=zipper params={"nu": 0.1, "gamma": 0.001} val_auroc=0.5625 val_ap=0.3006
+[grid] cat=zipper params={"nu": 0.1, "gamma": 0.01} val_auroc=0.5925 val_ap=0.3895
+[grid] cat=zipper -> chosen={"nu": 0.1, "gamma": 0.01}
+[seed 2] cat=hazelnut threshold=-0.582076 rule=val_f1 | VAL auroc=0.4125 ap=0.1793 f1=0.3448 | TEST auroc=0.4717 ap=0.2864 f1=0.4286 P=0.2727 R=1.0000 Acc=0.2727 conf={'tn': 0, 'fp': 40, 'fn': 0, 'tp': 15}
+[seed 2] cat=hazelnut info={"model": "ocsvm", "params": {"nu": 0.1, "gamma": 0.001}, "preprocess": ["standardize"], "n_fit": 160, "fit_dim": 40, "resolved": {"nu": 0.1, "gamma": 0.001, "kernel": "rbf"}, "chosen_params": {"nu": 0.1, "gamma": 0.001}}
+[seed 2] cat=zipper threshold=0.234034 rule=val_f1 | VAL auroc=0.5925 ap=0.3895 f1=0.5556 | TEST auroc=0.6792 ap=0.4803 f1=0.2857 P=0.5000 R=0.2000 Acc=0.6809 conf={'tn': 29, 'fp': 3, 'fn': 12, 'tp': 3}
+[seed 2] cat=zipper info={"model": "ocsvm", "params": {"nu": 0.1, "gamma": 0.01}, "preprocess": ["standardize"], "n_fit": 160, "fit_dim": 40, "resolved": {"nu": 0.1, "gamma": 0.01, "kernel": "rbf"}, "chosen_params": {"nu": 0.1, "gamma": 0.01}}
+[seed 2] done in 0.06s
+[summary] TEST macro (mean±std over 3 seeds): AUROC=0.6300±0.0509  AP=0.4284±0.0457  F1=0.4292±0.0510  P=0.3786  R=0.6222  Acc=0.5469
+[summary] hazelnut AUROC=0.5850±0.0827 AP=0.3676±0.0594 F1=0.4108±0.0574 (threshold_mean=-0.191367)
+[summary] zipper   AUROC=0.6750±0.0460 AP=0.4891±0.0510 F1=0.4476±0.1285 (threshold_mean=-0.022851)
+[done] results -> D:\01-项目\data-mining-2026-project\tasks\task2-image-anomaly\results\20261222-1628_e0_lbp_ocsvm  (6.84s)

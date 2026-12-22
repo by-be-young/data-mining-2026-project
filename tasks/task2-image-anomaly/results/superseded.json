@@ -1,0 +1,19 @@
+{
+  "description": "历史记录索引：旧 exp_id 目录原样保留用于审计，不计入现行汇总（src.summarize.load_results 默认跳过）。修复 run.py 阈值舍入与 predictions.csv 8 位小数精度问题后，按原配置（不重新选参）重导出两组受影响的结果。",
+  "superseded": [
+    {
+      "exp_id": "20261222-1627_e0_classical_ocsvm",
+      "config_name": "e0_classical_ocsvm",
+      "replaced_by": "20261222-1734_e0_classical_ocsvm",
+      "date": "2026-12-22",
+      "reason": "旧 predictions.csv 的 score 仅保留 8 位小数、代表 seed 阈值先舍入到 6 位，导致 OCSVM 密集分数出现大量并列与分类改变：hazelnut 混淆矩阵由 [32,8,5,10] 变为 [40,0,15,0]，zipper 由 [28,4,0,15] 变为 [6,26,0,15]、AUROC 由 0.9552 变为 0.5000；bootstrap F1 区间也因舍入阈值退化为 0。3 seeds 汇总指标不变（run_seed 内始终用原始阈值评估）。"
+    },
+    {
+      "exp_id": "20261222-1628_e0_hog_ocsvm",
+      "config_name": "e0_hog_ocsvm",
+      "replaced_by": "20261222-1735_e0_hog_ocsvm",
+      "date": "2026-12-22",
+      "reason": "同上：旧 predictions.csv 无法复现 metrics.json（hazelnut 混淆矩阵 [33,7,3,12] → [36,4,7,8]，zipper [27,5,0,15] → [10,22,0,15]、AUROC 0.9510 → 0.5156），bootstrap F1 区间受舍入阈值影响。3 seeds 汇总指标不变。"
+    }
+  ]
+}

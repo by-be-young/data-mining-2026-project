@@ -1,0 +1,89 @@
+==============================================================================
+[run] exp_id=20261222-1634_e3_padim_dinov2_vitb14  name=e3_padim_dinov2_vitb14  group=E3  paradigm=single_class
+[run] config=D:\01-项目\data-mining-2026-project\tasks\task2-image-anomaly\configs\e3_padim_dinov2_vitb14.yaml
+[run] command=python -m src.run --config D:\01-项目\data-mining-2026-project\tasks\task2-image-anomaly\configs\e3_padim_dinov2_vitb14.yaml
+[run] started_at=2026-12-22T16:34:24+08:00
+[run] git_commit=456420538cd6d967dd8012c47153c93a31b051c9
+[run] env={"python": "3.13.16", "platform": "Windows-11-10.0.26300-SP0", "numpy": "2.5.5", "scipy": "1.18.1", "scikit-learn": "1.10.0", "pillow": "13.0.0", "opencv": "5.1.0", "scikit-image": "0.26.0", "torch": "2.16.0+cpu", "torchvision": "0.29.2+cpu", "timm": "1.0.32", "matplotlib": "3.11.2", "cuda_available": false, "device": "cpu"}
+[run] description=E3: PaDiM-style position-wise Gaussian on DINOv2 ViT-B/14 patch tokens (16x16 grid); grid = d_sel {64,128} x cov_reg {0.01,0.05} x agg {max, top-5 mean} chosen on val AUROC
+[data] n_train=500 n_test=102 categories=['hazelnut', 'zipper'] test_counts={'hazelnut': 55, 'zipper': 47}
+[seed 0] split (val_fraction=0.2): hazelnut: train=200 val=50 test=55, zipper: train=200 val=50 test=47
+[feature] transform=none shape=(602, 256, 768) (0.3s) :: patch_dinov2_vitb14 dim=768 tag=vit_base_patch14_dinov2.lvd142m src=hub
+[patch] feature=patch_dinov2_vitb14 shape=(602, 256, 768) tag=vit_base_patch14_dinov2.lvd142m grid=16
+[grid] cat=hazelnut params={"d_sel": 64, "cov_reg": 0.01, "agg": "max", "topk": 5} val_auroc=0.8675 val_ap=0.4836
+[grid] cat=hazelnut params={"d_sel": 64, "cov_reg": 0.01, "agg": "topk_mean", "topk": 5} val_auroc=0.9375 val_ap=0.6611
+[grid] cat=hazelnut params={"d_sel": 64, "cov_reg": 0.05, "agg": "max", "topk": 5} val_auroc=0.8975 val_ap=0.5439
+[grid] cat=hazelnut params={"d_sel": 64, "cov_reg": 0.05, "agg": "topk_mean", "topk": 5} val_auroc=0.9525 val_ap=0.7396
+[grid] cat=hazelnut params={"d_sel": 128, "cov_reg": 0.01, "agg": "max", "topk": 5} val_auroc=0.9000 val_ap=0.5529
+[grid] cat=hazelnut params={"d_sel": 128, "cov_reg": 0.01, "agg": "topk_mean", "topk": 5} val_auroc=0.9575 val_ap=0.7397
+[grid] cat=hazelnut params={"d_sel": 128, "cov_reg": 0.05, "agg": "max", "topk": 5} val_auroc=0.9075 val_ap=0.5669
+[grid] cat=hazelnut params={"d_sel": 128, "cov_reg": 0.05, "agg": "topk_mean", "topk": 5} val_auroc=0.9650 val_ap=0.8029
+[grid] cat=hazelnut -> chosen={"d_sel": 128, "cov_reg": 0.05, "agg": "topk_mean", "topk": 5}
+[grid] cat=zipper params={"d_sel": 64, "cov_reg": 0.01, "agg": "max", "topk": 5} val_auroc=0.9875 val_ap=0.9587
+[grid] cat=zipper params={"d_sel": 64, "cov_reg": 0.01, "agg": "topk_mean", "topk": 5} val_auroc=1.0000 val_ap=1.0000
+[grid] cat=zipper params={"d_sel": 64, "cov_reg": 0.05, "agg": "max", "topk": 5} val_auroc=0.9725 val_ap=0.9042
+[grid] cat=zipper params={"d_sel": 64, "cov_reg": 0.05, "agg": "topk_mean", "topk": 5} val_auroc=1.0000 val_ap=1.0000
+[grid] cat=zipper params={"d_sel": 128, "cov_reg": 0.01, "agg": "max", "topk": 5} val_auroc=0.9725 val_ap=0.9024
+[grid] cat=zipper params={"d_sel": 128, "cov_reg": 0.01, "agg": "topk_mean", "topk": 5} val_auroc=1.0000 val_ap=1.0000
+[grid] cat=zipper params={"d_sel": 128, "cov_reg": 0.05, "agg": "max", "topk": 5} val_auroc=0.9750 val_ap=0.8979
+[grid] cat=zipper params={"d_sel": 128, "cov_reg": 0.05, "agg": "topk_mean", "topk": 5} val_auroc=1.0000 val_ap=1.0000
+[grid] cat=zipper -> chosen={"d_sel": 64, "cov_reg": 0.01, "agg": "topk_mean", "topk": 5}
+[seed 0] cat=hazelnut threshold=889.666 rule=val_f1 | VAL auroc=0.9650 ap=0.8029 f1=0.9091 | TEST auroc=0.9500 ap=0.8960 f1=0.7179 P=0.5833 R=0.9333 Acc=0.8000 conf={'tn': 30, 'fp': 10, 'fn': 1, 'tp': 14}
+[seed 0] cat=hazelnut info={"model": "padim", "d_sel": 128, "cov_reg": 0.05, "agg": "topk_mean", "topk": 5, "standardize": true, "n_fit": 160, "n_patches": 256, "orig_dim": 768, "dim_selection": "random dims (seeded), PaDiM-style", "chosen_params": {"d_sel": 128, "cov_reg": 0.05, "agg": "topk_mean", "topk": 5}}
+[seed 0] cat=zipper threshold=1025.1 rule=val_f1 | VAL auroc=1.0000 ap=1.0000 f1=1.0000 | TEST auroc=1.0000 ap=1.0000 f1=1.0000 P=1.0000 R=1.0000 Acc=1.0000 conf={'tn': 32, 'fp': 0, 'fn': 0, 'tp': 15}
+[seed 0] cat=zipper info={"model": "padim", "d_sel": 64, "cov_reg": 0.01, "agg": "topk_mean", "topk": 5, "standardize": true, "n_fit": 160, "n_patches": 256, "orig_dim": 768, "dim_selection": "random dims (seeded), PaDiM-style", "chosen_params": {"d_sel": 64, "cov_reg": 0.01, "agg": "topk_mean", "topk": 5}}
+[seed 0] done in 35.03s
+[seed 1] split (val_fraction=0.2): hazelnut: train=200 val=50 test=55, zipper: train=200 val=50 test=47
+[patch] feature=patch_dinov2_vitb14 shape=(602, 256, 768) tag=vit_base_patch14_dinov2.lvd142m grid=16
+[grid] cat=hazelnut params={"d_sel": 64, "cov_reg": 0.01, "agg": "max", "topk": 5} val_auroc=0.8175 val_ap=0.4747
+[grid] cat=hazelnut params={"d_sel": 64, "cov_reg": 0.01, "agg": "topk_mean", "topk": 5} val_auroc=0.9350 val_ap=0.8549
+[grid] cat=hazelnut params={"d_sel": 64, "cov_reg": 0.05, "agg": "max", "topk": 5} val_auroc=0.8850 val_ap=0.6713
+[grid] cat=hazelnut params={"d_sel": 64, "cov_reg": 0.05, "agg": "topk_mean", "topk": 5} val_auroc=0.9725 val_ap=0.9344
+[grid] cat=hazelnut params={"d_sel": 128, "cov_reg": 0.01, "agg": "max", "topk": 5} val_auroc=0.8550 val_ap=0.4694
+[grid] cat=hazelnut params={"d_sel": 128, "cov_reg": 0.01, "agg": "topk_mean", "topk": 5} val_auroc=0.9725 val_ap=0.9024
+[grid] cat=hazelnut params={"d_sel": 128, "cov_reg": 0.05, "agg": "max", "topk": 5} val_auroc=0.9075 val_ap=0.5923
+[grid] cat=hazelnut params={"d_sel": 128, "cov_reg": 0.05, "agg": "topk_mean", "topk": 5} val_auroc=0.9950 val_ap=0.9833
+[grid] cat=hazelnut -> chosen={"d_sel": 128, "cov_reg": 0.05, "agg": "topk_mean", "topk": 5}
+[grid] cat=zipper params={"d_sel": 64, "cov_reg": 0.01, "agg": "max", "topk": 5} val_auroc=0.9925 val_ap=0.9698
+[grid] cat=zipper params={"d_sel": 64, "cov_reg": 0.01, "agg": "topk_mean", "topk": 5} val_auroc=1.0000 val_ap=1.0000
+[grid] cat=zipper params={"d_sel": 64, "cov_reg": 0.05, "agg": "max", "topk": 5} val_auroc=0.9925 val_ap=0.9698
+[grid] cat=zipper params={"d_sel": 64, "cov_reg": 0.05, "agg": "topk_mean", "topk": 5} val_auroc=1.0000 val_ap=1.0000
+[grid] cat=zipper params={"d_sel": 128, "cov_reg": 0.01, "agg": "max", "topk": 5} val_auroc=0.9975 val_ap=0.9909
+[grid] cat=zipper params={"d_sel": 128, "cov_reg": 0.01, "agg": "topk_mean", "topk": 5} val_auroc=1.0000 val_ap=1.0000
+[grid] cat=zipper params={"d_sel": 128, "cov_reg": 0.05, "agg": "max", "topk": 5} val_auroc=0.9925 val_ap=0.9698
+[grid] cat=zipper params={"d_sel": 128, "cov_reg": 0.05, "agg": "topk_mean", "topk": 5} val_auroc=1.0000 val_ap=1.0000
+[grid] cat=zipper -> chosen={"d_sel": 64, "cov_reg": 0.01, "agg": "topk_mean", "topk": 5}
+[seed 1] cat=hazelnut threshold=1031.19 rule=val_f1 | VAL auroc=0.9950 ap=0.9833 f1=0.9474 | TEST auroc=0.9283 ap=0.8447 f1=0.7742 P=0.7500 R=0.8000 Acc=0.8727 conf={'tn': 36, 'fp': 4, 'fn': 3, 'tp': 12}
+[seed 1] cat=hazelnut info={"model": "padim", "d_sel": 128, "cov_reg": 0.05, "agg": "topk_mean", "topk": 5, "standardize": true, "n_fit": 160, "n_patches": 256, "orig_dim": 768, "dim_selection": "random dims (seeded), PaDiM-style", "chosen_params": {"d_sel": 128, "cov_reg": 0.05, "agg": "topk_mean", "topk": 5}}
+[seed 1] cat=zipper threshold=975.235 rule=val_f1 | VAL auroc=1.0000 ap=1.0000 f1=1.0000 | TEST auroc=0.9979 ap=0.9958 f1=0.9655 P=1.0000 R=0.9333 Acc=0.9787 conf={'tn': 32, 'fp': 0, 'fn': 1, 'tp': 14}
+[seed 1] cat=zipper info={"model": "padim", "d_sel": 64, "cov_reg": 0.01, "agg": "topk_mean", "topk": 5, "standardize": true, "n_fit": 160, "n_patches": 256, "orig_dim": 768, "dim_selection": "random dims (seeded), PaDiM-style", "chosen_params": {"d_sel": 64, "cov_reg": 0.01, "agg": "topk_mean", "topk": 5}}
+[seed 1] done in 20.89s
+[seed 2] split (val_fraction=0.2): hazelnut: train=200 val=50 test=55, zipper: train=200 val=50 test=47
+[patch] feature=patch_dinov2_vitb14 shape=(602, 256, 768) tag=vit_base_patch14_dinov2.lvd142m grid=16
+[grid] cat=hazelnut params={"d_sel": 64, "cov_reg": 0.01, "agg": "max", "topk": 5} val_auroc=0.8425 val_ap=0.5178
+[grid] cat=hazelnut params={"d_sel": 64, "cov_reg": 0.01, "agg": "topk_mean", "topk": 5} val_auroc=0.9400 val_ap=0.8243
+[grid] cat=hazelnut params={"d_sel": 64, "cov_reg": 0.05, "agg": "max", "topk": 5} val_auroc=0.8800 val_ap=0.5831
+[grid] cat=hazelnut params={"d_sel": 64, "cov_reg": 0.05, "agg": "topk_mean", "topk": 5} val_auroc=0.9650 val_ap=0.8906
+[grid] cat=hazelnut params={"d_sel": 128, "cov_reg": 0.01, "agg": "max", "topk": 5} val_auroc=0.8100 val_ap=0.3986
+[grid] cat=hazelnut params={"d_sel": 128, "cov_reg": 0.01, "agg": "topk_mean", "topk": 5} val_auroc=0.9575 val_ap=0.8731
+[grid] cat=hazelnut params={"d_sel": 128, "cov_reg": 0.05, "agg": "max", "topk": 5} val_auroc=0.8425 val_ap=0.4346
+[grid] cat=hazelnut params={"d_sel": 128, "cov_reg": 0.05, "agg": "topk_mean", "topk": 5} val_auroc=0.9800 val_ap=0.9331
+[grid] cat=hazelnut -> chosen={"d_sel": 128, "cov_reg": 0.05, "agg": "topk_mean", "topk": 5}
+[grid] cat=zipper params={"d_sel": 64, "cov_reg": 0.01, "agg": "max", "topk": 5} val_auroc=0.9725 val_ap=0.8915
+[grid] cat=zipper params={"d_sel": 64, "cov_reg": 0.01, "agg": "topk_mean", "topk": 5} val_auroc=1.0000 val_ap=1.0000
+[grid] cat=zipper params={"d_sel": 64, "cov_reg": 0.05, "agg": "max", "topk": 5} val_auroc=0.9750 val_ap=0.8979
+[grid] cat=zipper params={"d_sel": 64, "cov_reg": 0.05, "agg": "topk_mean", "topk": 5} val_auroc=1.0000 val_ap=1.0000
+[grid] cat=zipper params={"d_sel": 128, "cov_reg": 0.01, "agg": "max", "topk": 5} val_auroc=0.9700 val_ap=0.8847
+[grid] cat=zipper params={"d_sel": 128, "cov_reg": 0.01, "agg": "topk_mean", "topk": 5} val_auroc=1.0000 val_ap=1.0000
+[grid] cat=zipper params={"d_sel": 128, "cov_reg": 0.05, "agg": "max", "topk": 5} val_auroc=0.9750 val_ap=0.9022
+[grid] cat=zipper params={"d_sel": 128, "cov_reg": 0.05, "agg": "topk_mean", "topk": 5} val_auroc=1.0000 val_ap=1.0000
+[grid] cat=zipper -> chosen={"d_sel": 64, "cov_reg": 0.01, "agg": "topk_mean", "topk": 5}
+[seed 2] cat=hazelnut threshold=856.454 rule=val_f1 | VAL auroc=0.9800 ap=0.9331 f1=0.9000 | TEST auroc=0.9517 ap=0.9093 f1=0.7429 P=0.6500 R=0.8667 Acc=0.8364 conf={'tn': 33, 'fp': 7, 'fn': 2, 'tp': 13}
+[seed 2] cat=hazelnut info={"model": "padim", "d_sel": 128, "cov_reg": 0.05, "agg": "topk_mean", "topk": 5, "standardize": true, "n_fit": 160, "n_patches": 256, "orig_dim": 768, "dim_selection": "random dims (seeded), PaDiM-style", "chosen_params": {"d_sel": 128, "cov_reg": 0.05, "agg": "topk_mean", "topk": 5}}
+[seed 2] cat=zipper threshold=1133.73 rule=val_f1 | VAL auroc=1.0000 ap=1.0000 f1=1.0000 | TEST auroc=1.0000 ap=1.0000 f1=0.9286 P=1.0000 R=0.8667 Acc=0.9574 conf={'tn': 32, 'fp': 0, 'fn': 2, 'tp': 13}
+[seed 2] cat=zipper info={"model": "padim", "d_sel": 64, "cov_reg": 0.01, "agg": "topk_mean", "topk": 5, "standardize": true, "n_fit": 160, "n_patches": 256, "orig_dim": 768, "dim_selection": "random dims (seeded), PaDiM-style", "chosen_params": {"d_sel": 64, "cov_reg": 0.01, "agg": "topk_mean", "topk": 5}}
+[seed 2] done in 18.35s
+[summary] TEST macro (mean±std over 3 seeds): AUROC=0.9713±0.0058  AP=0.9410±0.0149  F1=0.8548±0.0142  P=0.8306  R=0.9000  Acc=0.9075
+[summary] hazelnut AUROC=0.9433±0.0106 AP=0.8833±0.0279 F1=0.7450±0.0230 (threshold_mean=925.769)
+[summary] zipper   AUROC=0.9993±0.0010 AP=0.9986±0.0020 F1=0.9647±0.0292 (threshold_mean=1044.69)
+[done] results -> D:\01-项目\data-mining-2026-project\tasks\task2-image-anomaly\results\20261222-1634_e3_padim_dinov2_vitb14  (77.6s)

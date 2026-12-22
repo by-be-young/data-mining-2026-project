@@ -1,0 +1,17 @@
+name: e1_dinov2_vitb14_iforest
+group: E1
+paradigm: single_class
+feature: dinov2_vitb14
+preprocess: []
+model: iforest
+param_grid:
+- n_estimators: 300
+  max_samples: auto
+- n_estimators: 300
+  max_samples: 0.5
+threshold_rule: val_f1
+seeds:
+- 0
+- 1
+- 2
+description: 'E1: DINOv2 ViT-B/14 + Isolation Forest (max_samples grid on val)'

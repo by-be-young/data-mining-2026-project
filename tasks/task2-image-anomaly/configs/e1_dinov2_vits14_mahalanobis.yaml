@@ -1,0 +1,15 @@
+name: e1_dinov2_vits14_mahalanobis
+group: E1
+paradigm: single_class
+feature: dinov2_vits14
+preprocess:
+- standardize
+model: mahalanobis
+model_params: {}
+threshold_rule: val_f1
+seeds:
+- 0
+- 1
+- 2
+description: 'E1 backbone comparison: dinov2_vits14 frozen embedding + StandardScaler
+  + Ledoit-Wolf Mahalanobis'

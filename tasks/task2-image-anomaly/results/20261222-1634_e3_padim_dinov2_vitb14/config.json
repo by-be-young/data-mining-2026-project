@@ -1,0 +1,95 @@
+{
+  "exp_id": "20261222-1634_e3_padim_dinov2_vitb14",
+  "name": "e3_padim_dinov2_vitb14",
+  "description": "E3: PaDiM-style position-wise Gaussian on DINOv2 ViT-B/14 patch tokens (16x16 grid); grid = d_sel {64,128} x cov_reg {0.01,0.05} x agg {max, top-5 mean} chosen on val AUROC",
+  "run": {
+    "config_path": "D:\\01-项目\\data-mining-2026-project\\tasks\\task2-image-anomaly\\configs\\e3_padim_dinov2_vitb14.yaml",
+    "command": "python -m src.run --config D:\\01-项目\\data-mining-2026-project\\tasks\\task2-image-anomaly\\configs\\e3_padim_dinov2_vitb14.yaml",
+    "created_at": "2026-12-22T16:35:42+08:00",
+    "git_commit": "456420538cd6d967dd8012c47153c93a31b051c9"
+  },
+  "experiment": {
+    "name": "e3_padim_dinov2_vitb14",
+    "group": "E3",
+    "paradigm": "single_class",
+    "feature": "patch_dinov2_vitb14",
+    "model": "padim",
+    "param_grid": [
+      {
+        "d_sel": 64,
+        "cov_reg": 0.01,
+        "agg": "max",
+        "topk": 5
+      },
+      {
+        "d_sel": 64,
+        "cov_reg": 0.01,
+        "agg": "topk_mean",
+        "topk": 5
+      },
+      {
+        "d_sel": 64,
+        "cov_reg": 0.05,
+        "agg": "max",
+        "topk": 5
+      },
+      {
+        "d_sel": 64,
+        "cov_reg": 0.05,
+        "agg": "topk_mean",
+        "topk": 5
+      },
+      {
+        "d_sel": 128,
+        "cov_reg": 0.01,
+        "agg": "max",
+        "topk": 5
+      },
+      {
+        "d_sel": 128,
+        "cov_reg": 0.01,
+        "agg": "topk_mean",
+        "topk": 5
+      },
+      {
+        "d_sel": 128,
+        "cov_reg": 0.05,
+        "agg": "max",
+        "topk": 5
+      },
+      {
+        "d_sel": 128,
+        "cov_reg": 0.05,
+        "agg": "topk_mean",
+        "topk": 5
+      }
+    ],
+    "threshold_rule": "val_f1",
+    "seeds": [
+      0,
+      1,
+      2
+    ],
+    "description": "E3: PaDiM-style position-wise Gaussian on DINOv2 ViT-B/14 patch tokens (16x16 grid); grid = d_sel {64,128} x cov_reg {0.01,0.05} x agg {max, top-5 mean} chosen on val AUROC"
+  },
+  "environment": {
+    "python": "3.13.16",
+    "platform": "Windows-11-10.0.26300-SP0",
+    "numpy": "2.5.5",
+    "scipy": "1.18.1",
+    "scikit-learn": "1.10.0",
+    "pillow": "13.0.0",
+    "opencv": "5.1.0",
+    "scikit-image": "0.26.0",
+    "torch": "2.16.0+cpu",
+    "torchvision": "0.29.2+cpu",
+    "timm": "1.0.32",
+    "matplotlib": "3.11.2",
+    "cuda_available": false,
+    "device": "cpu"
+  },
+  "timing_sec": {
+    "feature_and_fit": 74.27,
+    "total": 77.6
+  }
+}

@@ -1,0 +1,21 @@
+name: e4_resnet18_finetune_noaug
+group: E4
+paradigm: supervised
+feature: null
+scope: per_category
+model: finetune_resnet18
+model_params:
+  max_epochs: 12
+  patience: 3
+  lr: 0.001
+  weight_decay: 0.0001
+  batch_size: 16
+  augment: []
+  pos_weight: null
+threshold_rule: val_f1
+seeds:
+- 0
+- 1
+- 2
+description: 'E4 ablation (augmentation): fine-tuned ResNet-18 (per-category) without
+  flip/rot90 augmentation'

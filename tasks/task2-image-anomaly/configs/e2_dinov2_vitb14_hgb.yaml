@@ -1,0 +1,30 @@
+name: e2_dinov2_vitb14_hgb
+group: E2
+paradigm: supervised
+feature: dinov2_vitb14
+preprocess: []
+model: hgb
+param_grid:
+- learning_rate: 0.05
+  max_leaf_nodes: 15
+  max_iter: 200
+  min_samples_leaf: 10
+- learning_rate: 0.05
+  max_leaf_nodes: 31
+  max_iter: 200
+  min_samples_leaf: 10
+- learning_rate: 0.1
+  max_leaf_nodes: 15
+  max_iter: 200
+  min_samples_leaf: 10
+- learning_rate: 0.1
+  max_leaf_nodes: 31
+  max_iter: 200
+  min_samples_leaf: 10
+threshold_rule: val_f1
+seeds:
+- 0
+- 1
+- 2
+description: 'E2: DINOv2 ViT-B/14 + HistGradientBoosting (learning_rate x max_leaf_nodes
+  grid on val)'
