@@ -1,26 +1,27 @@
-# 拓展一：跨模态异常检测（已选定，暂不做）
+# 拓展一　跨模态异常检测
 
-| 项 | 内容 |
+林绍宁撰写，吴昌骏复核。分支 `ext-cross-modal`，状态 IN_REVIEW。
+
+[报告章节](../../report/sections/extension.tex) 从拉链图像的漏检和甲状腺记录的误报出发，讨论如何让不同模态共用一套报警规则。我们为榛子、拉链和甲状腺记录分别建立正常参照库，按最近邻距离打分，再用各组独立的正常校准集计算尾部排名。图像保留局部特征，表格保留完整的六维组合。
+
+这是分析短文，未训练新模型，也没有新增测试结果。
+
+## 复核依据
+
+| 来源 | 对应内容 |
 |---|---|
-| 状态 | **DEFERRED（暂不做，有余力再做）**（见 [`ADR-0003`](../../docs/decisions/0003-extension-choice.md)） |
-| Owner | 林绍宁（@Derawaze）；吴昌骏复核与合入 |
-| 分支（若启动） | `ext-cross-modal` |
-| 上下文包 | [`docs/tasks/extension-cross-modal.md`](../../docs/tasks/extension-cross-modal.md) |
-| 数据 | 复用任务 2（`Image_Anomaly_Detection/`）与任务 4（`thyroid/`）的已冻结结果 |
+| [任务二冻结记录](../task2-image-anomaly/results/20261222-1634_e2_dinov2_vits14_logreg/metrics.json) | `data.test_counts` 与 `per_category.zipper`。拉链案例用种子 0 的分类阈值和混淆矩阵，区别于三个种子的宏平均。 |
+| [任务四冻结记录](../task4-thyroid/results/20261221-2123_thyroid/metrics.json) | `metrics.models.RobustKDE`、`metrics.audit` 和 `metrics.split`。报警数为真阳性与假阳性之和。 |
+| [任务二原划分](../task2-image-anomaly/report_assets/summary.md) | 每类 40 张正常验证图。统一方案假设单独留作校准，不复用这些图选参。 |
 
-> **当前不要在此目录写文件或写代码。** 拓展一为无代码分析短文；只有 ADR-0003 启动条件全部满足且两人确认有余力时才启动。
+校准集有 n 个样本时，最小 p 值为 1/(n+1)。文中 1% 是说明样本量限制的假设报警水平。99 张是达到该分辨率的最低要求，不能据此推断实际召回率。
 
-## 说明
+## 报告整合
 
-- 成果为 `report/sections/extension.tex`（约 1–2 页），参考文献经吴昌骏合入 `report/bib/`。
-- 不写代码，不改动任务 2、4 的代码、结果与章节，只引用其最终 `report_assets/summary.md` 与 `metrics.json`。
-- 本组不选做拓展二 FinanceQA Agent。
-- 若启动：更新本 README、`docs/status.md` 与 `report/sections/extension.tex`；完成后开 PR 请吴昌骏 Review。
-- 目录当前仅保留本 README（无代码）。
+用 `\input{sections/extension}` 替换主文件中拓展任务的整段占位内容。章节已包含节标题和 `sec:extension` 标签。
 
-## 下一步
+局部特征库引用已有的 [Roth 等，CVPR 2022](https://arxiv.org/abs/2106.08265)。校准方法引用 [Bates 等，Testing for Outliers with Conformal p-values](https://arxiv.org/abs/2104.08279)，目前以脚注给出。统稿时可用 PR 附带的 BibTeX 条目替换脚注。
 
-- [ ] 暂不启动；先完成 4 个必做任务主结果与报告核心章节
-- [ ] 12/25 12:00 按 ADR-0003 检查是否有余力启动（默认不做）
-- [ ] 若启动：更新本 README 与 `docs/status.md`，写 `report/sections/extension.tex`
-- [ ] 若不做：整合报告时删除拓展章节，不影响必做评分
+## 排版复核
+
+2026-12-22 在主报告副本中替换拓展占位段，用 pdfLaTeX、BibTeX、pdfLaTeX 两遍完成编译。核对第 5 页，两个实验编号均在栏内，三处段落标题由 acmart 自动补句点。占位稿的附录分工表仍跨页，统稿后需重新检查。
