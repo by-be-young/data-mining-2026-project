@@ -515,8 +515,8 @@ def main(argv=None) -> None:
         per_cat_agg = {}
         for c in CATS:
             d = {
-                "threshold_mean": round(float(np.mean([r["per_category"][c]["threshold"] for r in seed_results])), 6),
-                "threshold_per_seed": [round(r["per_category"][c]["threshold"], 6) for r in seed_results],
+                "threshold_mean": float(np.mean([r["per_category"][c]["threshold"] for r in seed_results])),
+                "threshold_per_seed": [float(r["per_category"][c]["threshold"]) for r in seed_results],
             }
             for k in METRIC_KEYS:
                 m, s = _mean_std([r["per_category"][c]["test"][k] for r in seed_results])
@@ -543,7 +543,10 @@ def main(argv=None) -> None:
 
         rep = seed_results[0]          # representative seed = seeds[0]
         rep_seed = rep["seed"]
-        thresholds_rep = {c: round(rep["per_category"][c]["threshold"], 6) for c in CATS}
+        # Raw (unrounded) thresholds are shared by test classification, bootstrap CI and predictions.csv.
+        # Rounding is for display only (reported threshold fields / logs); rounding here would change
+        # decisions when scores are dense (e.g. One-Class SVM decision values near 0).
+        thresholds_rep = {c: float(rep["per_category"][c]["threshold"]) for c in CATS}
         per_cat_rep = {}
         for c in CATS:
             tm = rep["per_category"][c]["test"]
@@ -575,7 +578,9 @@ def main(argv=None) -> None:
                     continue
                 s, t = score_lookup[i]
                 y = test_labels[r["path"]]
-                f.write(f"{r['path']},{s:.8f},{int(s >= t)},{int(y)},{r['category']}\n")
+                # .17g round-trips IEEE-754 doubles exactly, so score/threshold can be re-read
+                # from this CSV to reproduce pred/metrics (8 decimals caused ties for dense scores).
+                f.write(f"{r['path']},{s:.17g},{int(s >= t)},{int(y)},{r['category']}\n")
 
         timing = {"feature_and_fit": round(sum(r["fit_sec"] for r in seed_results), 2),
                   "total": round(time.time() - t_start, 2)}
@@ -627,7 +632,7 @@ def main(argv=None) -> None:
             "val": {"macro": macro_val_agg, "per_category": val_per_cat_agg},
             "test_per_seed": {
                 str(r["seed"]): {
-                    "threshold": {c: round(r["per_category"][c]["threshold"], 6) for c in CATS},
+                    "threshold": {c: float(r["per_category"][c]["threshold"]) for c in CATS},
                     "per_category": {c: r["per_category"][c]["test"] for c in CATS},
                     "macro": r["macro"]["test"],
                     "pooled": r["pooled_test"],

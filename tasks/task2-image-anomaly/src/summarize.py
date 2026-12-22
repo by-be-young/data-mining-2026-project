@@ -78,11 +78,29 @@ def short_feature(d: dict) -> str:
     return _feature_label(c.get("feature"))
 
 
-def load_results() -> list[dict]:
+def load_superseded() -> dict[str, dict]:
+    """Legacy exp_ids kept on disk for audit but excluded from canonical summaries.
+
+    ``results/superseded.json`` lists old records whose predictions.csv could not
+    reproduce their metrics (written before the threshold/CSV precision fix);
+    the fixed re-exports keep the same config name under a new exp_id.
+    """
+    p = RESULTS_DIR / "superseded.json"
+    if not p.exists():
+        return {}
+    data = json.loads(p.read_text(encoding="utf-8"))
+    return {x["exp_id"]: x for x in data.get("superseded", [])}
+
+
+def load_results(include_superseded: bool = False) -> list[dict]:
+    superseded = {} if include_superseded else load_superseded()
     rows = []
     for m in RESULTS_DIR.glob("*/metrics.json"):
         try:
-            rows.append(json.loads(m.read_text(encoding="utf-8")))
+            r = json.loads(m.read_text(encoding="utf-8"))
+            if r["exp_id"] in superseded:
+                continue
+            rows.append(r)
         except Exception as e:  # pragma: no cover
             print(f"[warn] skip {m}: {e}")
     rows.sort(key=lambda r: (r.get("created_at", ""), r["exp_id"]))
