@@ -1,0 +1,80 @@
+{
+  "exp_id": "20261222-1653_e4_dinov2_vitb14_logreg_raw",
+  "name": "e4_dinov2_vitb14_logreg_raw",
+  "description": "E4 ablation (scaling): DINOv2 ViT-B/14 + LogReg WITHOUT StandardScaler (raw features)",
+  "run": {
+    "config_path": "D:\\01-项目\\data-mining-2026-project\\tasks\\task2-image-anomaly\\configs\\e4_dinov2_vitb14_logreg_raw.yaml",
+    "command": "python -m src.run --config D:\\01-项目\\data-mining-2026-project\\tasks\\task2-image-anomaly\\configs\\e4_dinov2_vitb14_logreg_raw.yaml",
+    "created_at": "2026-12-22T16:53:10+08:00",
+    "git_commit": "456420538cd6d967dd8012c47153c93a31b051c9"
+  },
+  "experiment": {
+    "name": "e4_dinov2_vitb14_logreg_raw",
+    "group": "E4",
+    "paradigm": "supervised",
+    "feature": "dinov2_vitb14",
+    "preprocess": [],
+    "model": "logreg",
+    "param_grid": [
+      {
+        "C": 0.01,
+        "class_weight": null
+      },
+      {
+        "C": 0.01,
+        "class_weight": "balanced"
+      },
+      {
+        "C": 0.1,
+        "class_weight": null
+      },
+      {
+        "C": 0.1,
+        "class_weight": "balanced"
+      },
+      {
+        "C": 1.0,
+        "class_weight": null
+      },
+      {
+        "C": 1.0,
+        "class_weight": "balanced"
+      },
+      {
+        "C": 10.0,
+        "class_weight": null
+      },
+      {
+        "C": 10.0,
+        "class_weight": "balanced"
+      }
+    ],
+    "threshold_rule": "val_f1",
+    "seeds": [
+      0,
+      1,
+      2
+    ],
+    "description": "E4 ablation (scaling): DINOv2 ViT-B/14 + LogReg WITHOUT StandardScaler (raw features)"
+  },
+  "environment": {
+    "python": "3.13.16",
+    "platform": "Windows-11-10.0.26300-SP0",
+    "numpy": "2.5.5",
+    "scipy": "1.18.1",
+    "scikit-learn": "1.10.0",
+    "pillow": "13.0.0",
+    "opencv": "5.1.0",
+    "scikit-image": "0.26.0",
+    "torch": "2.16.0+cpu",
+    "torchvision": "0.29.2+cpu",
+    "timm": "1.0.32",
+    "matplotlib": "3.11.2",
+    "cuda_available": false,
+    "device": "cpu"
+  },
+  "timing_sec": {
+    "feature_and_fit": 1.52,
+    "total": 7.07
+  }
+}

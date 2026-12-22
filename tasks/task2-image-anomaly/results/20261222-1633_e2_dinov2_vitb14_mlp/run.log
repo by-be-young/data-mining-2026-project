@@ -1,0 +1,55 @@
+==============================================================================
+[run] exp_id=20261222-1633_e2_dinov2_vitb14_mlp  name=e2_dinov2_vitb14_mlp  group=E2  paradigm=supervised
+[run] config=D:\01-项目\data-mining-2026-project\tasks\task2-image-anomaly\configs\e2_dinov2_vitb14_mlp.yaml
+[run] command=python -m src.run --config D:\01-项目\data-mining-2026-project\tasks\task2-image-anomaly\configs\e2_dinov2_vitb14_mlp.yaml
+[run] started_at=2026-12-22T16:33:38+08:00
+[run] git_commit=456420538cd6d967dd8012c47153c93a31b051c9
+[run] env={"python": "3.13.16", "platform": "Windows-11-10.0.26300-SP0", "numpy": "2.5.5", "scipy": "1.18.1", "scikit-learn": "1.10.0", "pillow": "13.0.0", "opencv": "5.1.0", "scikit-image": "0.26.0", "torch": "2.16.0+cpu", "torchvision": "0.29.2+cpu", "timm": "1.0.32", "matplotlib": "3.11.2", "cuda_available": false, "device": "cpu"}
+[run] description=E2: DINOv2 ViT-B/14 + StandardScaler + MLP (128 hidden, alpha grid on val)
+[data] n_train=500 n_test=102 categories=['hazelnut', 'zipper'] test_counts={'hazelnut': 55, 'zipper': 47}
+[seed 0] split (val_fraction=0.2): hazelnut: train=200 val=50 test=55, zipper: train=200 val=50 test=47
+[grid] cat=hazelnut params={"hidden": [128], "alpha": 0.0001, "max_iter": 500} val_auroc=0.9925 val_ap=0.9733
+[grid] cat=hazelnut params={"hidden": [128], "alpha": 0.01, "max_iter": 500} val_auroc=0.9925 val_ap=0.9733
+[grid] cat=hazelnut params={"hidden": [128], "alpha": 1.0, "max_iter": 500} val_auroc=0.9975 val_ap=0.9909
+[grid] cat=hazelnut -> chosen={"hidden": [128], "alpha": 1.0, "max_iter": 500}
+[grid] cat=zipper params={"hidden": [128], "alpha": 0.0001, "max_iter": 500} val_auroc=1.0000 val_ap=1.0000
+[grid] cat=zipper params={"hidden": [128], "alpha": 0.01, "max_iter": 500} val_auroc=1.0000 val_ap=1.0000
+[grid] cat=zipper params={"hidden": [128], "alpha": 1.0, "max_iter": 500} val_auroc=1.0000 val_ap=1.0000
+[grid] cat=zipper -> chosen={"hidden": [128], "alpha": 0.0001, "max_iter": 500}
+[seed 0] cat=hazelnut threshold=0.160497 rule=val_f1 | VAL auroc=0.9975 ap=0.9909 f1=0.9524 | TEST auroc=0.9967 ap=0.9922 f1=0.9655 P=1.0000 R=0.9333 Acc=0.9818 conf={'tn': 40, 'fp': 0, 'fn': 1, 'tp': 14}
+[seed 0] cat=hazelnut info={"model": "mlp", "params": {"hidden": [128], "alpha": 1.0, "max_iter": 500}, "preprocess": ["standardize"], "n_fit": 200, "fit_dim": 768, "resolved": {"hidden": [128], "alpha": 1.0, "max_iter": 500}, "chosen_params": {"hidden": [128], "alpha": 1.0, "max_iter": 500}}
+[seed 0] cat=zipper threshold=0.999846 rule=val_f1 | VAL auroc=1.0000 ap=1.0000 f1=1.0000 | TEST auroc=1.0000 ap=1.0000 f1=0.8000 P=1.0000 R=0.6667 Acc=0.8936 conf={'tn': 32, 'fp': 0, 'fn': 5, 'tp': 10}
+[seed 0] cat=zipper info={"model": "mlp", "params": {"hidden": [128], "alpha": 0.0001, "max_iter": 500}, "preprocess": ["standardize"], "n_fit": 200, "fit_dim": 768, "resolved": {"hidden": [128], "alpha": 0.0001, "max_iter": 500}, "chosen_params": {"hidden": [128], "alpha": 0.0001, "max_iter": 500}}
+[seed 0] done in 3.41s
+[seed 1] split (val_fraction=0.2): hazelnut: train=200 val=50 test=55, zipper: train=200 val=50 test=47
+[grid] cat=hazelnut params={"hidden": [128], "alpha": 0.0001, "max_iter": 500} val_auroc=1.0000 val_ap=1.0000
+[grid] cat=hazelnut params={"hidden": [128], "alpha": 0.01, "max_iter": 500} val_auroc=1.0000 val_ap=1.0000
+[grid] cat=hazelnut params={"hidden": [128], "alpha": 1.0, "max_iter": 500} val_auroc=0.9950 val_ap=0.9809
+[grid] cat=hazelnut -> chosen={"hidden": [128], "alpha": 0.0001, "max_iter": 500}
+[grid] cat=zipper params={"hidden": [128], "alpha": 0.0001, "max_iter": 500} val_auroc=0.9950 val_ap=0.9833
+[grid] cat=zipper params={"hidden": [128], "alpha": 0.01, "max_iter": 500} val_auroc=0.9950 val_ap=0.9833
+[grid] cat=zipper params={"hidden": [128], "alpha": 1.0, "max_iter": 500} val_auroc=1.0000 val_ap=1.0000
+[grid] cat=zipper -> chosen={"hidden": [128], "alpha": 1.0, "max_iter": 500}
+[seed 1] cat=hazelnut threshold=0.686969 rule=val_f1 | VAL auroc=1.0000 ap=1.0000 f1=1.0000 | TEST auroc=0.9950 ap=0.9889 f1=0.9286 P=1.0000 R=0.8667 Acc=0.9636 conf={'tn': 40, 'fp': 0, 'fn': 2, 'tp': 13}
+[seed 1] cat=hazelnut info={"model": "mlp", "params": {"hidden": [128], "alpha": 0.0001, "max_iter": 500}, "preprocess": ["standardize"], "n_fit": 200, "fit_dim": 768, "resolved": {"hidden": [128], "alpha": 0.0001, "max_iter": 500}, "chosen_params": {"hidden": [128], "alpha": 0.0001, "max_iter": 500}}
+[seed 1] cat=zipper threshold=0.343053 rule=val_f1 | VAL auroc=1.0000 ap=1.0000 f1=1.0000 | TEST auroc=1.0000 ap=1.0000 f1=1.0000 P=1.0000 R=1.0000 Acc=1.0000 conf={'tn': 32, 'fp': 0, 'fn': 0, 'tp': 15}
+[seed 1] cat=zipper info={"model": "mlp", "params": {"hidden": [128], "alpha": 1.0, "max_iter": 500}, "preprocess": ["standardize"], "n_fit": 200, "fit_dim": 768, "resolved": {"hidden": [128], "alpha": 1.0, "max_iter": 500}, "chosen_params": {"hidden": [128], "alpha": 1.0, "max_iter": 500}}
+[seed 1] done in 3.49s
+[seed 2] split (val_fraction=0.2): hazelnut: train=200 val=50 test=55, zipper: train=200 val=50 test=47
+[grid] cat=hazelnut params={"hidden": [128], "alpha": 0.0001, "max_iter": 500} val_auroc=0.9925 val_ap=0.9698
+[grid] cat=hazelnut params={"hidden": [128], "alpha": 0.01, "max_iter": 500} val_auroc=0.9925 val_ap=0.9698
+[grid] cat=hazelnut params={"hidden": [128], "alpha": 1.0, "max_iter": 500} val_auroc=1.0000 val_ap=1.0000
+[grid] cat=hazelnut -> chosen={"hidden": [128], "alpha": 1.0, "max_iter": 500}
+[grid] cat=zipper params={"hidden": [128], "alpha": 0.0001, "max_iter": 500} val_auroc=1.0000 val_ap=1.0000
+[grid] cat=zipper params={"hidden": [128], "alpha": 0.01, "max_iter": 500} val_auroc=1.0000 val_ap=1.0000
+[grid] cat=zipper params={"hidden": [128], "alpha": 1.0, "max_iter": 500} val_auroc=1.0000 val_ap=1.0000
+[grid] cat=zipper -> chosen={"hidden": [128], "alpha": 0.0001, "max_iter": 500}
+[seed 2] cat=hazelnut threshold=0.505076 rule=val_f1 | VAL auroc=1.0000 ap=1.0000 f1=1.0000 | TEST auroc=1.0000 ap=1.0000 f1=1.0000 P=1.0000 R=1.0000 Acc=1.0000 conf={'tn': 40, 'fp': 0, 'fn': 0, 'tp': 15}
+[seed 2] cat=hazelnut info={"model": "mlp", "params": {"hidden": [128], "alpha": 1.0, "max_iter": 500}, "preprocess": ["standardize"], "n_fit": 200, "fit_dim": 768, "resolved": {"hidden": [128], "alpha": 1.0, "max_iter": 500}, "chosen_params": {"hidden": [128], "alpha": 1.0, "max_iter": 500}}
+[seed 2] cat=zipper threshold=0.989245 rule=val_f1 | VAL auroc=1.0000 ap=1.0000 f1=1.0000 | TEST auroc=1.0000 ap=1.0000 f1=0.9655 P=1.0000 R=0.9333 Acc=0.9787 conf={'tn': 32, 'fp': 0, 'fn': 1, 'tp': 14}
+[seed 2] cat=zipper info={"model": "mlp", "params": {"hidden": [128], "alpha": 0.0001, "max_iter": 500}, "preprocess": ["standardize"], "n_fit": 200, "fit_dim": 768, "resolved": {"hidden": [128], "alpha": 0.0001, "max_iter": 500}, "chosen_params": {"hidden": [128], "alpha": 0.0001, "max_iter": 500}}
+[seed 2] done in 3.31s
+[summary] TEST macro (mean±std over 3 seeds): AUROC=0.9986±0.0010  AP=0.9968±0.0023  F1=0.9433±0.0434  P=1.0000  R=0.9000  Acc=0.9696
+[summary] hazelnut AUROC=0.9972±0.0021 AP=0.9937±0.0047 F1=0.9647±0.0292 (threshold_mean=0.450847)
+[summary] zipper   AUROC=1.0000±0.0000 AP=1.0000±0.0000 F1=0.9218±0.0873 (threshold_mean=0.777381)
+[done] results -> D:\01-项目\data-mining-2026-project\tasks\task2-image-anomaly\results\20261222-1633_e2_dinov2_vitb14_mlp  (13.85s)

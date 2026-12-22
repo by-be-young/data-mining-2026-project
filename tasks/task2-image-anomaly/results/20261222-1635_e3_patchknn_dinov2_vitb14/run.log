@@ -1,0 +1,34 @@
+==============================================================================
+[run] exp_id=20261222-1635_e3_patchknn_dinov2_vitb14  name=e3_patchknn_dinov2_vitb14  group=E3  paradigm=single_class
+[run] config=D:\01-项目\data-mining-2026-project\tasks\task2-image-anomaly\configs\e3_patchknn_dinov2_vitb14.yaml
+[run] command=python -m src.run --config D:\01-项目\data-mining-2026-project\tasks\task2-image-anomaly\configs\e3_patchknn_dinov2_vitb14.yaml
+[run] started_at=2026-12-22T16:35:42+08:00
+[run] git_commit=456420538cd6d967dd8012c47153c93a31b051c9
+[run] env={"python": "3.13.16", "platform": "Windows-11-10.0.26300-SP0", "numpy": "2.5.5", "scipy": "1.18.1", "scikit-learn": "1.10.0", "pillow": "13.0.0", "opencv": "5.1.0", "scikit-image": "0.26.0", "torch": "2.16.0+cpu", "torchvision": "0.29.2+cpu", "timm": "1.0.32", "matplotlib": "3.11.2", "cuda_available": false, "device": "cpu"}
+[run] description=E3: PatchCore-lite - max patch distance to random-subset train-good memory bank (8192 patches, 128 random dims, cosine)
+[data] n_train=500 n_test=102 categories=['hazelnut', 'zipper'] test_counts={'hazelnut': 55, 'zipper': 47}
+[seed 0] split (val_fraction=0.2): hazelnut: train=200 val=50 test=55, zipper: train=200 val=50 test=47
+[patch] feature=patch_dinov2_vitb14 shape=(602, 256, 768) tag=vit_base_patch14_dinov2.lvd142m grid=16
+[seed 0] cat=hazelnut threshold=0.418046 rule=val_f1 | VAL auroc=0.9575 ap=0.9370 f1=0.9474 | TEST auroc=1.0000 ap=1.0000 f1=0.9655 P=1.0000 R=0.9333 Acc=0.9818 conf={'tn': 40, 'fp': 0, 'fn': 1, 'tp': 14}
+[seed 0] cat=hazelnut info={"model": "patch_knn", "bank_size": 8192, "d_sel": 128, "agg": "max", "topk": null, "normalize": true, "n_fit": 160, "n_patches": 256, "coreset": "random subset of train-good patches (seeded) - PatchCore-lite", "chosen_params": {"bank_size": 8192, "d_sel": 128, "agg": "max", "normalize": true}}
+[seed 0] cat=zipper threshold=0.317304 rule=val_f1 | VAL auroc=0.9850 ap=0.9263 f1=0.9524 | TEST auroc=0.9938 ap=0.9889 f1=0.9286 P=1.0000 R=0.8667 Acc=0.9574 conf={'tn': 32, 'fp': 0, 'fn': 2, 'tp': 13}
+[seed 0] cat=zipper info={"model": "patch_knn", "bank_size": 8192, "d_sel": 128, "agg": "max", "topk": null, "normalize": true, "n_fit": 160, "n_patches": 256, "coreset": "random subset of train-good patches (seeded) - PatchCore-lite", "chosen_params": {"bank_size": 8192, "d_sel": 128, "agg": "max", "normalize": true}}
+[seed 0] done in 11.29s
+[seed 1] split (val_fraction=0.2): hazelnut: train=200 val=50 test=55, zipper: train=200 val=50 test=47
+[patch] feature=patch_dinov2_vitb14 shape=(602, 256, 768) tag=vit_base_patch14_dinov2.lvd142m grid=16
+[seed 1] cat=hazelnut threshold=0.375168 rule=val_f1 | VAL auroc=1.0000 ap=1.0000 f1=1.0000 | TEST auroc=0.9833 ap=0.9552 f1=0.9032 P=0.8750 R=0.9333 Acc=0.9455 conf={'tn': 38, 'fp': 2, 'fn': 1, 'tp': 14}
+[seed 1] cat=hazelnut info={"model": "patch_knn", "bank_size": 8192, "d_sel": 128, "agg": "max", "topk": null, "normalize": true, "n_fit": 160, "n_patches": 256, "coreset": "random subset of train-good patches (seeded) - PatchCore-lite", "chosen_params": {"bank_size": 8192, "d_sel": 128, "agg": "max", "normalize": true}}
+[seed 1] cat=zipper threshold=0.254167 rule=val_f1 | VAL auroc=1.0000 ap=1.0000 f1=1.0000 | TEST auroc=0.9667 ap=0.9341 f1=0.8485 P=0.7778 R=0.9333 Acc=0.8936 conf={'tn': 28, 'fp': 4, 'fn': 1, 'tp': 14}
+[seed 1] cat=zipper info={"model": "patch_knn", "bank_size": 8192, "d_sel": 128, "agg": "max", "topk": null, "normalize": true, "n_fit": 160, "n_patches": 256, "coreset": "random subset of train-good patches (seeded) - PatchCore-lite", "chosen_params": {"bank_size": 8192, "d_sel": 128, "agg": "max", "normalize": true}}
+[seed 1] done in 5.9s
+[seed 2] split (val_fraction=0.2): hazelnut: train=200 val=50 test=55, zipper: train=200 val=50 test=47
+[patch] feature=patch_dinov2_vitb14 shape=(602, 256, 768) tag=vit_base_patch14_dinov2.lvd142m grid=16
+[seed 2] cat=hazelnut threshold=0.417073 rule=val_f1 | VAL auroc=1.0000 ap=1.0000 f1=1.0000 | TEST auroc=1.0000 ap=1.0000 f1=0.8889 P=1.0000 R=0.8000 Acc=0.9455 conf={'tn': 40, 'fp': 0, 'fn': 3, 'tp': 12}
+[seed 2] cat=hazelnut info={"model": "patch_knn", "bank_size": 8192, "d_sel": 128, "agg": "max", "topk": null, "normalize": true, "n_fit": 160, "n_patches": 256, "coreset": "random subset of train-good patches (seeded) - PatchCore-lite", "chosen_params": {"bank_size": 8192, "d_sel": 128, "agg": "max", "normalize": true}}
+[seed 2] cat=zipper threshold=0.237698 rule=val_f1 | VAL auroc=0.9725 ap=0.8856 f1=0.8696 | TEST auroc=0.9812 ap=0.9622 f1=0.8824 P=0.7895 R=1.0000 Acc=0.9149 conf={'tn': 28, 'fp': 4, 'fn': 0, 'tp': 15}
+[seed 2] cat=zipper info={"model": "patch_knn", "bank_size": 8192, "d_sel": 128, "agg": "max", "topk": null, "normalize": true, "n_fit": 160, "n_patches": 256, "coreset": "random subset of train-good patches (seeded) - PatchCore-lite", "chosen_params": {"bank_size": 8192, "d_sel": 128, "agg": "max", "normalize": true}}
+[seed 2] done in 3.99s
+[summary] TEST macro (mean±std over 3 seeds): AUROC=0.9875±0.0092  AP=0.9734±0.0211  F1=0.9028±0.0315  P=0.9070  R=0.9111  Acc=0.9398
+[summary] hazelnut AUROC=0.9944±0.0079 AP=0.9851±0.0211 F1=0.9192±0.0333 (threshold_mean=0.403429)
+[summary] zipper   AUROC=0.9806±0.0111 AP=0.9617±0.0224 F1=0.8865±0.0328 (threshold_mean=0.269723)
+[done] results -> D:\01-项目\data-mining-2026-project\tasks\task2-image-anomaly\results\20261222-1635_e3_patchknn_dinov2_vitb14  (24.57s)

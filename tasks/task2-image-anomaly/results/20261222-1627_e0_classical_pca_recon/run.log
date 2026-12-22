@@ -1,0 +1,67 @@
+==============================================================================
+[run] exp_id=20261222-1627_e0_classical_pca_recon  name=e0_classical_pca_recon  group=E0  paradigm=single_class
+[run] config=D:\01-项目\data-mining-2026-project\tasks\task2-image-anomaly\configs\e0_classical_pca_recon.yaml
+[run] command=python -m src.run --config D:\01-项目\data-mining-2026-project\tasks\task2-image-anomaly\configs\e0_classical_pca_recon.yaml
+[run] started_at=2026-12-22T16:27:30+08:00
+[run] git_commit=456420538cd6d967dd8012c47153c93a31b051c9
+[run] env={"python": "3.13.16", "platform": "Windows-11-10.0.26300-SP0", "numpy": "2.5.5", "scipy": "1.18.1", "scikit-learn": "1.10.0", "pillow": "13.0.0", "opencv": "5.1.0", "scikit-image": "0.26.0", "torch": "2.16.0+cpu", "torchvision": "0.29.2+cpu", "timm": "1.0.32", "matplotlib": "3.11.2", "cuda_available": false, "device": "cpu"}
+[run] description=E0 baseline: classical concat + PCA reconstruction error fitted on good only (n_components grid on val)
+[data] n_train=500 n_test=102 categories=['hazelnut', 'zipper'] test_counts={'hazelnut': 55, 'zipper': 47}
+[seed 0] split (val_fraction=0.2): hazelnut: train=200 val=50 test=55, zipper: train=200 val=50 test=47
+[grid] cat=hazelnut params={"n_components": 16} val_auroc=0.8300 val_ap=0.6847
+[grid] cat=hazelnut params={"n_components": 32} val_auroc=0.8450 val_ap=0.6661
+[grid] cat=hazelnut params={"n_components": 64} val_auroc=0.8575 val_ap=0.6740
+[grid] cat=hazelnut params={"n_components": 128} val_auroc=0.8625 val_ap=0.6642
+[grid] cat=hazelnut params={"n_components": 256} val_auroc=0.8750 val_ap=0.6831
+[grid] cat=hazelnut -> chosen={"n_components": 256}
+[grid] cat=zipper params={"n_components": 16} val_auroc=0.9975 val_ap=0.9909
+[grid] cat=zipper params={"n_components": 32} val_auroc=0.9950 val_ap=0.9833
+[grid] cat=zipper params={"n_components": 64} val_auroc=0.9950 val_ap=0.9833
+[grid] cat=zipper params={"n_components": 128} val_auroc=0.9950 val_ap=0.9833
+[grid] cat=zipper params={"n_components": 256} val_auroc=0.9900 val_ap=0.9714
+[grid] cat=zipper -> chosen={"n_components": 16}
+[seed 0] cat=hazelnut threshold=0.230208 rule=val_f1 | VAL auroc=0.8750 ap=0.6831 f1=0.6400 | TEST auroc=0.7450 ap=0.6505 f1=0.6154 P=0.5000 R=0.8000 Acc=0.7273 conf={'tn': 28, 'fp': 12, 'fn': 3, 'tp': 12}
+[seed 0] cat=hazelnut info={"model": "pca_recon", "params": {"n_components": 256}, "preprocess": ["standardize"], "n_fit": 160, "fit_dim": 1693, "resolved": {"n_components": 159, "explained_var": 1.0}, "chosen_params": {"n_components": 256}}
+[seed 0] cat=zipper threshold=0.742517 rule=val_f1 | VAL auroc=0.9975 ap=0.9909 f1=0.9524 | TEST auroc=0.9604 ap=0.8748 f1=0.8571 P=0.7500 R=1.0000 Acc=0.8936 conf={'tn': 27, 'fp': 5, 'fn': 0, 'tp': 15}
+[seed 0] cat=zipper info={"model": "pca_recon", "params": {"n_components": 16}, "preprocess": ["standardize"], "n_fit": 160, "fit_dim": 1693, "resolved": {"n_components": 16, "explained_var": 0.4464}, "chosen_params": {"n_components": 16}}
+[seed 0] done in 1.91s
+[seed 1] split (val_fraction=0.2): hazelnut: train=200 val=50 test=55, zipper: train=200 val=50 test=47
+[grid] cat=hazelnut params={"n_components": 16} val_auroc=0.8500 val_ap=0.7193
+[grid] cat=hazelnut params={"n_components": 32} val_auroc=0.8450 val_ap=0.7052
+[grid] cat=hazelnut params={"n_components": 64} val_auroc=0.8350 val_ap=0.7048
+[grid] cat=hazelnut params={"n_components": 128} val_auroc=0.8175 val_ap=0.6911
+[grid] cat=hazelnut params={"n_components": 256} val_auroc=0.8300 val_ap=0.7010
+[grid] cat=hazelnut -> chosen={"n_components": 16}
+[grid] cat=zipper params={"n_components": 16} val_auroc=0.9675 val_ap=0.9265
+[grid] cat=zipper params={"n_components": 32} val_auroc=0.9700 val_ap=0.9289
+[grid] cat=zipper params={"n_components": 64} val_auroc=0.9675 val_ap=0.9265
+[grid] cat=zipper params={"n_components": 128} val_auroc=0.9650 val_ap=0.9183
+[grid] cat=zipper params={"n_components": 256} val_auroc=0.9575 val_ap=0.9053
+[grid] cat=zipper -> chosen={"n_components": 32}
+[seed 1] cat=hazelnut threshold=0.533267 rule=val_f1 | VAL auroc=0.8500 ap=0.7193 f1=0.6957 | TEST auroc=0.7400 ap=0.6662 f1=0.6207 P=0.6429 R=0.6000 Acc=0.8000 conf={'tn': 35, 'fp': 5, 'fn': 6, 'tp': 9}
+[seed 1] cat=hazelnut info={"model": "pca_recon", "params": {"n_components": 16}, "preprocess": ["standardize"], "n_fit": 160, "fit_dim": 1693, "resolved": {"n_components": 16, "explained_var": 0.6667}, "chosen_params": {"n_components": 16}}
+[seed 1] cat=zipper threshold=0.77787 rule=val_f1 | VAL auroc=0.9700 ap=0.9289 f1=0.9000 | TEST auroc=0.9667 ap=0.8860 f1=0.8667 P=0.8667 R=0.8667 Acc=0.9149 conf={'tn': 30, 'fp': 2, 'fn': 2, 'tp': 13}
+[seed 1] cat=zipper info={"model": "pca_recon", "params": {"n_components": 32}, "preprocess": ["standardize"], "n_fit": 160, "fit_dim": 1693, "resolved": {"n_components": 32, "explained_var": 0.5998}, "chosen_params": {"n_components": 32}}
+[seed 1] done in 2.12s
+[seed 2] split (val_fraction=0.2): hazelnut: train=200 val=50 test=55, zipper: train=200 val=50 test=47
+[grid] cat=hazelnut params={"n_components": 16} val_auroc=0.8300 val_ap=0.6734
+[grid] cat=hazelnut params={"n_components": 32} val_auroc=0.8250 val_ap=0.6703
+[grid] cat=hazelnut params={"n_components": 64} val_auroc=0.8350 val_ap=0.6744
+[grid] cat=hazelnut params={"n_components": 128} val_auroc=0.8375 val_ap=0.6737
+[grid] cat=hazelnut params={"n_components": 256} val_auroc=0.8375 val_ap=0.6726
+[grid] cat=hazelnut -> chosen={"n_components": 128}
+[grid] cat=zipper params={"n_components": 16} val_auroc=0.9350 val_ap=0.8100
+[grid] cat=zipper params={"n_components": 32} val_auroc=0.9275 val_ap=0.7926
+[grid] cat=zipper params={"n_components": 64} val_auroc=0.9300 val_ap=0.8038
+[grid] cat=zipper params={"n_components": 128} val_auroc=0.9375 val_ap=0.8099
+[grid] cat=zipper params={"n_components": 256} val_auroc=0.9325 val_ap=0.8064
+[grid] cat=zipper -> chosen={"n_components": 128}
+[seed 2] cat=hazelnut threshold=0.453203 rule=val_f1 | VAL auroc=0.8375 ap=0.6737 f1=0.5833 | TEST auroc=0.7700 ap=0.6694 f1=0.4000 P=0.8000 R=0.2667 Acc=0.7818 conf={'tn': 39, 'fp': 1, 'fn': 11, 'tp': 4}
+[seed 2] cat=hazelnut info={"model": "pca_recon", "params": {"n_components": 128}, "preprocess": ["standardize"], "n_fit": 160, "fit_dim": 1693, "resolved": {"n_components": 128, "explained_var": 0.9835}, "chosen_params": {"n_components": 128}}
+[seed 2] cat=zipper threshold=0.508131 rule=val_f1 | VAL auroc=0.9375 ap=0.8099 f1=0.7692 | TEST auroc=0.9646 ap=0.8819 f1=0.8824 P=0.7895 R=1.0000 Acc=0.9149 conf={'tn': 28, 'fp': 4, 'fn': 0, 'tp': 15}
+[seed 2] cat=zipper info={"model": "pca_recon", "params": {"n_components": 128}, "preprocess": ["standardize"], "n_fit": 160, "fit_dim": 1693, "resolved": {"n_components": 128, "explained_var": 0.9653}, "chosen_params": {"n_components": 128}}
+[seed 2] done in 1.57s
+[summary] TEST macro (mean±std over 3 seeds): AUROC=0.8578±0.0067  AP=0.7715±0.0062  F1=0.7070±0.0467  P=0.7248  R=0.7556  Acc=0.8387
+[summary] hazelnut AUROC=0.7517±0.0131 AP=0.6620±0.0083 F1=0.5454±0.1028 (threshold_mean=0.405559)
+[summary] zipper   AUROC=0.9639±0.0026 AP=0.8809±0.0046 F1=0.8687±0.0104 (threshold_mean=0.676173)
+[done] results -> D:\01-项目\data-mining-2026-project\tasks\task2-image-anomaly\results\20261222-1627_e0_classical_pca_recon  (8.92s)

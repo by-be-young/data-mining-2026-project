@@ -1,0 +1,70 @@
+{
+  "exp_id": "20261222-1630_e1_dinov2_vitb14_knn",
+  "name": "e1_dinov2_vitb14_knn",
+  "description": "E1: DINOv2 ViT-B/14 + L2 norm + kNN distance to train-good (k grid on val; euclidean on L2 = cosine)",
+  "run": {
+    "config_path": "D:\\01-项目\\data-mining-2026-project\\tasks\\task2-image-anomaly\\configs\\e1_dinov2_vitb14_knn.yaml",
+    "command": "python -m src.run --config D:\\01-项目\\data-mining-2026-project\\tasks\\task2-image-anomaly\\configs\\e1_dinov2_vitb14_knn.yaml",
+    "created_at": "2026-12-22T16:30:07+08:00",
+    "git_commit": "456420538cd6d967dd8012c47153c93a31b051c9"
+  },
+  "experiment": {
+    "name": "e1_dinov2_vitb14_knn",
+    "group": "E1",
+    "paradigm": "single_class",
+    "feature": "dinov2_vitb14",
+    "preprocess": [
+      "l2"
+    ],
+    "model": "knn",
+    "param_grid": [
+      {
+        "k": 1,
+        "metric": "euclidean",
+        "agg": "mean"
+      },
+      {
+        "k": 3,
+        "metric": "euclidean",
+        "agg": "mean"
+      },
+      {
+        "k": 5,
+        "metric": "euclidean",
+        "agg": "mean"
+      },
+      {
+        "k": 10,
+        "metric": "euclidean",
+        "agg": "mean"
+      }
+    ],
+    "threshold_rule": "val_f1",
+    "seeds": [
+      0,
+      1,
+      2
+    ],
+    "description": "E1: DINOv2 ViT-B/14 + L2 norm + kNN distance to train-good (k grid on val; euclidean on L2 = cosine)"
+  },
+  "environment": {
+    "python": "3.13.16",
+    "platform": "Windows-11-10.0.26300-SP0",
+    "numpy": "2.5.5",
+    "scipy": "1.18.1",
+    "scikit-learn": "1.10.0",
+    "pillow": "13.0.0",
+    "opencv": "5.1.0",
+    "scikit-image": "0.26.0",
+    "torch": "2.16.0+cpu",
+    "torchvision": "0.29.2+cpu",
+    "timm": "1.0.32",
+    "matplotlib": "3.11.2",
+    "cuda_available": false,
+    "device": "cpu"
+  },
+  "timing_sec": {
+    "feature_and_fit": 0.47,
+    "total": 4.0
+  }
+}

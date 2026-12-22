@@ -2,7 +2,7 @@
 
 > 每次工作会话结束前更新：① 自己的任务行；② 在文末追加一条工作日志。
 > 状态取值：`TODO`（未开始）/ `IN_PROGRESS`（进行中）/ `IN_REVIEW`（待复核）/ `BLOCKED`（阻塞）/ `DONE`（完成）/ `DEFERRED`（暂缓，有余力再做）/ `PENDING_DECISION`（待决策）。
-> 最近更新：2026-12-21（吴昌骏）。
+> 最近更新：2026-12-22（吴昌骏）。
 
 ## 1. 总览
 
@@ -10,11 +10,11 @@
 |---|---|---|---|---|---|---|---|
 | 仓库与文档 | 吴昌骏 | DONE | `main` | — | 私有仓库 + 文档体系 + 报告模板已就绪；两人信息已补全；拓展一已选定（ADR-0003） | 两人 clone 并准备数据 | 无 |
 | 任务 1 图像聚类 | 吴昌骏 | DONE | `main` | `20261221-2050_e2_dinov2_vitb14_kmeans` | E0–E4 共 31 个配置全部完成（干净提交 `0663a02`）：主方案 DINOv2 ViT-B/14（L2）+ KMeans 10 seeds ACC/NMI/ARI 1.0000、Silhouette 0.9088、stability 1.0；PCA64 变体 `20261221-2051_e4_dinov2_pca64_l2_kmeans` Silhouette 0.9328；PCA 白化崩溃（ACC 0.43–0.62）、GLCM 0.9267 为唯一未满分 | 已并入 `main`（#1，林绍宁复核通过）；待 12/25 统稿编译 | 无 |
-| 任务 2 图像异常检测 | 吴昌骏 | TODO | `task2-image-anomaly` | — | — | 解压数据，跑通 E0/E1 基线（单类） | 无 |
+| 任务 2 图像异常检测 | 吴昌骏 | IN_REVIEW | `task2-image-anomaly` | `20261222-1634_e2_dinov2_vits14_logreg` | E0–E4 共 45 个配置全部完成（干净提交 `4564205`）：主方案 DINOv2 ViT-S/14（原图特征）+ LogReg 3 seeds macro AUROC 1.0000、AP 1.0000、F1 0.9712±0.0082、Acc 0.9838；预注册对照 ViT-B/14 + LogReg AUROC 0.9994、F1 0.9176；E0 最佳 PCA 重构 AUROC 0.8578、E1 最佳 Mahalanobis 0.9705、E3 最佳 ResNet-18 联合微调 0.9958；E4 消融无单项显著超过主配置 | 提交 PR 待林绍宁复核（`task2-image-anomaly` → `main`）；待 12/25 统稿编译 | 无 |
 | 任务 3 时序预测 | 林绍宁 | DONE | `main` | `20261221-2123_weather-forecast` | RMSE 3.350 ppm，MAE 1.845 ppm，R² 0.9802 | 已并入 `main`（#2）；待 12/25 统稿编译 | 无 |
 | 任务 4 无监督疾病判断 | 林绍宁 | DONE | `main` | `20261221-2123_thyroid` | AUROC 0.9760，AP 0.8028，F1 0.7257 | 已并入 `main`（#3）；待 12/25 统稿编译 | 无 |
 | 拓展一 跨模态异常检测 | 林绍宁（若启动） | DEFERRED | `ext-cross-modal`（若启动） | — | 已选定拓展一，暂不做，有余力再做（ADR-0003） | 待必做主结果与报告核心完成且有余力 | 无 |
-| 报告 | 吴昌骏（整合） | IN_PROGRESS | `main` | — | 模板已改造为两位作者并补全学号/院系；任务一 `task1.tex` + 5 图、任务三 `task3.tex` + 1 图、任务四 `task4.tex` + 1 图初稿已并入 `main`（任务一初稿独立编译通过，0 overfull） | 12/23–12/25 补齐任务二章节与图，整合 `course-report.tex` 并编译检查 | 无 |
+| 报告 | 吴昌骏（整合） | IN_PROGRESS | `main` | — | 模板已改造为两位作者并补全学号/院系；任务一 `task1.tex` + 5 图、任务三 `task3.tex` + 1 图、任务四 `task4.tex` + 1 图初稿已并入 `main`（任务一初稿独立编译通过，0 overfull）；任务二 `task2.tex` 初稿 + 8 图已完成（独立编译通过，0 overfull） | 12/23–12/25 补齐任务二章节与图，整合 `course-report.tex` 并编译检查 | 无 |
 | 提交包 | 吴昌骏 | TODO | — | — | — | 12/26 演练、12/27 18:00 前提交 | 无 |
 
 ## 2. 各任务实验最佳结果（有结果后填写）
@@ -22,7 +22,7 @@
 | 任务 | 主指标（最佳） | 基线对比 | 最佳 exp_id | 备注 |
 |---|---|---|---|---|
 | 任务 1 | ACC/NMI/ARI = 1.0000 / 1.0000 / 1.0000（10 seeds，std 0）；Silhouette 0.9088、CH 1100.9、DB 0.5162、stability 1.0（内部指标最优：Silhouette 0.9328） | E0 像素基线已饱和（ACC 1.0000，Sil 0.6138）；E1 中仅 GLCM 未满分（ACC 0.9267）；E1 LBP Sil 0.9384 全表最高 | `20261221-2050_e2_dinov2_vitb14_kmeans`（主方案）；内部指标最优 `20261221-2051_e4_dinov2_pca64_l2_kmeans` | 31 个配置全部 `git_commit=0663a02`；标签仅评估用，未参与选型；报告图 5 张 + `report_assets/summary.md` + `report/sections/task1.tex` 初稿已就绪 |
-| 任务 2 | — | — | — | — |
+| 任务 2 | macro AUROC 1.0000±0.0000、AP 1.0000±0.0000、F1 0.9712±0.0082、P 0.9896、R 0.9556、Acc 0.9838（3 seeds，test 102 张） | E0 最佳 AUROC 0.8578 / F1 0.7070（PCA 重构）；E1 最佳 AUROC 0.9705 / F1 0.8865（DINOv2 ViT-S/14 + Mahalanobis）；E3 最佳 AUROC 0.9958 / F1 0.9299（ResNet-18 联合微调）；预注册 ViT-B/14 + LogReg AUROC 0.9994 / F1 0.9176 | `20261222-1634_e2_dinov2_vits14_logreg` | 45 个配置全部 `git_commit=4564205`；测试标签仅最终评估用，未参与选型；报告图 8 张 + `report_assets/summary.md` + `report/sections/task2.tex` 初稿已就绪 |
 | 任务 3 | RMSE 3.350 ppm，MAE 1.845 ppm，R² 0.9802 | 持续性 RMSE 3.530 | `20261221-2123_weather-forecast` | 按验证 RMSE 选择提升树 |
 | 任务 4 | AUROC 0.9760，AP 0.8028，F1 0.7257 | 马氏距离 AP 0.7956 | `20261221-2123_thyroid` | 主模型预先固定为鲁棒 KDE |
 | 拓展 | — | — | — | — |
@@ -34,6 +34,8 @@
 - 2026-12-21 | 吴昌骏 | 创建私有仓库 `by-be-young/data-mining-2026-project` 并邀请 Derawaze；完成作业要求梳理、数据事实盘点（含 weather 哨兵值与时间戳异常、thyroid 测试分布与重复样本、图像数据计数）；建立文档体系、分工与评测协议、ADR-0001/0002；报告模板改造为两位作者（吴昌骏、林绍宁）并入库；项目本地目录位于 `D:\01-项目\data-mining-2026-project`；已完成本地 `git init` 并推送 `main`（commit `5ccc97b`，70 个文件），Derawaze 的 write 权限邀请（id 352932792）待对方接受。
 - 2026-12-21 | 吴昌骏 | 同步两人确认事项：更新职责分工表述；补全林绍宁学号 24373146、软件学院（报告作者区、分工表、提交命名）；拓展作业选定拓展一（跨模态异常检测），暂不做、有余力再做，新增 ADR-0003 取代 ADR-0002 并同步全仓文档。
 - 2026-12-21 | 吴昌骏 | **任务一（图像无监督聚类）完成，分支 `task1-cluster` 提交 PR 待林绍宁复核**：`tasks/task1-cluster/` 流水线（`src/` + 31 份 YAML 配置，E0–E4）与全部 31 个实验在干净提交 `0663a02` 上重跑落盘 `results/<exp_id>/`（含 `run.log`，`.gitignore` 已加 `!tasks/*/results/**/run.log` 例外）。主方案 `20261221-2050_e2_dinov2_vitb14_kmeans`（DINOv2 ViT-B/14 + L2 + KMeans，10 seeds）ACC/NMI/ARI 1.0000、Silhouette 0.9088、CH 1100.9、DB 0.5162、stability 1.0；内部指标最优变体 `20261221-2051_e4_dinov2_pca64_l2_kmeans`（64 维，Silhouette 0.9328）。关键发现：任务饱和（31 个配置中 29 个 ACC=1.0000，E0 像素基线 0.6138 已满分）；8 种聚类配置（KMeans/GMM/Ward/average/Spectral×2/过聚类合并）得到同一划分；PCA 白化崩溃（KMeans 0.43–0.62、GMM-full 0.5913±0.1022）；GLCM 0.9267 为唯一未满分（44 pill→bottle 簇）。产出：`report/figures/task1/fig_*.pdf` 5 张、`tasks/task1-cluster/figures/summary_table.{md,csv}`、`report_assets/summary.md`、任务 README、`report/sections/task1.tex` 初稿（独立编译通过、0 overfull）、`report/bib/course-report-references.bib` 追加 21 条任务一文献。标签仅用于最终评估（post-hoc），未参与选型。PR：https://github.com/by-be-young/data-mining-2026-project/pull/1 （已指定 Derawaze Review）。
+
+- 2026-12-22 | 吴昌骏 | **任务二（图像异常检测）完成，分支 `task2-image-anomaly` 提交 PR 待林绍宁复核**：`tasks/task2-image-anomaly/` 流水线（`src/` + 45 份 YAML 配置，E0–E4；`run_experiment.py` 单配置入口、`run_batch.py`、`summarize.py`、`make_figures.py`）与全部 45 个实验在干净提交 `4564205` 上重跑落盘 `results/<exp_id>/`（含 `metrics.json`、`predictions.csv`、`run.log`）。主方案 `20261222-1634_e2_dinov2_vits14_logreg`（DINOv2 ViT-S/14 冻结原图特征 + StandardScaler + LogReg，class_weight=None，3 seeds）macro AUROC 1.0000±0.0000、AP 1.0000±0.0000、F1 0.9712±0.0082、P 0.9896、R 0.9556、Acc 0.9838；预注册对照 `20261222-1633_e2_dinov2_vitb14_logreg` AUROC 0.9994、F1 0.9176（zipper 召回 0.8000 偏低）。E0 最佳 `20261222-1627_e0_classical_pca_recon` AUROC 0.8578 / F1 0.7070，单特征 HOG+OCSVM 0.8579 / 0.6276；E1 最佳 `20261222-1630_e1_dinov2_vits14_mahalanobis` AUROC 0.9705 / F1 0.8865；E2 其余有监督模板 SVM 0.9997 / F1 0.9234、MLP 0.9986 / 0.9433，CLIP 骨干表现最差（0.9536）；E3 最佳 `20261222-1641_e3_resnet18_finetune_joint`（ResNet-18 联合微调）0.9958 / 0.9299，PaDiM 0.9713 / 0.8548、PatchCore-lite 0.9875 / 0.9028；E4 消融（增强/TTA/标准化/阈值/融合/无增强微调）无单项在 AUROC 与 F1 上同时超过主配置，good q95 阈值 F1 0.8449、Youden 与 val F1 阈值结果相同。主配置 seed 0 混淆矩阵 hazelnut 40/0/0/15、zipper 32/0/1/14（唯一错分 zipper/test/021.png），bootstrap 95% CI macro F1 [0.9444, 1.0000]，逐 seed 合计 5/306 错分。产出：`report/figures/task2/fig_*.pdf` 8 张、`tasks/task2-image-anomaly/figures/summary_table.{md,csv}`、`report_assets/summary.md`、任务 README（含 45 行实验日志）、`report/sections/task2.tex` 初稿（独立编译通过、0 overfull）、`report/bib/course-report-references.bib` 追加 14 条任务二文献。测试标签仅用于最终评估，未参与特征/模型/阈值选择。PR：
 
 - 2026-12-21 | 林绍宁 | 任务 3 完成 20261221-2123_weather-forecast、预测复算和章节初稿。另复核任务 1 分支 d3b7b28 的 31 组代表性预测，ACC、NMI、ARI 与首个种子记录一致。
 

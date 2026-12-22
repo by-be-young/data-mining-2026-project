@@ -1,0 +1,51 @@
+{
+  "exp_id": "20261222-1635_e3_patchknn_dinov2_vitb14",
+  "name": "e3_patchknn_dinov2_vitb14",
+  "description": "E3: PatchCore-lite - max patch distance to random-subset train-good memory bank (8192 patches, 128 random dims, cosine)",
+  "run": {
+    "config_path": "D:\\01-项目\\data-mining-2026-project\\tasks\\task2-image-anomaly\\configs\\e3_patchknn_dinov2_vitb14.yaml",
+    "command": "python -m src.run --config D:\\01-项目\\data-mining-2026-project\\tasks\\task2-image-anomaly\\configs\\e3_patchknn_dinov2_vitb14.yaml",
+    "created_at": "2026-12-22T16:36:07+08:00",
+    "git_commit": "456420538cd6d967dd8012c47153c93a31b051c9"
+  },
+  "experiment": {
+    "name": "e3_patchknn_dinov2_vitb14",
+    "group": "E3",
+    "paradigm": "single_class",
+    "feature": "patch_dinov2_vitb14",
+    "model": "patch_knn",
+    "model_params": {
+      "bank_size": 8192,
+      "d_sel": 128,
+      "agg": "max",
+      "normalize": true
+    },
+    "threshold_rule": "val_f1",
+    "seeds": [
+      0,
+      1,
+      2
+    ],
+    "description": "E3: PatchCore-lite - max patch distance to random-subset train-good memory bank (8192 patches, 128 random dims, cosine)"
+  },
+  "environment": {
+    "python": "3.13.16",
+    "platform": "Windows-11-10.0.26300-SP0",
+    "numpy": "2.5.5",
+    "scipy": "1.18.1",
+    "scikit-learn": "1.10.0",
+    "pillow": "13.0.0",
+    "opencv": "5.1.0",
+    "scikit-image": "0.26.0",
+    "torch": "2.16.0+cpu",
+    "torchvision": "0.29.2+cpu",
+    "timm": "1.0.32",
+    "matplotlib": "3.11.2",
+    "cuda_available": false,
+    "device": "cpu"
+  },
+  "timing_sec": {
+    "feature_and_fit": 21.18,
+    "total": 24.57
+  }
+}

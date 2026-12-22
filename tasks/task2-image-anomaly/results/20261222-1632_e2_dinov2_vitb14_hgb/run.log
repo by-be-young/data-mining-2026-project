@@ -1,0 +1,61 @@
+==============================================================================
+[run] exp_id=20261222-1632_e2_dinov2_vitb14_hgb  name=e2_dinov2_vitb14_hgb  group=E2  paradigm=supervised
+[run] config=D:\01-项目\data-mining-2026-project\tasks\task2-image-anomaly\configs\e2_dinov2_vitb14_hgb.yaml
+[run] command=python -m src.run --config D:\01-项目\data-mining-2026-project\tasks\task2-image-anomaly\configs\e2_dinov2_vitb14_hgb.yaml
+[run] started_at=2026-12-22T16:32:30+08:00
+[run] git_commit=456420538cd6d967dd8012c47153c93a31b051c9
+[run] env={"python": "3.13.16", "platform": "Windows-11-10.0.26300-SP0", "numpy": "2.5.5", "scipy": "1.18.1", "scikit-learn": "1.10.0", "pillow": "13.0.0", "opencv": "5.1.0", "scikit-image": "0.26.0", "torch": "2.16.0+cpu", "torchvision": "0.29.2+cpu", "timm": "1.0.32", "matplotlib": "3.11.2", "cuda_available": false, "device": "cpu"}
+[run] description=E2: DINOv2 ViT-B/14 + HistGradientBoosting (learning_rate x max_leaf_nodes grid on val)
+[data] n_train=500 n_test=102 categories=['hazelnut', 'zipper'] test_counts={'hazelnut': 55, 'zipper': 47}
+[seed 0] split (val_fraction=0.2): hazelnut: train=200 val=50 test=55, zipper: train=200 val=50 test=47
+[grid] cat=hazelnut params={"learning_rate": 0.05, "max_leaf_nodes": 15, "max_iter": 200, "min_samples_leaf": 10} val_auroc=0.9800 val_ap=0.9332
+[grid] cat=hazelnut params={"learning_rate": 0.05, "max_leaf_nodes": 31, "max_iter": 200, "min_samples_leaf": 10} val_auroc=0.9850 val_ap=0.9532
+[grid] cat=hazelnut params={"learning_rate": 0.1, "max_leaf_nodes": 15, "max_iter": 200, "min_samples_leaf": 10} val_auroc=0.9825 val_ap=0.9378
+[grid] cat=hazelnut params={"learning_rate": 0.1, "max_leaf_nodes": 31, "max_iter": 200, "min_samples_leaf": 10} val_auroc=0.9825 val_ap=0.9351
+[grid] cat=hazelnut -> chosen={"learning_rate": 0.05, "max_leaf_nodes": 31, "max_iter": 200, "min_samples_leaf": 10}
+[grid] cat=zipper params={"learning_rate": 0.05, "max_leaf_nodes": 15, "max_iter": 200, "min_samples_leaf": 10} val_auroc=1.0000 val_ap=1.0000
+[grid] cat=zipper params={"learning_rate": 0.05, "max_leaf_nodes": 31, "max_iter": 200, "min_samples_leaf": 10} val_auroc=1.0000 val_ap=1.0000
+[grid] cat=zipper params={"learning_rate": 0.1, "max_leaf_nodes": 15, "max_iter": 200, "min_samples_leaf": 10} val_auroc=1.0000 val_ap=1.0000
+[grid] cat=zipper params={"learning_rate": 0.1, "max_leaf_nodes": 31, "max_iter": 200, "min_samples_leaf": 10} val_auroc=1.0000 val_ap=1.0000
+[grid] cat=zipper -> chosen={"learning_rate": 0.05, "max_leaf_nodes": 15, "max_iter": 200, "min_samples_leaf": 10}
+[seed 0] cat=hazelnut threshold=0.124729 rule=val_f1 | VAL auroc=0.9850 ap=0.9532 f1=0.8889 | TEST auroc=0.9750 ap=0.9402 f1=0.8148 P=0.9167 R=0.7333 Acc=0.9091 conf={'tn': 39, 'fp': 1, 'fn': 4, 'tp': 11}
+[seed 0] cat=hazelnut info={"model": "hgb", "params": {"learning_rate": 0.05, "max_leaf_nodes": 31, "max_iter": 200, "min_samples_leaf": 10}, "preprocess": [], "n_fit": 200, "fit_dim": 768, "resolved": {"learning_rate": 0.05, "max_iter": 200, "max_leaf_nodes": 31, "min_samples_leaf": 10}, "chosen_params": {"learning_rate": 0.05, "max_leaf_nodes": 31, "max_iter": 200, "min_samples_leaf": 10}}
+[seed 0] cat=zipper threshold=0.98233 rule=val_f1 | VAL auroc=1.0000 ap=1.0000 f1=1.0000 | TEST auroc=1.0000 ap=1.0000 f1=0.9655 P=1.0000 R=0.9333 Acc=0.9787 conf={'tn': 32, 'fp': 0, 'fn': 1, 'tp': 14}
+[seed 0] cat=zipper info={"model": "hgb", "params": {"learning_rate": 0.05, "max_leaf_nodes": 15, "max_iter": 200, "min_samples_leaf": 10}, "preprocess": [], "n_fit": 200, "fit_dim": 768, "resolved": {"learning_rate": 0.05, "max_iter": 200, "max_leaf_nodes": 15, "min_samples_leaf": 10}, "chosen_params": {"learning_rate": 0.05, "max_leaf_nodes": 15, "max_iter": 200, "min_samples_leaf": 10}}
+[seed 0] done in 20.73s
+[seed 1] split (val_fraction=0.2): hazelnut: train=200 val=50 test=55, zipper: train=200 val=50 test=47
+[grid] cat=hazelnut params={"learning_rate": 0.05, "max_leaf_nodes": 15, "max_iter": 200, "min_samples_leaf": 10} val_auroc=0.9600 val_ap=0.8826
+[grid] cat=hazelnut params={"learning_rate": 0.05, "max_leaf_nodes": 31, "max_iter": 200, "min_samples_leaf": 10} val_auroc=0.9700 val_ap=0.9034
+[grid] cat=hazelnut params={"learning_rate": 0.1, "max_leaf_nodes": 15, "max_iter": 200, "min_samples_leaf": 10} val_auroc=0.9675 val_ap=0.8992
+[grid] cat=hazelnut params={"learning_rate": 0.1, "max_leaf_nodes": 31, "max_iter": 200, "min_samples_leaf": 10} val_auroc=0.9650 val_ap=0.8943
+[grid] cat=hazelnut -> chosen={"learning_rate": 0.05, "max_leaf_nodes": 31, "max_iter": 200, "min_samples_leaf": 10}
+[grid] cat=zipper params={"learning_rate": 0.05, "max_leaf_nodes": 15, "max_iter": 200, "min_samples_leaf": 10} val_auroc=0.9900 val_ap=0.9669
+[grid] cat=zipper params={"learning_rate": 0.05, "max_leaf_nodes": 31, "max_iter": 200, "min_samples_leaf": 10} val_auroc=0.9900 val_ap=0.9669
+[grid] cat=zipper params={"learning_rate": 0.1, "max_leaf_nodes": 15, "max_iter": 200, "min_samples_leaf": 10} val_auroc=0.9900 val_ap=0.9669
+[grid] cat=zipper params={"learning_rate": 0.1, "max_leaf_nodes": 31, "max_iter": 200, "min_samples_leaf": 10} val_auroc=0.9900 val_ap=0.9669
+[grid] cat=zipper -> chosen={"learning_rate": 0.05, "max_leaf_nodes": 15, "max_iter": 200, "min_samples_leaf": 10}
+[seed 1] cat=hazelnut threshold=0.0656635 rule=val_f1 | VAL auroc=0.9700 ap=0.9034 f1=0.8000 | TEST auroc=0.9617 ap=0.9377 f1=0.8966 P=0.9286 R=0.8667 Acc=0.9455 conf={'tn': 39, 'fp': 1, 'fn': 2, 'tp': 13}
+[seed 1] cat=hazelnut info={"model": "hgb", "params": {"learning_rate": 0.05, "max_leaf_nodes": 31, "max_iter": 200, "min_samples_leaf": 10}, "preprocess": [], "n_fit": 200, "fit_dim": 768, "resolved": {"learning_rate": 0.05, "max_iter": 200, "max_leaf_nodes": 31, "min_samples_leaf": 10}, "chosen_params": {"learning_rate": 0.05, "max_leaf_nodes": 31, "max_iter": 200, "min_samples_leaf": 10}}
+[seed 1] cat=zipper threshold=0.0313385 rule=val_f1 | VAL auroc=0.9900 ap=0.9669 f1=0.9000 | TEST auroc=0.9958 ap=0.9922 f1=0.9375 P=0.8824 R=1.0000 Acc=0.9574 conf={'tn': 30, 'fp': 2, 'fn': 0, 'tp': 15}
+[seed 1] cat=zipper info={"model": "hgb", "params": {"learning_rate": 0.05, "max_leaf_nodes": 15, "max_iter": 200, "min_samples_leaf": 10}, "preprocess": [], "n_fit": 200, "fit_dim": 768, "resolved": {"learning_rate": 0.05, "max_iter": 200, "max_leaf_nodes": 15, "min_samples_leaf": 10}, "chosen_params": {"learning_rate": 0.05, "max_leaf_nodes": 15, "max_iter": 200, "min_samples_leaf": 10}}
+[seed 1] done in 20.2s
+[seed 2] split (val_fraction=0.2): hazelnut: train=200 val=50 test=55, zipper: train=200 val=50 test=47
+[grid] cat=hazelnut params={"learning_rate": 0.05, "max_leaf_nodes": 15, "max_iter": 200, "min_samples_leaf": 10} val_auroc=0.9850 val_ap=0.9532
+[grid] cat=hazelnut params={"learning_rate": 0.05, "max_leaf_nodes": 31, "max_iter": 200, "min_samples_leaf": 10} val_auroc=0.9850 val_ap=0.9532
+[grid] cat=hazelnut params={"learning_rate": 0.1, "max_leaf_nodes": 15, "max_iter": 200, "min_samples_leaf": 10} val_auroc=0.9850 val_ap=0.9415
+[grid] cat=hazelnut params={"learning_rate": 0.1, "max_leaf_nodes": 31, "max_iter": 200, "min_samples_leaf": 10} val_auroc=0.9825 val_ap=0.9327
+[grid] cat=hazelnut -> chosen={"learning_rate": 0.05, "max_leaf_nodes": 15, "max_iter": 200, "min_samples_leaf": 10}
+[grid] cat=zipper params={"learning_rate": 0.05, "max_leaf_nodes": 15, "max_iter": 200, "min_samples_leaf": 10} val_auroc=1.0000 val_ap=1.0000
+[grid] cat=zipper params={"learning_rate": 0.05, "max_leaf_nodes": 31, "max_iter": 200, "min_samples_leaf": 10} val_auroc=1.0000 val_ap=1.0000
+[grid] cat=zipper params={"learning_rate": 0.1, "max_leaf_nodes": 15, "max_iter": 200, "min_samples_leaf": 10} val_auroc=1.0000 val_ap=1.0000
+[grid] cat=zipper params={"learning_rate": 0.1, "max_leaf_nodes": 31, "max_iter": 200, "min_samples_leaf": 10} val_auroc=1.0000 val_ap=1.0000
+[grid] cat=zipper -> chosen={"learning_rate": 0.05, "max_leaf_nodes": 15, "max_iter": 200, "min_samples_leaf": 10}
+[seed 2] cat=hazelnut threshold=0.198155 rule=val_f1 | VAL auroc=0.9850 ap=0.9532 f1=0.8889 | TEST auroc=0.9700 ap=0.9425 f1=0.8889 P=1.0000 R=0.8000 Acc=0.9455 conf={'tn': 40, 'fp': 0, 'fn': 3, 'tp': 12}
+[seed 2] cat=hazelnut info={"model": "hgb", "params": {"learning_rate": 0.05, "max_leaf_nodes": 15, "max_iter": 200, "min_samples_leaf": 10}, "preprocess": [], "n_fit": 200, "fit_dim": 768, "resolved": {"learning_rate": 0.05, "max_iter": 200, "max_leaf_nodes": 15, "min_samples_leaf": 10}, "chosen_params": {"learning_rate": 0.05, "max_leaf_nodes": 15, "max_iter": 200, "min_samples_leaf": 10}}
+[seed 2] cat=zipper threshold=0.981211 rule=val_f1 | VAL auroc=1.0000 ap=1.0000 f1=1.0000 | TEST auroc=0.9958 ap=0.9914 f1=0.9286 P=1.0000 R=0.8667 Acc=0.9574 conf={'tn': 32, 'fp': 0, 'fn': 2, 'tp': 13}
+[seed 2] cat=zipper info={"model": "hgb", "params": {"learning_rate": 0.05, "max_leaf_nodes": 15, "max_iter": 200, "min_samples_leaf": 10}, "preprocess": [], "n_fit": 200, "fit_dim": 768, "resolved": {"learning_rate": 0.05, "max_iter": 200, "max_leaf_nodes": 15, "min_samples_leaf": 10}, "chosen_params": {"learning_rate": 0.05, "max_leaf_nodes": 15, "max_iter": 200, "min_samples_leaf": 10}}
+[seed 2] done in 19.4s
+[summary] TEST macro (mean±std over 3 seeds): AUROC=0.9831±0.0036  AP=0.9673±0.0021  F1=0.9053±0.0112  P=0.9546  R=0.8667  Acc=0.9489
+[summary] hazelnut AUROC=0.9689±0.0055 AP=0.9401±0.0020 F1=0.8668±0.0369 (threshold_mean=0.129516)
+[summary] zipper   AUROC=0.9972±0.0020 AP=0.9945±0.0039 F1=0.9439±0.0157 (threshold_mean=0.66496)
+[done] results -> D:\01-项目\data-mining-2026-project\tasks\task2-image-anomaly\results\20261222-1632_e2_dinov2_vitb14_hgb  (63.74s)

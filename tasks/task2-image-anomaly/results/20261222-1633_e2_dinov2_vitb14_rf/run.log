@@ -1,0 +1,61 @@
+==============================================================================
+[run] exp_id=20261222-1633_e2_dinov2_vitb14_rf  name=e2_dinov2_vitb14_rf  group=E2  paradigm=supervised
+[run] config=D:\01-项目\data-mining-2026-project\tasks\task2-image-anomaly\configs\e2_dinov2_vitb14_rf.yaml
+[run] command=python -m src.run --config D:\01-项目\data-mining-2026-project\tasks\task2-image-anomaly\configs\e2_dinov2_vitb14_rf.yaml
+[run] started_at=2026-12-22T16:33:52+08:00
+[run] git_commit=456420538cd6d967dd8012c47153c93a31b051c9
+[run] env={"python": "3.13.16", "platform": "Windows-11-10.0.26300-SP0", "numpy": "2.5.5", "scipy": "1.18.1", "scikit-learn": "1.10.0", "pillow": "13.0.0", "opencv": "5.1.0", "scikit-image": "0.26.0", "torch": "2.16.0+cpu", "torchvision": "0.29.2+cpu", "timm": "1.0.32", "matplotlib": "3.11.2", "cuda_available": false, "device": "cpu"}
+[run] description=E2: DINOv2 ViT-B/14 + Random Forest (max_features x class_weight grid on val)
+[data] n_train=500 n_test=102 categories=['hazelnut', 'zipper'] test_counts={'hazelnut': 55, 'zipper': 47}
+[seed 0] split (val_fraction=0.2): hazelnut: train=200 val=50 test=55, zipper: train=200 val=50 test=47
+[grid] cat=hazelnut params={"n_estimators": 300, "max_features": "sqrt", "class_weight": null} val_auroc=0.9212 val_ap=0.8432
+[grid] cat=hazelnut params={"n_estimators": 300, "max_features": "sqrt", "class_weight": "balanced"} val_auroc=0.9475 val_ap=0.8939
+[grid] cat=hazelnut params={"n_estimators": 300, "max_features": 0.1, "class_weight": null} val_auroc=0.9138 val_ap=0.8480
+[grid] cat=hazelnut params={"n_estimators": 300, "max_features": 0.1, "class_weight": "balanced"} val_auroc=0.9563 val_ap=0.8874
+[grid] cat=hazelnut -> chosen={"n_estimators": 300, "max_features": 0.1, "class_weight": "balanced"}
+[grid] cat=zipper params={"n_estimators": 300, "max_features": "sqrt", "class_weight": null} val_auroc=1.0000 val_ap=1.0000
+[grid] cat=zipper params={"n_estimators": 300, "max_features": "sqrt", "class_weight": "balanced"} val_auroc=1.0000 val_ap=1.0000
+[grid] cat=zipper params={"n_estimators": 300, "max_features": 0.1, "class_weight": null} val_auroc=1.0000 val_ap=1.0000
+[grid] cat=zipper params={"n_estimators": 300, "max_features": 0.1, "class_weight": "balanced"} val_auroc=1.0000 val_ap=1.0000
+[grid] cat=zipper -> chosen={"n_estimators": 300, "max_features": 0.1, "class_weight": "balanced"}
+[seed 0] cat=hazelnut threshold=0.333333 rule=val_f1 | VAL auroc=0.9563 ap=0.8874 f1=0.8571 | TEST auroc=0.9925 ap=0.9797 f1=0.8824 P=0.7895 R=1.0000 Acc=0.9273 conf={'tn': 36, 'fp': 4, 'fn': 0, 'tp': 15}
+[seed 0] cat=hazelnut info={"model": "rf", "params": {"n_estimators": 300, "max_features": 0.1, "class_weight": "balanced"}, "preprocess": [], "n_fit": 200, "fit_dim": 768, "resolved": {"n_estimators": 300, "max_features": 0.1, "class_weight": "balanced"}, "chosen_params": {"n_estimators": 300, "max_features": 0.1, "class_weight": "balanced"}}
+[seed 0] cat=zipper threshold=0.613333 rule=val_f1 | VAL auroc=1.0000 ap=1.0000 f1=1.0000 | TEST auroc=1.0000 ap=1.0000 f1=0.9655 P=1.0000 R=0.9333 Acc=0.9787 conf={'tn': 32, 'fp': 0, 'fn': 1, 'tp': 14}
+[seed 0] cat=zipper info={"model": "rf", "params": {"n_estimators": 300, "max_features": 0.1, "class_weight": "balanced"}, "preprocess": [], "n_fit": 200, "fit_dim": 768, "resolved": {"n_estimators": 300, "max_features": 0.1, "class_weight": "balanced"}, "chosen_params": {"n_estimators": 300, "max_features": 0.1, "class_weight": "balanced"}}
+[seed 0] done in 4.06s
+[seed 1] split (val_fraction=0.2): hazelnut: train=200 val=50 test=55, zipper: train=200 val=50 test=47
+[grid] cat=hazelnut params={"n_estimators": 300, "max_features": "sqrt", "class_weight": null} val_auroc=0.9875 val_ap=0.9497
+[grid] cat=hazelnut params={"n_estimators": 300, "max_features": "sqrt", "class_weight": "balanced"} val_auroc=0.9537 val_ap=0.8490
+[grid] cat=hazelnut params={"n_estimators": 300, "max_features": 0.1, "class_weight": null} val_auroc=0.9875 val_ap=0.9540
+[grid] cat=hazelnut params={"n_estimators": 300, "max_features": 0.1, "class_weight": "balanced"} val_auroc=0.9612 val_ap=0.8943
+[grid] cat=hazelnut -> chosen={"n_estimators": 300, "max_features": 0.1, "class_weight": null}
+[grid] cat=zipper params={"n_estimators": 300, "max_features": "sqrt", "class_weight": null} val_auroc=0.9950 val_ap=0.9833
+[grid] cat=zipper params={"n_estimators": 300, "max_features": "sqrt", "class_weight": "balanced"} val_auroc=1.0000 val_ap=1.0000
+[grid] cat=zipper params={"n_estimators": 300, "max_features": 0.1, "class_weight": null} val_auroc=0.9963 val_ap=0.9833
+[grid] cat=zipper params={"n_estimators": 300, "max_features": 0.1, "class_weight": "balanced"} val_auroc=0.9925 val_ap=0.9698
+[grid] cat=zipper -> chosen={"n_estimators": 300, "max_features": "sqrt", "class_weight": "balanced"}
+[seed 1] cat=hazelnut threshold=0.31 rule=val_f1 | VAL auroc=0.9875 ap=0.9540 f1=0.9091 | TEST auroc=0.9550 ap=0.9272 f1=0.8571 P=0.9231 R=0.8000 Acc=0.9273 conf={'tn': 39, 'fp': 1, 'fn': 3, 'tp': 12}
+[seed 1] cat=hazelnut info={"model": "rf", "params": {"n_estimators": 300, "max_features": 0.1, "class_weight": null}, "preprocess": [], "n_fit": 200, "fit_dim": 768, "resolved": {"n_estimators": 300, "max_features": 0.1, "class_weight": null}, "chosen_params": {"n_estimators": 300, "max_features": 0.1, "class_weight": null}}
+[seed 1] cat=zipper threshold=0.32 rule=val_f1 | VAL auroc=1.0000 ap=1.0000 f1=1.0000 | TEST auroc=0.9958 ap=0.9914 f1=0.9375 P=0.8824 R=1.0000 Acc=0.9574 conf={'tn': 30, 'fp': 2, 'fn': 0, 'tp': 15}
+[seed 1] cat=zipper info={"model": "rf", "params": {"n_estimators": 300, "max_features": "sqrt", "class_weight": "balanced"}, "preprocess": [], "n_fit": 200, "fit_dim": 768, "resolved": {"n_estimators": 300, "max_features": "sqrt", "class_weight": "balanced"}, "chosen_params": {"n_estimators": 300, "max_features": "sqrt", "class_weight": "balanced"}}
+[seed 1] done in 3.93s
+[seed 2] split (val_fraction=0.2): hazelnut: train=200 val=50 test=55, zipper: train=200 val=50 test=47
+[grid] cat=hazelnut params={"n_estimators": 300, "max_features": "sqrt", "class_weight": null} val_auroc=0.9863 val_ap=0.9567
+[grid] cat=hazelnut params={"n_estimators": 300, "max_features": "sqrt", "class_weight": "balanced"} val_auroc=0.9912 val_ap=0.9622
+[grid] cat=hazelnut params={"n_estimators": 300, "max_features": 0.1, "class_weight": null} val_auroc=0.9825 val_ap=0.9378
+[grid] cat=hazelnut params={"n_estimators": 300, "max_features": 0.1, "class_weight": "balanced"} val_auroc=0.9875 val_ap=0.9497
+[grid] cat=hazelnut -> chosen={"n_estimators": 300, "max_features": "sqrt", "class_weight": "balanced"}
+[grid] cat=zipper params={"n_estimators": 300, "max_features": "sqrt", "class_weight": null} val_auroc=1.0000 val_ap=1.0000
+[grid] cat=zipper params={"n_estimators": 300, "max_features": "sqrt", "class_weight": "balanced"} val_auroc=1.0000 val_ap=1.0000
+[grid] cat=zipper params={"n_estimators": 300, "max_features": 0.1, "class_weight": null} val_auroc=1.0000 val_ap=1.0000
+[grid] cat=zipper params={"n_estimators": 300, "max_features": 0.1, "class_weight": "balanced"} val_auroc=1.0000 val_ap=1.0000
+[grid] cat=zipper -> chosen={"n_estimators": 300, "max_features": "sqrt", "class_weight": null}
+[seed 2] cat=hazelnut threshold=0.39 rule=val_f1 | VAL auroc=0.9912 ap=0.9622 f1=0.9091 | TEST auroc=1.0000 ap=1.0000 f1=1.0000 P=1.0000 R=1.0000 Acc=1.0000 conf={'tn': 40, 'fp': 0, 'fn': 0, 'tp': 15}
+[seed 2] cat=hazelnut info={"model": "rf", "params": {"n_estimators": 300, "max_features": "sqrt", "class_weight": "balanced"}, "preprocess": [], "n_fit": 200, "fit_dim": 768, "resolved": {"n_estimators": 300, "max_features": "sqrt", "class_weight": "balanced"}, "chosen_params": {"n_estimators": 300, "max_features": "sqrt", "class_weight": "balanced"}}
+[seed 2] cat=zipper threshold=0.573333 rule=val_f1 | VAL auroc=1.0000 ap=1.0000 f1=1.0000 | TEST auroc=1.0000 ap=1.0000 f1=1.0000 P=1.0000 R=1.0000 Acc=1.0000 conf={'tn': 32, 'fp': 0, 'fn': 0, 'tp': 15}
+[seed 2] cat=zipper info={"model": "rf", "params": {"n_estimators": 300, "max_features": "sqrt", "class_weight": null}, "preprocess": [], "n_fit": 200, "fit_dim": 768, "resolved": {"n_estimators": 300, "max_features": "sqrt", "class_weight": null}, "chosen_params": {"n_estimators": 300, "max_features": "sqrt", "class_weight": null}}
+[seed 2] done in 3.82s
+[summary] TEST macro (mean±std over 3 seeds): AUROC=0.9906±0.0108  AP=0.9830±0.0173  F1=0.9404±0.0435  P=0.9325  R=0.9556  Acc=0.9651
+[summary] hazelnut AUROC=0.9825±0.0197 AP=0.9689±0.0307 F1=0.9132±0.0623 (threshold_mean=0.344444)
+[summary] zipper   AUROC=0.9986±0.0020 AP=0.9971±0.0041 F1=0.9677±0.0256 (threshold_mean=0.502222)
+[done] results -> D:\01-项目\data-mining-2026-project\tasks\task2-image-anomaly\results\20261222-1633_e2_dinov2_vitb14_rf  (15.2s)

@@ -1,0 +1,86 @@
+{
+  "exp_id": "20261222-1627_e0_colorhist_ocsvm",
+  "name": "e0_colorhist_ocsvm",
+  "description": "E0 single-feature comparison: colorhist + StandardScaler + One-Class SVM (nu/gamma grid on val)",
+  "run": {
+    "config_path": "D:\\01-项目\\data-mining-2026-project\\tasks\\task2-image-anomaly\\configs\\e0_colorhist_ocsvm.yaml",
+    "command": "python -m src.run --config D:\\01-项目\\data-mining-2026-project\\tasks\\task2-image-anomaly\\configs\\e0_colorhist_ocsvm.yaml",
+    "created_at": "2026-12-22T16:27:44+08:00",
+    "git_commit": "456420538cd6d967dd8012c47153c93a31b051c9"
+  },
+  "experiment": {
+    "name": "e0_colorhist_ocsvm",
+    "group": "E0",
+    "paradigm": "single_class",
+    "feature": "colorhist",
+    "preprocess": [
+      "standardize"
+    ],
+    "model": "ocsvm",
+    "param_grid": [
+      {
+        "nu": 0.01,
+        "gamma": "scale"
+      },
+      {
+        "nu": 0.01,
+        "gamma": 0.001
+      },
+      {
+        "nu": 0.01,
+        "gamma": 0.01
+      },
+      {
+        "nu": 0.05,
+        "gamma": "scale"
+      },
+      {
+        "nu": 0.05,
+        "gamma": 0.001
+      },
+      {
+        "nu": 0.05,
+        "gamma": 0.01
+      },
+      {
+        "nu": 0.1,
+        "gamma": "scale"
+      },
+      {
+        "nu": 0.1,
+        "gamma": 0.001
+      },
+      {
+        "nu": 0.1,
+        "gamma": 0.01
+      }
+    ],
+    "threshold_rule": "val_f1",
+    "seeds": [
+      0,
+      1,
+      2
+    ],
+    "description": "E0 single-feature comparison: colorhist + StandardScaler + One-Class SVM (nu/gamma grid on val)"
+  },
+  "environment": {
+    "python": "3.13.16",
+    "platform": "Windows-11-10.0.26300-SP0",
+    "numpy": "2.5.5",
+    "scipy": "1.18.1",
+    "scikit-learn": "1.10.0",
+    "pillow": "13.0.0",
+    "opencv": "5.1.0",
+    "scikit-image": "0.26.0",
+    "torch": "2.16.0+cpu",
+    "torchvision": "0.29.2+cpu",
+    "timm": "1.0.32",
+    "matplotlib": "3.11.2",
+    "cuda_available": false,
+    "device": "cpu"
+  },
+  "timing_sec": {
+    "feature_and_fit": 2.29,
+    "total": 5.61
+  }
+}

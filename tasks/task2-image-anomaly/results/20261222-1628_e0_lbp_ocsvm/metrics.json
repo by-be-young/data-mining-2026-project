@@ -1,0 +1,662 @@
+{
+  "task": "task2-image-anomaly",
+  "exp_id": "20261222-1628_e0_lbp_ocsvm",
+  "created_at": "2026-12-22T16:28:13+08:00",
+  "seed": 0,
+  "seeds": [
+    0,
+    1,
+    2
+  ],
+  "git_commit": "456420538cd6d967dd8012c47153c93a31b051c9",
+  "paradigm": "single_class",
+  "threshold_rule": "val_f1",
+  "config": {
+    "name": "e0_lbp_ocsvm",
+    "group": "E0",
+    "feature": "lbp",
+    "augment": [],
+    "tta": [
+      "none"
+    ],
+    "preprocess": [
+      "standardize"
+    ],
+    "model": "ocsvm",
+    "model_params": {},
+    "param_grid": [
+      {
+        "nu": 0.01,
+        "gamma": "scale"
+      },
+      {
+        "nu": 0.01,
+        "gamma": 0.001
+      },
+      {
+        "nu": 0.01,
+        "gamma": 0.01
+      },
+      {
+        "nu": 0.05,
+        "gamma": "scale"
+      },
+      {
+        "nu": 0.05,
+        "gamma": 0.001
+      },
+      {
+        "nu": 0.05,
+        "gamma": 0.01
+      },
+      {
+        "nu": 0.1,
+        "gamma": "scale"
+      },
+      {
+        "nu": 0.1,
+        "gamma": 0.001
+      },
+      {
+        "nu": 0.1,
+        "gamma": 0.01
+      }
+    ],
+    "val_fraction": 0.2,
+    "scope": "per_category",
+    "fusion": null
+  },
+  "data": {
+    "dataset": "Image_Anomaly_Detection",
+    "n_train": 500,
+    "n_test": 102,
+    "n_test_labeled": 102,
+    "val_fraction": 0.2,
+    "split": "per-category stratified holdout inside train pool (good/bad 80/20), split seeds = seeds",
+    "test_counts": {
+      "hazelnut": {
+        "good": 40,
+        "bad": 15
+      },
+      "zipper": {
+        "good": 32,
+        "bad": 15
+      }
+    }
+  },
+  "auroc": 0.63,
+  "ap": 0.428377,
+  "f1": 0.429225,
+  "precision": 0.378629,
+  "recall": 0.622222,
+  "accuracy": 0.546937,
+  "threshold": {
+    "hazelnut": -0.00519,
+    "zipper": -0.284849
+  },
+  "per_category": {
+    "hazelnut": {
+      "auroc": 0.6166666666666667,
+      "ap": 0.3898016620797336,
+      "f1": 0.47058823529411764,
+      "precision": 0.3333333333333333,
+      "recall": 0.8,
+      "accuracy": 0.509090909090909,
+      "threshold": -0.005189519342324256,
+      "confusion": {
+        "tn": 16,
+        "fp": 24,
+        "fn": 3,
+        "tp": 12
+      },
+      "confusion_matrix": [
+        [
+          16,
+          24
+        ],
+        [
+          3,
+          12
+        ]
+      ],
+      "confusion_matrix_labels": [
+        "good",
+        "bad"
+      ]
+    },
+    "zipper": {
+      "auroc": 0.6166666666666667,
+      "ap": 0.4316422847172275,
+      "f1": 0.45714285714285713,
+      "precision": 0.4,
+      "recall": 0.5333333333333333,
+      "accuracy": 0.5957446808510638,
+      "threshold": -0.2848489247643098,
+      "confusion": {
+        "tn": 20,
+        "fp": 12,
+        "fn": 7,
+        "tp": 8
+      },
+      "confusion_matrix": [
+        [
+          20,
+          12
+        ],
+        [
+          7,
+          8
+        ]
+      ],
+      "confusion_matrix_labels": [
+        "good",
+        "bad"
+      ]
+    }
+  },
+  "confusion_matrix": {
+    "hazelnut": {
+      "tn": 16,
+      "fp": 24,
+      "fn": 3,
+      "tp": 12
+    },
+    "zipper": {
+      "tn": 20,
+      "fp": 12,
+      "fn": 7,
+      "tp": 8
+    }
+  },
+  "metrics": {
+    "macro": {
+      "auroc": 0.63,
+      "auroc_std": 0.050891,
+      "ap": 0.428377,
+      "ap_std": 0.045728,
+      "f1": 0.429225,
+      "f1_std": 0.050983,
+      "precision": 0.378629,
+      "precision_std": 0.008579,
+      "recall": 0.622222,
+      "recall_std": 0.031427,
+      "accuracy": 0.546937,
+      "accuracy_std": 0.055175
+    },
+    "per_category": {
+      "hazelnut": {
+        "threshold_mean": -0.191367,
+        "threshold_per_seed": [
+          -0.00519,
+          0.013165,
+          -0.582076
+        ],
+        "auroc": 0.585,
+        "auroc_std": 0.082698,
+        "ap": 0.367604,
+        "ap_std": 0.059391,
+        "f1": 0.410831,
+        "f1_std": 0.057421,
+        "precision": 0.297258,
+        "precision_std": 0.026054,
+        "recall": 0.733333,
+        "recall_std": 0.249444,
+        "accuracy": 0.448485,
+        "accuracy_std": 0.126259
+      },
+      "zipper": {
+        "threshold_mean": -0.022851,
+        "threshold_per_seed": [
+          -0.284849,
+          -0.017738,
+          0.234034
+        ],
+        "auroc": 0.675,
+        "auroc_std": 0.046022,
+        "ap": 0.489149,
+        "ap_std": 0.050953,
+        "f1": 0.447619,
+        "f1_std": 0.128483,
+        "precision": 0.46,
+        "precision_std": 0.043205,
+        "recall": 0.511111,
+        "recall_std": 0.245452,
+        "accuracy": 0.64539,
+        "accuracy_std": 0.036163
+      }
+    },
+    "pooled_overall": {
+      "f1": 0.444802,
+      "f1_std": 0.034963,
+      "precision": 0.347843,
+      "precision_std": 0.039829,
+      "recall": 0.622222,
+      "recall_std": 0.031427,
+      "accuracy": 0.539216,
+      "accuracy_std": 0.060435
+    }
+  },
+  "val": {
+    "macro": {
+      "auroc": 0.590833,
+      "auroc_std": 0.069119,
+      "ap": 0.326449,
+      "ap_std": 0.047444,
+      "f1": 0.460307,
+      "f1_std": 0.02005,
+      "precision": 0.398646,
+      "precision_std": 0.055154,
+      "recall": 0.7,
+      "recall_std": 0.040825,
+      "accuracy": 0.63,
+      "accuracy_std": 0.066833
+    },
+    "per_category": {
+      "hazelnut": {
+        "auroc": 0.588333,
+        "auroc_std": 0.125836,
+        "ap": 0.337186,
+        "ap_std": 0.123915,
+        "f1": 0.461744,
+        "f1_std": 0.087567,
+        "precision": 0.39372,
+        "precision_std": 0.173171,
+        "recall": 0.766667,
+        "recall_std": 0.20548,
+        "accuracy": 0.58,
+        "accuracy_std": 0.251396
+      },
+      "zipper": {
+        "auroc": 0.593333,
+        "auroc_std": 0.039809,
+        "ap": 0.315712,
+        "ap_std": 0.055966,
+        "f1": 0.458869,
+        "f1_std": 0.068906,
+        "precision": 0.403571,
+        "precision_std": 0.156682,
+        "recall": 0.633333,
+        "recall_std": 0.124722,
+        "accuracy": 0.68,
+        "accuracy_std": 0.117757
+      }
+    }
+  },
+  "test_per_seed": {
+    "0": {
+      "threshold": {
+        "hazelnut": -0.00519,
+        "zipper": -0.284849
+      },
+      "per_category": {
+        "hazelnut": {
+          "auroc": 0.6166666666666667,
+          "ap": 0.3898016620797336,
+          "f1": 0.47058823529411764,
+          "precision": 0.3333333333333333,
+          "recall": 0.8,
+          "accuracy": 0.509090909090909,
+          "threshold": -0.005189519342324256,
+          "n": 55,
+          "n_pos": 15,
+          "confusion": {
+            "tn": 16,
+            "fp": 24,
+            "fn": 3,
+            "tp": 12
+          }
+        },
+        "zipper": {
+          "auroc": 0.6166666666666667,
+          "ap": 0.4316422847172275,
+          "f1": 0.45714285714285713,
+          "precision": 0.4,
+          "recall": 0.5333333333333333,
+          "accuracy": 0.5957446808510638,
+          "threshold": -0.2848489247643098,
+          "n": 47,
+          "n_pos": 15,
+          "confusion": {
+            "tn": 20,
+            "fp": 12,
+            "fn": 7,
+            "tp": 8
+          }
+        }
+      },
+      "macro": {
+        "auroc": 0.6166666666666667,
+        "ap": 0.41072197339848054,
+        "f1": 0.4638655462184874,
+        "precision": 0.3666666666666667,
+        "recall": 0.6666666666666667,
+        "accuracy": 0.5524177949709864
+      },
+      "pooled": {
+        "f1": 0.46511627906976744,
+        "precision": 0.35714285714285715,
+        "recall": 0.6666666666666666,
+        "accuracy": 0.5490196078431373,
+        "confusion": {
+          "tn": 36,
+          "fp": 36,
+          "fn": 10,
+          "tp": 20
+        }
+      }
+    },
+    "1": {
+      "threshold": {
+        "hazelnut": 0.013165,
+        "zipper": -0.017738
+      },
+      "per_category": {
+        "hazelnut": {
+          "auroc": 0.6666666666666667,
+          "ap": 0.4266581799426627,
+          "f1": 0.3333333333333333,
+          "precision": 0.2857142857142857,
+          "recall": 0.4,
+          "accuracy": 0.5636363636363636,
+          "threshold": 0.013164973966790727,
+          "n": 55,
+          "n_pos": 15,
+          "confusion": {
+            "tn": 25,
+            "fp": 15,
+            "fn": 9,
+            "tp": 6
+          }
+        },
+        "zipper": {
+          "auroc": 0.7291666666666666,
+          "ap": 0.5555067439129224,
+          "f1": 0.6,
+          "precision": 0.48,
+          "recall": 0.8,
+          "accuracy": 0.6595744680851063,
+          "threshold": -0.017737756838029806,
+          "n": 47,
+          "n_pos": 15,
+          "confusion": {
+            "tn": 19,
+            "fp": 13,
+            "fn": 3,
+            "tp": 12
+          }
+        }
+      },
+      "macro": {
+        "auroc": 0.6979166666666667,
+        "ap": 0.4910824619277926,
+        "f1": 0.4666666666666667,
+        "precision": 0.38285714285714284,
+        "recall": 0.6000000000000001,
+        "accuracy": 0.6116054158607349
+      },
+      "pooled": {
+        "f1": 0.47368421052631576,
+        "precision": 0.391304347826087,
+        "recall": 0.6,
+        "accuracy": 0.6078431372549019,
+        "confusion": {
+          "tn": 44,
+          "fp": 28,
+          "fn": 12,
+          "tp": 18
+        }
+      }
+    },
+    "2": {
+      "threshold": {
+        "hazelnut": -0.582076,
+        "zipper": 0.234034
+      },
+      "per_category": {
+        "hazelnut": {
+          "auroc": 0.4716666666666666,
+          "ap": 0.28635363120796936,
+          "f1": 0.42857142857142855,
+          "precision": 0.2727272727272727,
+          "recall": 1.0,
+          "accuracy": 0.2727272727272727,
+          "threshold": -0.5820761192934061,
+          "n": 55,
+          "n_pos": 15,
+          "confusion": {
+            "tn": 0,
+            "fp": 40,
+            "fn": 0,
+            "tp": 15
+          }
+        },
+        "zipper": {
+          "auroc": 0.6791666666666667,
+          "ap": 0.48029799603312184,
+          "f1": 0.2857142857142857,
+          "precision": 0.5,
+          "recall": 0.2,
+          "accuracy": 0.6808510638297872,
+          "threshold": 0.23403358283725062,
+          "n": 47,
+          "n_pos": 15,
+          "confusion": {
+            "tn": 29,
+            "fp": 3,
+            "fn": 12,
+            "tp": 3
+          }
+        }
+      },
+      "macro": {
+        "auroc": 0.5754166666666667,
+        "ap": 0.38332581362054563,
+        "f1": 0.3571428571428571,
+        "precision": 0.38636363636363635,
+        "recall": 0.6,
+        "accuracy": 0.47678916827852996
+      },
+      "pooled": {
+        "f1": 0.3956043956043956,
+        "precision": 0.29508196721311475,
+        "recall": 0.6,
+        "accuracy": 0.46078431372549017,
+        "confusion": {
+          "tn": 29,
+          "fp": 43,
+          "fn": 12,
+          "tp": 18
+        }
+      }
+    }
+  },
+  "ci95_test_posthoc": {
+    "n_boot": 1000,
+    "method": "stratified bootstrap within category (pos/neg counts fixed), percentile 95% CI",
+    "note": "post-hoc analysis on the frozen test predictions; not used for any tuning",
+    "per_category": {
+      "hazelnut": {
+        "auroc": [
+          0.4517,
+          0.7718
+        ],
+        "ap": [
+          0.2798,
+          0.6373
+        ],
+        "f1": [
+          0.3555,
+          0.5769
+        ]
+      },
+      "zipper": {
+        "auroc": [
+          0.4375,
+          0.7875
+        ],
+        "ap": [
+          0.3273,
+          0.6676
+        ],
+        "f1": [
+          0.263,
+          0.6286
+        ]
+      }
+    },
+    "macro": {
+      "auroc": [
+        0.4906,
+        0.7282
+      ],
+      "ap": [
+        0.338,
+        0.5899
+      ],
+      "f1": [
+        0.3542,
+        0.554
+      ]
+    }
+  },
+  "chosen_per_seed": {
+    "0": {
+      "hazelnut": {
+        "model": "ocsvm",
+        "params": {
+          "nu": 0.01,
+          "gamma": "scale"
+        },
+        "preprocess": [
+          "standardize"
+        ],
+        "n_fit": 160,
+        "fit_dim": 40,
+        "resolved": {
+          "nu": 0.01,
+          "gamma": "scale",
+          "kernel": "rbf"
+        },
+        "chosen_params": {
+          "nu": 0.01,
+          "gamma": "scale"
+        }
+      },
+      "zipper": {
+        "model": "ocsvm",
+        "params": {
+          "nu": 0.1,
+          "gamma": 0.001
+        },
+        "preprocess": [
+          "standardize"
+        ],
+        "n_fit": 160,
+        "fit_dim": 40,
+        "resolved": {
+          "nu": 0.1,
+          "gamma": 0.001,
+          "kernel": "rbf"
+        },
+        "chosen_params": {
+          "nu": 0.1,
+          "gamma": 0.001
+        }
+      }
+    },
+    "1": {
+      "hazelnut": {
+        "model": "ocsvm",
+        "params": {
+          "nu": 0.01,
+          "gamma": "scale"
+        },
+        "preprocess": [
+          "standardize"
+        ],
+        "n_fit": 160,
+        "fit_dim": 40,
+        "resolved": {
+          "nu": 0.01,
+          "gamma": "scale",
+          "kernel": "rbf"
+        },
+        "chosen_params": {
+          "nu": 0.01,
+          "gamma": "scale"
+        }
+      },
+      "zipper": {
+        "model": "ocsvm",
+        "params": {
+          "nu": 0.01,
+          "gamma": "scale"
+        },
+        "preprocess": [
+          "standardize"
+        ],
+        "n_fit": 160,
+        "fit_dim": 40,
+        "resolved": {
+          "nu": 0.01,
+          "gamma": "scale",
+          "kernel": "rbf"
+        },
+        "chosen_params": {
+          "nu": 0.01,
+          "gamma": "scale"
+        }
+      }
+    },
+    "2": {
+      "hazelnut": {
+        "model": "ocsvm",
+        "params": {
+          "nu": 0.1,
+          "gamma": 0.001
+        },
+        "preprocess": [
+          "standardize"
+        ],
+        "n_fit": 160,
+        "fit_dim": 40,
+        "resolved": {
+          "nu": 0.1,
+          "gamma": 0.001,
+          "kernel": "rbf"
+        },
+        "chosen_params": {
+          "nu": 0.1,
+          "gamma": 0.001
+        }
+      },
+      "zipper": {
+        "model": "ocsvm",
+        "params": {
+          "nu": 0.1,
+          "gamma": 0.01
+        },
+        "preprocess": [
+          "standardize"
+        ],
+        "n_fit": 160,
+        "fit_dim": 40,
+        "resolved": {
+          "nu": 0.1,
+          "gamma": 0.01,
+          "kernel": "rbf"
+        },
+        "chosen_params": {
+          "nu": 0.1,
+          "gamma": 0.01
+        }
+      }
+    }
+  },
+  "runtime_sec": 6.84,
+  "timing_sec": {
+    "feature_and_fit": 3.52,
+    "total": 6.84
+  },
+  "notes": ""
+}

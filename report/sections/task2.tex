@@ -1,0 +1,438 @@
+% 任务二：图像异常检测（初稿，按 2.0–2.3 评分点组织）
+% 由整合人在 report/course-report.tex 中用 \input{sections/task2} 引入。
+% 数字来源：tasks/task2-image-anomaly/results/<exp_id>/metrics.json（git_commit 456420538cd6d967dd8012c47153c93a31b051c9）。
+
+\section{任务二：图像异常检测}
+\label{sec:task2}
+\begingroup
+\sloppy
+
+\subsection{问题描述与定义}
+\label{sec:task2-problem}
+
+\textbf{任务与数据。} 给定两个工业品类 hazelnut（榛子）与 zipper（拉链）的静态图像，要求判定每张图像是正常（good）还是异常（bad）。
+数据共 602 张 $1024\times1024$ 的 RGB PNG：训练集每类 250 张，其中正常 200 张、异常 50 张（类别来自 \texttt{train/good}、\texttt{train/bad} 目录名）；
+测试集 102 张，hazelnut 55 张（40 good + 15 bad）、zipper 47 张（32 good + 15 bad），异常率 30/102 $\approx$ 29.4\%。
+测试标签存放在 \texttt{image\_anomaly\_labels.json}，只在最终评估时读取一次，不参与任何特征、模型、超参、阈值或早停的选择。
+从图像看，hazelnut 的异常多为表面破损、孔洞与裂纹，缺陷面积小、与正常纹理对比弱；zipper 的异常多出现在拉链齿或边缘布料附近，
+且外观轮廓差异大。两个品类在颜色、纹理、形状上几乎没有共同之处，因此所有模型都\textbf{按类别独立建模、独立选阈值}，指标同时报告分类别与 macro 平均。
+该数据的设定与 MVTec AD\cite{bergmann2019} 工业异常检测基准一致：训练图像带 good/bad 标注，测试图像只给图像级标签，没有像素级掩码。
+
+\begin{reportdefinition}[图像级异常检测]
+设类别 $c\in\{\text{hazelnut},\text{zipper}\}$ 的训练池为 $\mathcal D_c=\mathcal D_c^{\mathrm{good}}\cup\mathcal D_c^{\mathrm{bad}}$，
+其中 $\mathcal D_c^{\mathrm{good}}=\{\vect x_i\}_{i=1}^{n_g}$、$\mathcal D_c^{\mathrm{bad}}=\{\vect x_i\}_{i=1}^{n_b}$；测试集为 $\mathcal T_c=\{\vect x_j\}_{j=1}^{m_c}$。
+图像级异常检测为每个类别学习一个异常分数函数 $s_c:\mathbb R^{H\times W\times3}\to\mathbb R$ 与判定阈值 $\tau_c\in\mathbb R$，对测试图像输出
+\begin{equation}
+  \hat y_c(\vect x)=\mathbf 1\bigl[s_c(\vect x)>\tau_c\bigr]\in\{0,1\},
+  \label{eq:task2-decision}
+\end{equation}
+其中 $0$ 表示 good、$1$ 表示 bad，$s_c(\vect x)$ 越大表示越异常。按可用的训练标签，$s_c$ 有两种学习范式：
+\textbf{单类（无监督）}只用 $\mathcal D_c^{\mathrm{good}}$ 拟合正常分布，$\tau_c$ 取该分布的尾部分位数或验证集分位数；
+\textbf{有监督二分类}同时使用 $\mathcal D_c^{\mathrm{good}}$ 与 $\mathcal D_c^{\mathrm{bad}}$，$s_c(\vect x)$ 为判为 bad 的概率或判别分数。
+本任务两类的训练集各含 50 张异常图像，具备做有监督二分类的条件；但工业场景中异常样本往往稀缺，单类范式只需正常样本、部署成本更低，
+因此本报告把两种范式都完整实现并对比，而不是只选其中一种。
+\end{reportdefinition}
+
+\textbf{评价指标。} 记测试集上 $TP,FP,TN,FN$ 分别为真阳性、假阳性、真阴性、假阴性。阈值无关指标采用 ROC 曲线下面积 AUROC 与平均精度 AP（Average Precision，即 PR 曲线下的阶梯面积）\cite{bergmann2019}：
+\begin{equation}
+  \mathrm{AUROC}=\Pr\bigl[s(\vect x^{+})>s(\vect x^{-})\bigr],\qquad
+  \mathrm{AP}=\sum_{k}\bigl(R_k-R_{k-1}\bigr)P_k,
+  \label{eq:task2-ranking}
+\end{equation}
+其中 $\vect x^{+}\sim\mathcal D^{\mathrm{bad}}$、$\vect x^{-}\sim\mathcal D^{\mathrm{good}}$ 独立抽取，$(P_k,R_k)$ 为按分数从高到低取前 $k$ 个判为 bad 时的精确率与召回率。
+AUROC 与 AP 都不依赖阈值，后者在正类只有 29.4\% 的不平衡测试集上对假阳性更敏感。阈值相关指标为
+\begin{equation}
+  \mathrm{Precision}=\frac{TP}{TP+FP},\quad
+  \mathrm{Recall}=\frac{TP}{TP+FN},\quad
+  F_1=\frac{2\,TP}{2\,TP+FP+FN},\quad
+  \mathrm{Acc}=\frac{TP+TN}{TP+TN+FP+FN}.
+  \label{eq:task2-threshold-metrics}
+\end{equation}
+每个指标先对 hazelnut、zipper 两类分别计算，再取两类算术平均作为 macro 值（$F_1$ 的 macro 平均是两类 $F_1$ 的算术平均，而不是合并样本后的 $F_1$）。
+测试集只有 102 张，随机方法的每一项指标都随训练/验证划分变化：每类 250 张训练图像按 good/bad 分层抽 20\% 作验证集，重复 3 个种子（0,1,2），报告测试集 mean$\pm$std；
+另外对代表配置的冻结测试预测做 1000 次类内分层 bootstrap，给出 95\% 置信区间作为 post-hoc 参考，不用于任何调参。
+
+\subsection{图像特征表示}
+\label{sec:task2-feature}
+
+\textbf{预处理。} 全部图像以 RGB 读入（丢弃可能存在的 alpha 通道），双三次插值缩放到 $224\times224$ 后缓存在内存映射数组中（602 张，float 输入前保持 uint8）。
+经典特征直接在该 $224\times224$ 图像上提取；深度特征按各模型在 timm 中登记的均值/方差逐通道标准化，取模型池化后的全局特征（维度见下表），权重全部冻结、不做任何任务相关微调；
+E3 的 patch 特征取 DINOv2 ViT-B/14 最后一层的 256 个 patch token（$16\times16$ 个 $14\times14$ 像素块，每块 768 维，以 float16 缓存）。
+样本量小时不额外引入与类别相关的先验：不使用分辨率、文件名或文件路径信息，也不使用颜色抖动、裁剪等改变缺陷外观的增强（翻转类增强只在 E3/E4 单独检验）。
+
+\textbf{E0 经典手工特征。} 与任务一保持同一套特征定义，便于两章对照：
+\begin{itemize}
+  \item 颜色直方图 colorhist（288 维）：RGB、HSV、Lab 三个颜色空间各通道 32 箱的归一化直方图拼接；
+  \item HOG（1296 维）：9 个梯度方向、$32\times32$ 像素单元、$2\times2$ 块的 L2-Hys 归一化梯度方向直方图\cite{dalal2005}；
+  \item LBP（40 维）：均匀局部二值模式（$P=8,R=1$）在 $2\times2$ 空间网格上的直方图\cite{ojala2002}；
+  \item GLCM（18 维）：32 级灰度共生矩阵，距离 $\{1,2,4\}$、四个方向取平均，取对比度、相异性、同质性、能量、相关性、角二阶矩 6 个属性\cite{haralick1973}；
+  \item Gabor（48 维）：3 个波长（4、8、16）$\times$ 8 个方向滤波\cite{daugman1985}，取幅值响应的均值与标准差；
+  \item 边缘密度 edge（3 维）：Canny 边缘像素占比与 Sobel 梯度幅值的均值、标准差。
+\end{itemize}
+六块顺序拼接得到 1693 维 classical 特征（$288+1296+40+18+48+3=1693$）。这些特征描述的是整幅图像的全局统计：对 zipper 这类面积大、结构变化明显的外观缺陷尚可，对 hazelnut 表面占几个像素的小孔洞与裂纹则容易被整幅图的背景统计淹没。
+
+\textbf{E1 预训练深度特征。} 通过 timm 从 Hugging Face Hub 加载 6 个冻结骨干（输入 $224\times224$），覆盖 ImageNet 有监督卷积网络、ImageNet 有监督 ViT、对比学习 CLIP 与自监督 DINOv2 四类预训练方式：
+
+\begin{table}[tbp]
+  \caption{E1 预训练深度特征（全部冻结、只用全局池化特征；耗时为 602 张图像在本机 CPU 上一次性提取的时间）。}
+  \label{tab:task2-backbones}
+  \centering
+  \setlength{\tabcolsep}{3pt}
+  \begin{tabular}{llccc}
+    \toprule
+    骨干 & timm 权重名 & 预训练 & 维数 & 耗时/s\\
+    \midrule
+    ResNet-50 & \texttt{resnet50.a1\_in1k} & IN1k 有监督 & 2048 & 15.1\\
+    ConvNeXt-Tiny & \texttt{convnext\_tiny.in12k\_ft\_in1k} & IN12k$\to$1k & 768 & 17.2\\
+    ViT-B/16 & \texttt{vit\_base\_patch16\_224.augreg\_in21k\_ft\_in1k} & IN21k$\to$1k & 768 & 48.8\\
+    CLIP ViT-B/16 & \texttt{vit\_base\_patch16\_clip\_224.openai} & 图文对比 & 768 & 46.5\\
+    DINOv2 ViT-S/14 & \texttt{vit\_small\_patch14\_dinov2.lvd142m} & LVD-142M 自监督 & 384 & 19.4\\
+    DINOv2 ViT-B/14 & \texttt{vit\_base\_patch14\_dinov2.lvd142m} & LVD-142M 自监督 & 768 & 62.3\\
+    \bottomrule
+  \end{tabular}
+\end{table}
+
+其中 ResNet-50\cite{he2016}、ConvNeXt-Tiny\cite{liu2022}、ViT-B/16\cite{dosovitskiy2021} 与 CLIP\cite{radford2021} 的预训练都直接或间接使用了人工类别标签，
+DINOv2\cite{oquab2024} 只在 LVD-142M 图像上用自监督目标训练，没有见过任何类别标注。参数量分别为 23.5M、27.8M、85.8M、85.8M、21.6M 与 85.7M。
+后文把 DINOv2 ViT-B/14 作为预注册主骨干（E1 的单类基线、E2 的主配置与 E4 的全部消融都在它上面做），ViT-S/14 是同一自监督家族里更小的变体，用来检验“更小的模型是否已经够用”。
+
+\textbf{E3 patch 特征。} DINOv2 ViT-B/14 在 $224\times224$ 输入下把图像切成 $16\times16$ 个 $14\times14$ 像素的 patch，最后一层输出 256 个 768 维 token，保留空间位置。
+全局特征把 256 个 patch 池化成一个向量，局部小缺陷的响应会被平均掉；patch token 保留每个位置的局部描述，可以直接做逐位置的正态建模（PaDiM\cite{defard2021}）或最近邻记忆库匹配（PatchCore\cite{roth2022}），
+是把“小面积缺陷”问题从全局统计拉回局部位置的关键表示。
+
+\textbf{特征与数据的匹配性。} 这个任务与任务一的根本差别在于信息尺度：任务一的类别差异是整幅图级的（颜色、纹理、形状），全局特征足够；
+本任务的异常是图内局部的小块破损或齿边缺口，且正常图像背景复杂（hazelnut 的壳面纹理、zipper 的布料纹理），
+全局手工特征把缺陷信号与正常背景混在一起，单类分类器很难只凭正常样本把正常分布的外延收得很紧。
+自监督 DINOv2 特征在语义与部件层面有很强的局部一致性，同一位置的正常 patch 在特征空间中聚得很紧，缺陷位置偏离正常流形，因而 768 维全局特征上的 Mahalanobis 距离与线性分类器都能获得远高于手工特征的排序质量；
+patch token 则把这种偏离定位到 $16\times16$ 网格上，代价是维数高（256 个 768 维向量的分布估计需要正则化或子采样）。
+
+\subsection{方法}
+\label{sec:task2-method}
+
+\textbf{总体流程。} 算法~\ref{alg:task2-pipeline} 给出单个配置的完整流程。每个配置是一份 YAML（特征、预处理、模型、超参网格、阈值规则、种子），
+输出到独立的 \texttt{results/<exp\_id>/}，其中 \texttt{exp\_id} 带时间戳，目录已存在时拒绝覆盖；45 个配置（E0--E4）分别运行、互不影响。
+
+\begin{algorithm}[tbp]
+  \caption{任务二异常检测流水线（按类别独立，训练/验证/测试隔离）}
+  \label{alg:task2-pipeline}
+  \begin{algorithmic}[1]
+    \Require 类别 $c$ 的训练池 $\mathcal D_c$（250 张：200 good + 50 bad），测试集 $\mathcal T_c$，种子 $s\in\{0,1,2\}$
+    \Ensure 测试指标与冻结的阈值 $\tau_c^{(s)}$
+    \State 离线提取全量特征 $\vect Z\gets\{\phi(\vect x)\}$ 并缓存（冻结权重，不使用任何标签）
+    \For{$s\in\{0,1,2\}$}
+      \State 在 $\mathcal D_c$ 内按 good/bad 分层 80/20 划分 train-part $\mathcal D_c^{\mathrm{tr}}$（160+40）与验证集 $\mathcal V_c$（40+10）
+      \State $\theta^\star\gets\arg\max_{\theta}$ val AUROC of $s_c(\cdot;\theta)$ trained on $\mathcal D_c^{\mathrm{tr}}$ \Comment{单类只用 160 good}
+      \State $\tau_c\gets\Call{ThresholdRule}{\mathcal V_c,\mathcal D_c^{\mathrm{tr,good}},\theta^\star}$ \Comment{val\_f1 / val\_youden / good\_q95 / good\_q99}
+      \State 用冻结的 $(\theta^\star,\tau_c)$ 对 $\mathcal T_c$ 打分一次，记录指标
+    \EndFor
+  \end{algorithmic}
+\end{algorithm}
+
+\textbf{单类方法（E0、E1）。} 设经过预处理（标准化或 L2 归一化，在循环内只由 train-part 拟合）的特征为 $\tilde{\vect z}\in\mathbb R^{d}$。
+单类方法只用 160 张正常图像拟合，异常分数取“偏离正常分布”的度：
+\begin{itemize}
+  \item \textbf{One-Class SVM}\cite{scholkopf2001}：RBF 核，在 $\nu\in\{0.01,0.05,0.1,0.2,0.5\}$ 与 $\gamma\in\{\text{scale},10^{-3},10^{-4}\}$ 的网格上按验证集 AUROC 选参，分数为到超平面的有符号距离的相反数。
+  \item \textbf{Isolation Forest}\cite{liu2008}：集成 200 棵树，按路径长度给出异常分数；网格检验 \texttt{max\_samples} 与子采样比例，$\nu$ 类参数按验证集选择。
+  \item \textbf{LOF}\cite{breunig2000}：$k\in\{5,10,20,35\}$ 的局部可达密度比，分数越大越异常。
+  \item \textbf{PCA 重构误差}：只在正常特征上拟合均值 $\hat{\vect\mu}$ 与前 $k$ 个主方向 $U_k$（$k\in\{8,16,32,64,128,256\}$ 中按验证集 AUROC 选），分数为
+  \begin{equation}
+    s_{\mathrm{PCA}}(\vect z)=\bigl\lVert(\vect z-\hat{\vect\mu})-U_kU_k^{\top}(\vect z-\hat{\vect\mu})\bigr\rVert_2^2 .
+    \label{eq:task2-pcarecon}
+  \end{equation}
+  \item \textbf{Mahalanobis 距离}\cite{mahalanobis1936}：用正常特征估计均值与协方差，协方差用 Ledoit--Wolf 收缩\cite{ledoit2004}做良态估计（$d=768$ 与样本数 160 同量级，样本协方差不可逆）：
+  \begin{equation}
+    s_{\mathrm{Maha}}(\vect z)=(\vect z-\hat{\vect\mu})^{\top}\hat{\Sigma}_{\mathrm{LW}}^{-1}(\vect z-\hat{\vect\mu}),\qquad
+    \hat{\Sigma}_{\mathrm{LW}}=(1-\lambda)\hat{\Sigma}_{\mathrm{sample}}+\lambda\,\bar\sigma^2 I,
+    \label{eq:task2-mahalanobis}
+  \end{equation}
+  $\bar\sigma^2$ 为样本方差均值、$\lambda$ 由 Ledoit--Wolf 解析式给出。
+  \item \textbf{kNN 距离}：在 L2 归一化特征上，计算到最近 $k$ 个正常样本的平均余弦距离（$k\in\{1,3,5,10\}$ 按验证集选）。
+\end{itemize}
+
+\textbf{有监督分类器（E2）。} 用 train-part 的 200 张（160 good + 40 bad）训练，输入为标准化后的冻结特征：
+\begin{itemize}
+  \item \textbf{Logistic Regression}：L2 正则，$C\in\{0.01,0.1,1,10\}$、\texttt{class\_weight}$\in\{\text{None},\text{balanced}\}$ 共 8 组按验证集 AUROC 选；输出坏类概率 $s(\vect z)=\sigma(\vect w^{\top}\vect z+b)$（$\sigma(u)=1/(1+e^{-u})$）。实现用 scikit-learn\cite{pedregosa2011} 1.10，其正则参数为 $\alpha=1/C$。
+  \item \textbf{RBF-SVM}\cite{cortes1995}：$C\in\{0.1,1,10\}$、$\gamma\in\{\text{scale},10^{-3},10^{-4}\}$ 网格，分数为到分类超平面的有符号距离。
+  \item \textbf{随机森林 RF}\cite{breiman2001}：300 棵树，最大深度 $\{$\texttt{None},8$\}$ 网格，分数为坏类投票比例。
+  \item \textbf{直方图梯度提升 HistGB}\cite{friedman2001}：150 轮、学习率 $\{0.05,0.1\}$、最大深度 $\{3,5\}$ 网格，分数为坏类概率。
+  \item \textbf{MLP}：单隐层 128 个 ReLU 单元，L2 权重衰减 $\{10^{-4},10^{-2}\}$ 网格，分数为坏类概率。
+\end{itemize}
+所有分类器在同一个特征上换用（classical 1693 维与 6 个深度骨干），以区分“特征带来的提升”与“分类器带来的提升”。
+
+\textbf{微调 CNN 与 patch 方法（E3）。} 这一类方法不再把特征提取器完全冻结，或显式建模局部位置：
+\begin{itemize}
+  \item \textbf{ResNet-18 微调}：ImageNet-1k 预训练\cite{he2016}，替换为单 logit 的坏类头，二元交叉熵（BCE-with-logits），AdamW（学习率 $10^{-3}$，权重衰减 $10^{-4}$），余弦退火，批大小 16，最多 12 轮，按验证集 AUROC 早停（耐心 3 轮），保存验证 AUROC 最高的权重后才对测试集打分；
+  训练时随机水平翻转、垂直翻转与 $90^\circ$ 旋转。分两种设定：按类分别训练（per-category，每类 200 张训练图）与两类联合训练（joint，400 张，阈值仍按类别在各自验证集上定）。
+  \item \textbf{PaDiM}\cite{defard2021}：对每类用 train-part 正常图像的 patch token 拟合逐位置高斯。按种子随机选 $d_{\mathrm{sel}}\in\{64,128\}$ 维，标准化后对 256 个位置各估计均值 $\hat{\vect\mu}_p\in\mathbb R^{d_{\mathrm{sel}}}$ 与协方差 $\hat{\Sigma}_p$（加 $\rho I$ 正则，$\rho\in\{0.01,0.05\}$），
+  逐位置平方马氏距离 $d_p(\vect x)=(\vect z_p-\hat{\vect\mu}_p)^{\top}\hat{\Sigma}_p^{-1}(\vect z_p-\hat{\vect\mu}_p)$ 再聚合为图像分数：
+  \begin{equation}
+    s_{\mathrm{PaDiM}}(\vect x)=\operatorname*{agg}_{p=1,\dots,256} d_p(\vect x),\qquad \operatorname{agg}\in\{\max,\ \text{top-5 均值}\}.
+    \label{eq:task2-padim}
+  \end{equation}
+  \item \textbf{PatchCore-lite}\cite{roth2022}：用 train-part 正常图像的 $160\times256$ 个 patch 建立记忆库。按种子随机选 128 维并 L2 归一化，随机抽 8192 个 patch 组成记忆库 $\mathcal B$；
+  查询图像每个 patch 的异常分数为到 $\mathcal B$ 中最近邻的余弦距离 $d_p=1-\max_{b\in\mathcal B}\langle\bar{\vect z}_p,\bar{\vect b}\rangle$，图像分数取 256 个位置的最大值。
+  与原始 PatchCore 相比，这里用随机子采样代替贪心 coreset、去掉了邻域重加权，因此称为 lite 版本；它的好处是 patch 距离图可以直接叠加在原图上做定性热力图（图~\ref{fig:task2-heatmap}）。
+\end{itemize}
+
+\textbf{主方案与设计取舍。} 最终推荐 \textbf{DINOv2 ViT-S/14（384 维，冻结）+ StandardScaler + Logistic Regression}（配置 \texttt{e2\_dinov2\_vits14\_logreg}）。
+理由有三点：（i）DINOv2 的自监督预训练不依赖类别标签，学到的局部纹理与部件表示对工业表面缺陷的偏移更敏感，E1/E2 中同家族的 ViT-S/14、ViT-B/14 都处于第一梯队；
+（ii）在验证集上 ViT-S/14 + LogReg 的 macro $F_1$ 为 0.9912、AUROC 0.9983，高于预注册骨干 ViT-B/14 + LogReg 的 0.9762 / 0.9988，而参数量只有其四分之一（21.6M 对 85.7M）、特征维数减半（384 对 768）、CPU 提取耗时 19.4 s 对 62.3 s；
+（iii）冻结特征 + 线性分类器不需要反向传播，3 seeds $\times$ 2 类重复实验只需 3.9 s，而微调 ResNet-18 联合模型需要 495 s（CPU），在只有几百张训练图的任务上性价比更高。
+需要说明的是，验证集每类只有 50 张（10 个 bad），val 上 0.99 以上的差异通常只对应一两张图，无法在测试前严格区分 ViT-S/14 与 ViT-B/14 这两个同家族配置；E2 骨干对比里 CLIP ViT-B/16 + LogReg 的 val AUROC 甚至达到 1.0000 而测试只有 0.9536。
+因此主方案的选定是“DINOv2 自监督先验 + 验证集 $F_1$ + 模型规模”三者共同决定的，测试集数字只作报告，不回流到任何选择。
+
+\textbf{复杂度。} 记输入维数 $d$、训练样本 $n$、类别数 $C=2$。冻结特征的提取是每个配置一次性开销（CPU 上 0.8--62.6 s）；此后
+LogReg 每轮迭代 $O(nd)$（L-BFGS 通常几十轮）、预测 $O(d)$；Mahalanobis 需 $O(nd^2+d^3)$ 估计与求逆一次（$d=768$ 时可接受，$d=2048$ 的 ResNet-50 也可在秒级完成）；
+PaDiM 需对 256 个位置各求逆一个 $d_{\mathrm{sel}}\times d_{\mathrm{sel}}$ 矩阵（$d_{\mathrm{sel}}\le128$），并存储 $256\times d_{\mathrm{sel}}$ 的均值与协方差；微调 ResNet-18 的代价最高（前向/反向 3 seeds 共 344--495 s）。全量 45 个配置在特征缓存后共 33.7 min（CPU）。
+
+\subsection{实验结果分析}
+\label{sec:task2-result}
+
+\textbf{实验设置。} 环境为 Windows 11、Python 3.13.16、numpy 2.5.5、scikit-learn 1.10.0、PyTorch 2.16.0（CPU）、timm 1.0.32，无 GPU。
+共 45 个配置（E0 单类经典 9 个、E1 单类深度 9 个、E2 有监督 11 个、E3 微调与 patch 4 个、E4 消融 12 个），每个配置在独立目录 \texttt{results/<exp\_id>/} 下保存 \texttt{config.json}、\texttt{metrics.json}、\texttt{run.log}、\texttt{predictions.csv}（代表 seed 0 的 102 条测试预测）。
+全部 45 个 \texttt{metrics.json} 的 \texttt{git\_commit} 字段为 \texttt{4564205}（干净提交上一次跑完）；特征已缓存时全量运行 33.7 min。
+下表及正文中的 test 指标均为 3 seeds 的 macro 均值（± 为跨种子标准差，$F_1$/P/R/Acc 若未标 ± 为 3 seeds 均值）；逐行完整数字见 \texttt{figures/summary\_table.md}。
+由于不同配置的 exp\_id 都带时间戳前缀（如主方案为 \texttt{20261222-1634\_e2\_dinov2\_vits14\_logreg}），表内以配置名标识，时间戳前缀与完整 exp\_id 的一一对应关系见该汇总表。
+
+\begin{table*}[tbp]
+  \caption{E0（经典特征单类）与 E1（预训练深度特征单类）对比（3 seeds，测试集 macro：AUROC/AP/$F_1$ 为 mean$\pm$std；$F_1$ h / $F_1$ z 为两类各自 3 seeds 均值）。E0 特征均为标准化后的 1693 维 classical 拼接特征（单块特征除外），E1 单类方法中的 Mahalanobis 使用 Ledoit--Wolf 收缩，kNN 为 L2 特征上 $k=5$。完整 exp\_id 见 \texttt{summary\_table.md}。}
+  \label{tab:task2-e0e1}
+  \centering
+  \setlength{\tabcolsep}{4pt}
+  \begin{tabular}{llccccc}
+    \toprule
+    特征 & 模型 & val AUROC & AUROC & AP & $F_1$ & $F_1$ h / z\\
+    \midrule
+    \multicolumn{7}{l}{\textit{E0：经典手工特征 + 单类（只用 160 张 good）}}\\
+    classical 1693d & OCSVM-RBF & 0.8994 & 0.8362$\pm$0.0314 & 0.7331$\pm$0.0244 & 0.7261$\pm$0.0131 & 0.5654 / 0.8869\\
+    classical 1693d & PCA 重构 & 0.9113 & 0.8578$\pm$0.0067 & 0.7715$\pm$0.0062 & 0.7070$\pm$0.0467 & 0.5454 / 0.8687\\
+    classical 1693d & LOF & 0.9058 & 0.8099$\pm$0.0083 & 0.7424$\pm$0.0031 & 0.6637$\pm$0.0293 & 0.5197 / 0.8077\\
+    classical 1693d & IForest & 0.8087 & 0.7751$\pm$0.0045 & 0.6772$\pm$0.0215 & 0.5443$\pm$0.0357 & 0.4240 / 0.6646\\
+    HOG 1296d & OCSVM-RBF & 0.8967 & 0.8579$\pm$0.0110 & 0.6819$\pm$0.0166 & 0.6276$\pm$0.1094 & 0.4020 / 0.8532\\
+    Gabor 48d & OCSVM-RBF & 0.8750 & 0.8224$\pm$0.0039 & 0.7657$\pm$0.0057 & 0.6268$\pm$0.0281 & 0.5754 / 0.6781\\
+    GLCM 18d & OCSVM-RBF & 0.7017 & 0.6344$\pm$0.0167 & 0.5735$\pm$0.0119 & 0.5040$\pm$0.0783 & 0.4474 / 0.5606\\
+    LBP 40d & OCSVM-RBF & 0.5908 & 0.6300$\pm$0.0509 & 0.4284$\pm$0.0457 & 0.4292$\pm$0.0510 & 0.4108 / 0.4476\\
+    colorhist 288d & OCSVM-RBF & 0.6590 & 0.6267$\pm$0.0401 & 0.5414$\pm$0.0163 & 0.3411$\pm$0.0956 & 0.3887 / 0.2935\\
+    \midrule
+    \multicolumn{7}{l}{\textit{E1：冻结预训练深度特征 + 单类（主特征 DINOv2 ViT-B/14）}}\\
+    DINOv2 ViT-B/14 & Mahalanobis(LW) & 0.9600 & 0.9578$\pm$0.0023 & 0.9432$\pm$0.0050 & 0.8402$\pm$0.0192 & 0.7873 / 0.8931\\
+    DINOv2 ViT-B/14 & kNN($k=5$) & 0.8992 & 0.9326$\pm$0.0020 & 0.9042$\pm$0.0013 & 0.7996$\pm$0.0119 & 0.6922 / 0.9071\\
+    DINOv2 ViT-B/14 & PCA 重构 & 0.9646 & 0.9592$\pm$0.0037 & 0.9455$\pm$0.0048 & 0.8516$\pm$0.0023 & 0.7837 / 0.9195\\
+    DINOv2 ViT-B/14 & IForest & 0.8800 & 0.9004$\pm$0.0078 & 0.8533$\pm$0.0150 & 0.7416$\pm$0.0420 & 0.6332 / 0.8500\\
+    DINOv2 ViT-S/14 & Mahalanobis(LW) & 0.9675 & 0.9705$\pm$0.0003 & 0.9674$\pm$0.0012 & 0.8865$\pm$0.0369 & 0.9063 / 0.8667\\
+    ViT-B/16 & Mahalanobis(LW) & 0.9492 & 0.9837$\pm$0.0013 & 0.9612$\pm$0.0045 & 0.8092$\pm$0.0462 & 0.8750 / 0.7433\\
+    ConvNeXt-Tiny & Mahalanobis(LW) & 0.9767 & 0.9673$\pm$0.0014 & 0.9398$\pm$0.0021 & 0.8253$\pm$0.0082 & 0.8672 / 0.7833\\
+    CLIP ViT-B/16 & Mahalanobis(LW) & 0.9738 & 0.9295$\pm$0.0048 & 0.8588$\pm$0.0065 & 0.7159$\pm$0.0139 & 0.7306 / 0.7013\\
+    ResNet-50 & Mahalanobis(LW) & 0.8721 & 0.8386$\pm$0.0304 & 0.7110$\pm$0.0408 & 0.5423$\pm$0.0798 & 0.6299 / 0.4548\\
+    \bottomrule
+  \end{tabular}
+\end{table*}
+
+\begin{table*}[tbp]
+  \caption{E2（冻结预训练特征 + 有监督分类器）与 E3（微调 ResNet-18 / patch 方法）对比（3 seeds，测试集 macro，含义同表~\ref{tab:task2-e0e1}）。E2 的 LogReg 使用 StandardScaler（classical 为 1693 维），SVM/MLP/RF/HistGB 只在 DINOv2 ViT-B/14 上比较；加粗为主方案，$\dagger$ 为预注册主配置。}
+  \label{tab:task2-e2e3}
+  \centering
+  \setlength{\tabcolsep}{4pt}
+  \begin{tabular}{llccccc}
+    \toprule
+    特征 & 模型 & val AUROC & AUROC & AP & $F_1$ & $F_1$ h / z\\
+    \midrule
+    \multicolumn{7}{l}{\textit{E2：冻结预训练特征 + 有监督二分类（train-part 160 good + 40 bad）}}\\
+    DINOv2 ViT-B/14 & LogReg$^\dagger$ & 0.9988 & 0.9994$\pm$0.0004 & 0.9986$\pm$0.0010 & 0.9176$\pm$0.0544 & 0.9663 / 0.8689\\
+    DINOv2 ViT-B/14 & RBF-SVC & 0.9975 & 0.9997$\pm$0.0004 & 0.9993$\pm$0.0010 & 0.9234$\pm$0.0528 & 0.9459 / 0.9010\\
+    DINOv2 ViT-B/14 & HistGB & 0.9883 & 0.9831$\pm$0.0036 & 0.9673$\pm$0.0021 & 0.9053$\pm$0.0112 & 0.8668 / 0.9439\\
+    DINOv2 ViT-B/14 & RF & 0.9892 & 0.9906$\pm$0.0108 & 0.9830$\pm$0.0173 & 0.9404$\pm$0.0435 & 0.9132 / 0.9677\\
+    DINOv2 ViT-B/14 & MLP(128) & 0.9996 & 0.9986$\pm$0.0010 & 0.9968$\pm$0.0023 & 0.9433$\pm$0.0434 & 0.9647 / 0.9218\\
+    ResNet-50 & LogReg & 0.9371 & 0.9654$\pm$0.0072 & 0.9473$\pm$0.0092 & 0.8394$\pm$0.0117 & 0.8483 / 0.8304\\
+    ConvNeXt-Tiny & LogReg & 0.9988 & 0.9860$\pm$0.0032 & 0.9767$\pm$0.0040 & 0.9053$\pm$0.0181 & 0.9655 / 0.8450\\
+    ViT-B/16 & LogReg & 0.9946 & 0.9915$\pm$0.0047 & 0.9862$\pm$0.0062 & 0.8633$\pm$0.0639 & 0.8663 / 0.8604\\
+    CLIP ViT-B/16 & LogReg & 1.0000 & 0.9536$\pm$0.0020 & 0.9349$\pm$0.0054 & 0.8216$\pm$0.1019 & 0.8104 / 0.8328\\
+    classical 1693d & LogReg & 0.9871 & 0.8897$\pm$0.0215 & 0.8372$\pm$0.0216 & 0.7297$\pm$0.0262 & 0.5063 / 0.9532\\
+    \textbf{DINOv2 ViT-S/14} & \textbf{LogReg（主方案）} & 0.9983 & \textbf{1.0000$\pm$0.0000} & \textbf{1.0000$\pm$0.0000} & \textbf{0.9712$\pm$0.0082} & \textbf{0.9654 / 0.9770}\\
+    \midrule
+    \multicolumn{7}{l}{\textit{E3：微调 ResNet-18 与 patch 级单类方法（DINOv2 ViT-B/14 patch token，$16\times16$）}}\\
+    ResNet-18（原图） & 微调 per-category & 0.9904 & 0.9847$\pm$0.0216 & 0.9836$\pm$0.0232 & 0.9164$\pm$0.0621 & 0.9792 / 0.8536\\
+    ResNet-18（原图） & 微调 joint & 0.9992 & 0.9958$\pm$0.0029 & 0.9930$\pm$0.0051 & 0.9299$\pm$0.0416 & 0.9885 / 0.8713\\
+    DINOv2 patch & PaDiM & 0.9900 & 0.9713$\pm$0.0058 & 0.9410$\pm$0.0149 & 0.8548$\pm$0.0142 & 0.7450 / 0.9647\\
+    DINOv2 patch & PatchCore-lite & 0.9858 & 0.9875$\pm$0.0092 & 0.9734$\pm$0.0211 & 0.9028$\pm$0.0315 & 0.9192 / 0.8865\\
+    \bottomrule
+  \end{tabular}
+\end{table*}
+
+\begin{figure*}[tbp]
+  \centering
+  \includegraphics[width=\textwidth]{figures/task2/fig_method_comparison.pdf}
+  \caption{E0--E3 代表性方法的测试集 macro AUROC（左）与 macro AP（右），颜色区分实验组：灰 E0 经典特征单类、蓝 E1 深度特征单类、橙 E2 有监督、绿 E3 微调/patch。数值同表~\ref{tab:task2-e0e1} 与表~\ref{tab:task2-e2e3}。\\Representative methods across E0--E3 on macro AUROC and AP.}
+  \Description{横向条形图：从 E0 经典特征的约 0.78 到 E2/E3 的 0.98 以上，18 种方法在两面板上的排序。}
+  \label{fig:task2-methods}
+\end{figure*}
+
+\textbf{(1) E0 经典特征单类：整体偏弱，类别差异大。} 表~\ref{tab:task2-e0e1} 上半部分是 9 个 E0 配置。
+在 1693 维 classical 拼接特征上，PCA 重构（AUROC 0.8578$\pm$0.0067、AP 0.7715、$F_1$ 0.7070）、OCSVM（0.8362、$F_1$ 0.7261）、LOF（0.8099）、IForest（0.7751）依次下降；
+单块特征只有 HOG（0.8579）与 Gabor（0.8224）接近拼接特征，颜色直方图 0.6267、GLCM 0.6344、LBP 0.6300 几乎贴随机水平（图~\ref{fig:task2-classical}）。
+按类别拆开看，E0 的所有配置在 zipper 上明显好于 hazelnut：classical + OCSVM 两类 AUROC 为 0.7256 / 0.9469，$F_1$ 为 0.5654 / 0.8869。
+原因是 zipper 的异常常伴随齿边或布料轮廓的大范围改变，全局纹理与形状统计能捕捉到；hazelnut 的孔洞、裂纹只占整幅图很小一块，1693 维全局直方图里属于“背景的一小撮像素”，被整体统计稀释。
+另外手工特征的单类分数分布与阈值都不稳定：Gabor 的 AUROC 0.8224 不低，但 $F_1$ 只有 0.6268，说明验证集选出的阈值跨种子方差很大（std 0.0281，召回波动）。
+
+\begin{figure*}[tbp]
+  \centering
+  \includegraphics[width=0.78\textwidth]{figures/task2/fig_classical_features.pdf}
+  \caption{E0 单块经典特征与拼接特征（OCSVM-RBF，3 seeds）的测试集 macro AUROC / AP：HOG 与 Gabor 尚可，颜色、LBP、GLCM 接近随机。数值同表~\ref{tab:task2-e0e1}。\\Classical hand-crafted features with OCSVM (E0).}
+  \Description{横向条形图：6 种经典特征的 AUROC 与 AP，HOG 约 0.86 最高，colorhist、LBP、GLCM 约 0.63。}
+  \label{fig:task2-classical}
+\end{figure*}
+
+\textbf{(2) E1 深度特征单类：DINOv2 家族最佳，ResNet-50 域偏移明显。} 表~\ref{tab:task2-e0e1} 下半部分与图~\ref{fig:task2-methods} 显示，把特征换成冻结的预训练深度特征后，单类方法整体抬升了一个档次：
+预注册骨干 DINOv2 ViT-B/14 上的 PCA 重构 0.9592、Mahalanobis 0.9578、kNN（$k=5$）0.9326、IForest 0.9004，均大幅超过 E0 最好的 0.8579。
+在同一 Mahalanobis 协议下比较 6 个骨干：ViT-B/16 的 AUROC 最高（0.9837$\pm$0.0013）但 $F_1$ 只有 0.8092，短板在 zipper（$F_1$ 0.7433，召回被阈值压低）；
+DINOv2 ViT-S/14 以 384 维取得最高的 $F_1$（0.8865$\pm$0.0369）与 0.9705 的 AUROC；ConvNeXt-Tiny 0.9673、DINOv2 ViT-B/14 0.9578、CLIP 0.9295，ResNet-50 只有 0.8386（$F_1$ 0.5423）。
+ResNet-50 明显落后并非因为它在 ImageNet 上弱，而是其高层特征针对 ImageNet 的 1000 个语义类别优化，对“榛子壳上的小孔”“拉链齿缺口”这类细粒度表面异常不够敏感；
+DINOv2 的自监督目标要求同一图像的不同视图（裁剪、遮挡）具有一致表示，等价于在像素块级别学到了对局部遮挡与细微结构变化敏感的特征，恰好契合“局部缺陷 = 正常流形的局部偏离”。
+E1 的短板主要在 hazelnut：除 ViT-B/16 外，各骨干在 hazelnut 上的 AUROC 都低于 zipper（如 ViT-B/14 0.9233 对 0.9924、ViT-S/14 0.9472 对 0.9938），说明单类方法只用 160 张 good 估计的正常分布对 hazelnut 的小面积缺陷还不够紧。
+
+\textbf{(3) E2 有监督分类器：接近饱和，小验证集上的“满分”不可靠。} 表~\ref{tab:task2-e2e3} 上半部分给出 E2。同一 DINOv2 ViT-B/14 特征上，LogReg 0.9994$\pm$0.0004 / AP 0.9986 / $F_1$ 0.9176，RBF-SVC 0.9997 / 0.9234，MLP 0.9986 / $F_1$ 0.9433，RF 0.9906 / 0.9404，HistGB 0.9831 / 0.9053——全部高于该特征上的单类方法（最高 0.9592）。
+有监督范式在排序指标上已经接近天花板，剩余差异主要在阈值相关的 $F_1$（标准差 0.008--0.102，多数在 0.04--0.06），而 AUROC 的标准差普遍只有 0.0004--0.011，因为验证集每类只有 10 个 bad，阈值估计本身噪声大。
+骨干对比见图~\ref{fig:task2-backbone}：换用 LogReg 后，DINOv2 ViT-S/14 的 AUROC/AP 达到 1.0000 / 1.0000、$F_1$ 0.9712$\pm$0.0082，为全表最佳；ViT-B/16 0.9915、ConvNeXt-Tiny 0.9860、ResNet-50 0.9654、CLIP 0.9536、classical 0.8897。
+CLIP ViT-B/16 + LogReg 是一个值得单独记录的对照：它的 val AUROC 为 1.0000（验证集 3 seeds 全对），测试 AUROC 却只有 0.9536，是全部 E2 配置中 val 与 test 差距最大的一个。
+这说明 50 张/类的验证集在 0.99 以上区间几乎没有分辨力，不能仅凭 val 满分就认定某个配置更好；本文的骨干选型因此优先考虑 DINOv2 自监督家族这一先验，再结合 val $F_1$ 与模型规模，而不追 val 最高分。
+图~\ref{fig:task2-backbone} 还显示一个跨范式现象：Mahalanobis（单类）与 LogReg（有监督）在不同骨干上的优劣并不一致——ViT-B/16 单类 AUROC 最高但 $F_1$ 低，ConvNeXt-Tiny 单类 $F_1$ 也不高，而有监督 LogReg 把几乎所有骨干都推到 0.95 以上。对少样本异常而言，有监督带来的提升主要来自“知道 bad 长什么样”对决策边界的校正，而不是特征本身更强。
+
+\begin{figure*}[tbp]
+  \centering
+  \includegraphics[width=\textwidth]{figures/task2/fig_backbone_comparison.pdf}
+  \caption{6 个预训练骨干 $\times$ 两种范式（Mahalanobis 单类 vs LogReg 有监督）的测试集 macro AUROC（左）与 macro AP（右），3 seeds，误差棒为跨种子标准差。数值同表~\ref{tab:task2-e0e1} 与表~\ref{tab:task2-e2e3}。\\Backbone comparison: single-class Mahalanobis vs supervised LogReg.}
+  \Description{分组柱状图：6 个骨干在两个面板上的 AUROC 与 AP，LogReg 整体高于或接近 Mahalanobis，DINOv2 家族最高。}
+  \label{fig:task2-backbone}
+\end{figure*}
+
+\textbf{(4) E3 微调 CNN 与 patch 方法：联合微调最好，patch 方法可解释。} 表~\ref{tab:task2-e2e3} 下半部分：ResNet-18 两类联合微调 AUROC 0.9958$\pm$0.0029、AP 0.9930、$F_1$ 0.9299$\pm$0.0416，优于按类分别微调（0.9847、$F_1$ 0.9164）——
+按类微调时每类只有 200 张训练图（160 good + 40 bad），联合训练翻倍到 400 张（另 100 张作验证），对需要更新全部权重的卷积网络更友好；
+代价是 CPU 上 495 s（3 seeds $\times$ 两类全量），而主方案 LogReg 只需 3.9 s，而且 $F_1$ 仍低于主方案的 0.9712。
+patch 级单类方法：PatchCore-lite（随机 128 维、8192 个正常 patch 记忆库、逐 patch 最近邻余弦距离取最大）AUROC 0.9875$\pm$0.0092、$F_1$ 0.9028，是 E3 中除微调外最好的；
+PaDiM（验证集网格选出 $d_{\mathrm{sel}}=64$、top-5 均值聚合）0.9713$\pm$0.0058、$F_1$ 0.8548，差距主要在 hazelnut（$F_1$ 0.7450，对 zipper 0.9647），原因是逐位置独立高斯在 160 张正常图上估计 $64\times64$ 协方差仍偏松，而 PatchCore 的最近邻距离不需要假设分布形状。
+图~\ref{fig:task2-heatmap} 给出 PatchCore-lite 的定性热力图：每类 1 张 good（分数中位）+ 2 张 bad（分数最高），把每个 $16\times16$ patch 的最近邻余弦距离以 55\% 透明度叠加在原图上。
+尽管数据没有像素级标签、无法计算像素指标，热力图仍可看出高分 patch 集中在破损附近，而 good 图像的分数整体较均匀；这使 patch 方法在需要“定位缺陷”而非仅“判图”的部署场景中比全局分类器更有用。
+
+\begin{figure*}[tbp]
+  \centering
+  \includegraphics[width=\textwidth]{figures/task2/fig_patch_heatmap.pdf}
+  \caption{PatchCore-lite（DINOv2 ViT-B/14 patch token，seed 0）的定性 patch 距离热力图：自上而下每行依次为 hazelnut good 中位样本、hazelnut 2 张最高分 bad、zipper good 中位样本、zipper 2 张最高分 bad；颜色越亮表示该 $16\times16$ patch 到正常记忆库的最近邻余弦距离越大。数据无像素级标签，此图仅作定性说明。\\Qualitative patch-distance heatmaps of PatchCore-lite.}
+  \Description{六幅 224 像素图像叠加 16 乘 16 网格热力图，bad 图像上高亮 patch 集中在缺陷附近，good 图像整体较暗。}
+  \label{fig:task2-heatmap}
+\end{figure*}
+
+\begin{table*}[tbp]
+  \caption{主方案（\texttt{20261222-1634\_e2\_dinov2\_vits14\_logreg}：DINOv2 ViT-S/14 + StandardScaler + LogReg，阈值 val\_f1）与预注册骨干（\texttt{20261222-1633\_e2\_dinov2\_vitb14\_logreg}）的分类别测试结果（3 seeds，mean$\pm$std；P/R/Acc 为 3 seeds 均值）。}
+  \label{tab:task2-final}
+  \centering
+  \setlength{\tabcolsep}{5pt}
+  \begin{tabular}{llcccccc}
+    \toprule
+    配置 & 类别 & AUROC & AP & $F_1$ & P & R & Acc\\
+    \midrule
+    \textbf{ViT-S/14 + LogReg}（主方案） & hazelnut & 1.0000 & 1.0000 & 0.9654$\pm$0.0292 & 0.9792 & 0.9556 & 0.9818\\
+     & zipper & 1.0000 & 1.0000 & 0.9770$\pm$0.0163 & 1.0000 & 0.9556 & 0.9858\\
+     & \textbf{macro} & \textbf{1.0000$\pm$0.0000} & \textbf{1.0000$\pm$0.0000} & \textbf{0.9712$\pm$0.0082} & \textbf{0.9896} & \textbf{0.9556} & \textbf{0.9838}\\
+    \midrule
+    ViT-B/14 + LogReg（预注册） & hazelnut & 0.9989 & 0.9972 & 0.9663$\pm$0.0272 & 0.9778 & 0.9556 & 0.9818\\
+     & zipper & 1.0000 & 1.0000 & 0.8689$\pm$0.0900 & 0.9792 & 0.8000 & 0.9291\\
+     & macro & 0.9994$\pm$0.0004 & 0.9986$\pm$0.0010 & 0.9176$\pm$0.0544 & 0.9785 & 0.8778 & 0.9554\\
+    \bottomrule
+  \end{tabular}
+\end{table*}
+
+\textbf{(5) 最终主方案：分数分布、混淆矩阵与错分样例。} 表~\ref{tab:task2-final} 给出主方案与预注册骨干的分类别结果。
+主方案在 3 个种子上两类 AUROC/AP 全部为 1.0000（测试集上所有 bad 的分数都高于所有 good），因此 $F_1$ 的误差完全来自阈值：
+代表 seed 0 的阈值为 hazelnut 0.1890、zipper 0.6080，混淆矩阵为 hazelnut $\begin{smallmatrix}40&0\\0&15\end{smallmatrix}$、zipper $\begin{smallmatrix}32&0\\1&14\end{smallmatrix}$（图~\ref{fig:task2-confusion}），
+即 102 张测试图只错 1 张——zipper/test/021.png 真实为 bad、分数 0.342 低于阈值 0.608，被漏检（图~\ref{fig:task2-misclassified}）。
+3 个种子合计 306 次测试预测共 5 个错误：seed 0 为上述 1 个 zipper 漏检；seed 1 的 hazelnut 有 2 个漏检（$F_1$ 0.9286），zipper 全对（$F_1$ 1.0000）；seed 2 的 hazelnut 有 1 个误报（$F_1$ 0.9677）、zipper 有 1 个漏检（$F_1$ 0.9655）。
+这些错分全部是“bad 分数略低于阈值”或“good 分数略高于阈值”的边界样本（图~\ref{fig:task2-scores}），排序本身并没有错。
+对代表 seed 0 的 102 条冻结测试预测做 1000 次分层 bootstrap（类内正负样本数固定），post-hoc 95\% 置信区间为：macro $F_1$ [0.9444, 1.0000]，两类 AUROC/AP [1.0000, 1.0000]，zipper $F_1$ [0.8889, 1.0000]——区间下界离 1 仍有距离正是 102 张小测试集与仅 15 个 bad 的反映，不能把 1.0000 的 AUROC 解读为“方法完美”。
+逐种子选参方面，LogReg 的 $C$ 在 hazelnut 上 seed 0/1/2 分别选到 0.01/10/1，zipper 在 3 个种子上都选 0.01，\texttt{class\_weight} 全部选到 None；跨种子 $F_1$ 的 0.0082 标准差与阈值随 val 的抖动一致。
+主方案在验证集上（3 seeds 平均）为 AUROC 0.9983$\pm$0.0024、AP 0.9952、$F_1$ 0.9912，与测试集的表现同量级，没有出现 val 高 test 低的过拟合迹象。
+与预注册骨干 ViT-B/14 + LogReg 相比，ViT-B/14 的 AUROC 0.9994 同样很高，但 zipper 的召回只有 0.8000、$F_1$ 0.8689（std 0.0900），与验证集上 $F_1$ 0.9762 低于 0.9912 的方向一致；换 ViT-S/14 后 zipper $F_1$ 升到 0.9770，这也是主方案取 ViT-S/14 的直接观察依据（该观察来自验证集 $F_1$ 0.9912 对 0.9762）。
+
+\begin{figure*}[tbp]
+  \centering
+  \includegraphics[width=0.82\textwidth]{figures/task2/fig_confusion_matrix.pdf}
+  \caption{主方案（\texttt{20261222-1634\_e2\_dinov2\_vits14\_logreg}，代表 seed 0）两类混淆矩阵，横轴为真实标签、纵轴为预测标签，标题括注该类的验证集阈值。\\Confusion matrices of the main configuration (seed 0).}
+  \Description{两个 2 乘 2 混淆矩阵：hazelnut 为 40、0、0、15，zipper 为 32、0、1、14。}
+  \label{fig:task2-confusion}
+\end{figure*}
+
+\begin{figure*}[tbp]
+  \centering
+  \includegraphics[width=\textwidth]{figures/task2/fig_score_distribution.pdf}
+  \caption{主方案（seed 0）测试集异常分数分布：上排为 good（蓝）、下排为 bad（红），虚线为验证集 F1 阈值；两类 bad 分数整体高于 good，zipper 有 1 个 bad 落在阈值左侧（漏检）。\\Test anomaly score distribution of the main configuration.}
+  \Description{两幅散点图：hazelnut 与 zipper 的 good 分数集中在阈值左侧，bad 分数在阈值右侧，仅 zipper 一个 bad 点位于阈值左。}
+  \label{fig:task2-scores}
+\end{figure*}
+
+\begin{figure*}[tbp]
+  \centering
+  \includegraphics[width=0.62\textwidth]{figures/task2/fig_misclassified.pdf}
+  \caption{主方案（seed 0）在 102 张测试图上的唯一错分样例：zipper/test/021.png，真实标签 bad、预测 good、分数 0.342 低于阈值 0.608。\\The single misclassified test image of the main configuration (seed 0).}
+  \Description{一张拉链测试图像，标题标注真实为 bad、预测为 good、分数 0.342 低于阈值 0.608。}
+  \label{fig:task2-misclassified}
+\end{figure*}
+
+\begin{table*}[tbp]
+  \caption{E4 消融（默认骨干 DINOv2 ViT-B/14 + StandardScaler + LogReg 为基线，3 seeds，测试集 macro：AUROC/AP/$F_1$ 为 mean$\pm$std，P/R 为 3 seeds 均值）。前 11 行为有监督方案的增强、预处理、阈值与融合消融；后 4 行为单类 Mahalanobis 与微调 ResNet-18 的对照。数值同 \texttt{summary\_table.md}。}
+  \label{tab:task2-ablation}
+  \centering
+  \setlength{\tabcolsep}{4pt}
+  \begin{tabular}{lccccc}
+    \toprule
+    配置（相对基线只改一项） & AUROC & AP & $F_1$ & P & R\\
+    \midrule
+    基线：ViT-B/14 + Std + LogReg & 0.9994$\pm$0.0004 & 0.9986$\pm$0.0010 & 0.9176$\pm$0.0544 & 0.9785 & 0.8778\\
+    \quad + 训练增强（hflip / vflip 特征扩充） & 0.9992$\pm$0.0007 & 0.9980$\pm$0.0016 & 0.9220$\pm$0.0698 & 0.9693 & 0.9000\\
+    \quad + TTA（原图 / hflip / vflip 平均） & 0.9989$\pm$0.0008 & 0.9974$\pm$0.0018 & 0.8992$\pm$0.0798 & 0.9524 & 0.8778\\
+    \quad + 增强 + TTA & 0.9994$\pm$0.0008 & 0.9987$\pm$0.0018 & 0.9250$\pm$0.0568 & 1.0000 & 0.8778\\
+    \quad 不标准化（原始特征） & 0.9988$\pm$0.0008 & 0.9973$\pm$0.0019 & 0.9195$\pm$0.0539 & 0.9589 & 0.9000\\
+    \quad L2 归一化代替 StandardScaler & 0.9928$\pm$0.0022 & 0.9859$\pm$0.0043 & 0.9083$\pm$0.0579 & 0.9149 & 0.9111\\
+    \quad 阈值：验证集 Youden 指数 & 0.9994$\pm$0.0004 & 0.9986$\pm$0.0010 & 0.9176$\pm$0.0544 & 0.9785 & 0.8778\\
+    \quad 阈值：train-part good $q_{95}$ & 0.9994$\pm$0.0004 & 0.9986$\pm$0.0010 & 0.8449$\pm$0.0372 & 0.7350 & 1.0000\\
+    \quad 阈值：train-part good $q_{99}$ & 0.9994$\pm$0.0004 & 0.9986$\pm$0.0010 & 0.9110$\pm$0.0265 & 0.8493 & 0.9889\\
+    \quad 特征级融合：DINOv2 $\oplus$ ResNet-50（2816 维） & 0.9808$\pm$0.0133 & 0.9738$\pm$0.0149 & 0.8821$\pm$0.0317 & 0.8513 & 0.9333\\
+    \quad 分数级融合：Mahalanobis + LogReg（val 选权重） & 0.9994$\pm$0.0004 & 0.9986$\pm$0.0010 & 0.9114$\pm$0.0493 & 0.9785 & 0.8667\\
+    \midrule
+    E1 单类基线：ViT-B/14 + Mahalanobis & 0.9578$\pm$0.0023 & 0.9432$\pm$0.0050 & 0.8402$\pm$0.0192 & 0.9019 & 0.8000\\
+    \quad + 增强 + TTA & 0.9680$\pm$0.0022 & 0.9488$\pm$0.0031 & 0.8076$\pm$0.0231 & 0.9237 & 0.7222\\
+    E3 微调基线：ResNet-18 per-category（有增强） & 0.9847$\pm$0.0216 & 0.9836$\pm$0.0232 & 0.9164$\pm$0.0621 & 0.9040 & 0.9444\\
+    \quad 去掉增强 & 0.9825$\pm$0.0129 & 0.9754$\pm$0.0171 & 0.9010$\pm$0.0583 & 0.9589 & 0.8667\\
+    \bottomrule
+  \end{tabular}
+\end{table*}
+
+\begin{figure*}[tbp]
+  \centering
+  \includegraphics[width=\textwidth]{figures/task2/fig_ablation.pdf}
+  \caption{E4 消融的测试集 macro AUROC / AP / $F_1$（3 seeds，误差棒为跨种子标准差）：蓝为基线，紫为消融变体，灰为 E1 单类基线，绿为 E3 微调基线。$F_1$ 面板中 good $q_{95}$ 阈值明显偏低，特征级融合与单类基线也偏低。数值同表~\ref{tab:task2-ablation}。\\Ablation study (E4) on AUROC, AP and $F_1$.}
+  \Description{三面板横向条形图：15 行配置在 AUROC、AP、F1 上的取值，大部分 AUROC 在 0.99 以上，F1 差异较大。}
+  \label{fig:task2-ablation}
+\end{figure*}
+
+\textbf{(6) E4 消融：增强、TTA 与融合无显著增益，阈值规则对 $F_1$ 影响最大。} 表~\ref{tab:task2-ablation} 与图~\ref{fig:task2-ablation} 以 ViT-B/14 + StandardScaler + LogReg（AUROC 0.9994、$F_1$ 0.9176）为基线逐项改动：
+\begin{itemize}
+  \item \textbf{增强与 TTA}：训练时加入原图的 hflip / vflip 视图（每类训练样本 200$\to$400，测试时用原图）得 0.9992 / $F_1$ 0.9220；测试时对原图、hflip、vflip 三个视图取平均分数（TTA）得 0.9989 / 0.8992；两者叠加得 0.9994 / 0.9250。
+  排序指标都在 0.9989--0.9994 的噪声范围内，$F_1$ 略有上升但跨种子方差（0.012--0.024）远大于差异本身；TTA 单独使用还因为视图平均把分数分布压缩、验证阈值偏移而掉了 $F_1$。
+  \item \textbf{预处理}：不做标准化（原始 768 维特征）得 0.9988 / $F_1$ 0.9195，与标准化基本持平——L2 正则的线性模型对逐维缩放不敏感，标准化主要是让不同骨干的特征尺度可比；L2 归一化得 0.9928 / 0.9083，明显变差，因为 L2 把特征范数（对异常敏感的强度信息）抹掉了。
+  \item \textbf{阈值规则}：验证集 Youden 指数\cite{youden1950}（最大化 TPR$-$FPR）与 val\_f1（最大化 $F_1$、平台取中位数）选出相同的 $F_1$ 0.9176，两者在 val 上常常落在同一小段平台上；train-part good 的 95\% 分位数阈值召回 1.0000 但精度只有 0.7350（$F_1$ 0.8449），99\% 分位数 $F_1$ 0.9110（P 0.8493 / R 0.9889）。
+  分位数阈值只用 160 张正常图在拟合样本自身上的分数估计上尾，样本外会偏向保守，在“宁漏勿误”场景可用，但追求 $F_1$ 时不如把标注好的验证集 bad 用上。
+  \item \textbf{融合}：特征级融合把 DINOv2 ViT-B/14 与 ResNet-50 的标准化特征拼接成 2816 维再训练 LogReg，AUROC 0.9808 / $F_1$ 0.8821，反而低于单独 DINOv2（0.9994 / 0.9176）——ResNet-50 的特征在该任务上单类 AUROC 只有 0.8386，拼接给线性模型引入了大量与缺陷无关的维度，样本只有 200 张时过拟合。
+  分数级融合对 Mahalanobis 与 LogReg 的 z 分数按权重 $w\in\{0,0.25,0.5,0.75,1\}$（$w$ 为 Mahalanobis 权重，按 val AUROC 选）加权，AUROC 0.9994、$F_1$ 0.9114，与纯 LogReg 持平；查看每 seed 每类的选参，6 个组合里有 4 个把 $w$ 选为 0（zipper 两类 seed 全为 0，hazelnut seed 1/2 为 0.5），即验证集多数时候认为单类分数不提供额外信息。
+  \item \textbf{单类与微调对照}：ViT-B/14 Mahalanobis 加增强 + TTA 后 AUROC 从 0.9578 升到 0.9680、AP 0.9432$\to$0.9488，但 $F_1$ 从 0.8402 降到 0.8076（召回 0.8000$\to$0.7222）——对单类方法，增强扩充了正常分布的边界，排序略好但验证阈值更保守；ResNet-18 微调去掉翻转/旋转增强后 AUROC 0.9847$\to$0.9825、$F_1$ 0.9164$\to$0.9010，说明增强对微调 CNN 有正贡献，只是提升幅度不大。
+\end{itemize}
+
+\textbf{讨论与局限。} （i）本任务在 AUROC/AP 上已经饱和：E2 中 6 个深度骨干 + LogReg 的 11 个配置里多数 AUROC 在 0.98 以上，主方案 3 seeds 两类 AUROC 均为 1.0000，方法之间的差异主要体现在阈值相关的 $F_1$ 与跨种子方差上。
+（ii）测试集只评估一次是硬约束，但仅 102 张（每类 15 个 bad）意味着单个配置的 $F_1$ 标准差可达 0.05，排序差异（如 0.9994 对 0.9997）没有统计意义；因此本文只给出主方案与预注册骨干的 post-hoc bootstrap 区间，并未在多个“看起来更好”的配置之间按测试集挑最优。
+（iii）模型选型的证据链是：E0 证明手工全局特征不够——单类 AUROC 最高 0.8579；E1 证明冻结自监督深度特征的单类方法可到 0.96--0.98，且 DINOv2 家族最好；E2 证明有监督线性分类器在冻结特征上接近饱和，并暴露了小验证集的选型风险；E3 证明微调 CNN 与 patch 方法能到 0.98--0.99，但成本高、$F_1$ 不如线性分类器；E4 证明增强、TTA、融合的边际收益都在噪声内，阈值规则才是 $F_1$ 的主要杠杆。
+（iv）局限：所有结论限于 hazelnut 与 zipper 两类；没有像素级标签，patch 热力图只能定性；验证集每类仅 50 张，阈值与超参的选择方差偏大，若实际部署可考虑 5 折交叉验证或用更多正常样本做分位数校准；CPU 上没有测 GPU 训练时间，微调方法的时间对比只在本机条件下成立。
+所有实验的测试标签只在评估函数中读取，超参与阈值只来自验证集或 train-part good 分位数，45 个配置在干净提交 \texttt{4564205} 上一次性跑完、目录按配置名防覆盖，满足协议要求。
+
+\textbf{结论与推荐。} 在 hazelnut / zipper 图像级异常检测上，最划算的方案是\textbf{冻结的 DINOv2 ViT-S/14 特征（384 维）+ StandardScaler + Logistic Regression}，阈值取验证集 $F_1$ 最大（配置 \texttt{e2\_\allowbreak dinov2\_\allowbreak vits14\_\allowbreak logreg}，完整 exp\_id \texttt{20261222-1634\_\allowbreak e2\_\allowbreak dinov2\_\allowbreak vits14\_\allowbreak logreg}）：
+3 seeds 测试集 macro AUROC 1.0000、AP 1.0000、$F_1$ 0.9712$\pm$0.0082、Acc 0.9838；只需 19.4 s 特征提取与 3.9 s 拟合，无需微调。
+若场景中完全没有异常样本，推荐 \textbf{DINOv2 ViT-S/14 + 收缩 Mahalanobis 距离}（\texttt{20261222-1630\_e1\_dinov2\_vits14\_\allowbreak mahalanobis}，AUROC 0.9705、$F_1$ 0.8865）；若需要缺陷定位，PatchCore-lite（\texttt{20261222-1635\_e3\_patchknn\_dinov2\_vitb14}，AUROC 0.9875）可直接给出 patch 热力图。
+\endgroup
+

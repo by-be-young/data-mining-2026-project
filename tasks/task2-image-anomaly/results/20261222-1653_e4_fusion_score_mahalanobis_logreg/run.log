@@ -1,0 +1,79 @@
+==============================================================================
+[run] exp_id=20261222-1653_e4_fusion_score_mahalanobis_logreg  name=e4_fusion_score_mahalanobis_logreg  group=E4  paradigm=fusion(single_class+supervised)
+[run] config=D:\01-项目\data-mining-2026-project\tasks\task2-image-anomaly\configs\e4_fusion_score_mahalanobis_logreg.yaml
+[run] command=python -m src.run --config D:\01-项目\data-mining-2026-project\tasks\task2-image-anomaly\configs\e4_fusion_score_mahalanobis_logreg.yaml
+[run] started_at=2026-12-22T16:53:51+08:00
+[run] git_commit=456420538cd6d967dd8012c47153c93a31b051c9
+[run] env={"python": "3.13.16", "platform": "Windows-11-10.0.26300-SP0", "numpy": "2.5.5", "scipy": "1.18.1", "scikit-learn": "1.10.0", "pillow": "13.0.0", "opencv": "5.1.0", "scikit-image": "0.26.0", "torch": "2.16.0+cpu", "torchvision": "0.29.2+cpu", "timm": "1.0.32", "matplotlib": "3.11.2", "cuda_available": false, "device": "cpu"}
+[run] description=E4 ablation (score-level fusion): z-scored Mahalanobis (single-class) and LogReg (supervised) scores on DINOv2, weight chosen on val AUROC
+[data] n_train=500 n_test=102 categories=['hazelnut', 'zipper'] test_counts={'hazelnut': 55, 'zipper': 47}
+[seed 0] split (val_fraction=0.2): hazelnut: train=200 val=50 test=55, zipper: train=200 val=50 test=47
+[fusion] cat=hazelnut comp0 mahalanobis fitted (z-score mean=811.4815 sd=2109.7313)
+[fusion] cat=hazelnut comp1 logreg fitted (z-score mean=0.2000 sd=0.3255)
+[grid] cat=hazelnut w=0.00 val_auroc=0.9975 val_ap=0.9909
+[grid] cat=hazelnut w=0.25 val_auroc=0.9975 val_ap=0.9909
+[grid] cat=hazelnut w=0.50 val_auroc=0.9925 val_ap=0.9769
+[grid] cat=hazelnut w=0.75 val_auroc=0.9775 val_ap=0.9526
+[grid] cat=hazelnut w=1.00 val_auroc=0.8650 val_ap=0.7738
+[grid] cat=hazelnut -> chosen w=0.00
+[fusion] cat=zipper comp0 mahalanobis fitted (z-score mean=898.5625 sd=1846.0715)
+[fusion] cat=zipper comp1 logreg fitted (z-score mean=0.2000 sd=0.3582)
+[grid] cat=zipper w=0.00 val_auroc=1.0000 val_ap=1.0000
+[grid] cat=zipper w=0.25 val_auroc=1.0000 val_ap=1.0000
+[grid] cat=zipper w=0.50 val_auroc=1.0000 val_ap=1.0000
+[grid] cat=zipper w=0.75 val_auroc=1.0000 val_ap=1.0000
+[grid] cat=zipper w=1.00 val_auroc=1.0000 val_ap=1.0000
+[grid] cat=zipper -> chosen w=0.00
+[seed 0] cat=hazelnut threshold=-0.0618114 rule=val_f1 | VAL auroc=0.9975 ap=0.9909 f1=0.9524 | TEST auroc=0.9983 ap=0.9958 f1=0.9333 P=0.9333 R=0.9333 Acc=0.9636 conf={'tn': 39, 'fp': 1, 'fn': 1, 'tp': 14}
+[seed 0] cat=hazelnut info={"model": "fusion", "weight_w_on_comp0": 0.0, "components": [{"model": "mahalanobis", "params": {}, "preprocess": ["standardize"], "n_fit": 160, "fit_dim": 768, "resolved": {"cov": "LedoitWolf(shrinkage)", "shrinkage": 0.1542}}, {"model": "logreg", "params": {"C": 0.01, "class_weight": null}, "preprocess": ["standardize"], "n_fit": 200, "fit_dim": 768, "resolved": {"C": 0.01, "alpha": 100.0, "class_weight": null, "solver": "lbfgs"}}]}
+[seed 0] cat=zipper threshold=1.91869 rule=val_f1 | VAL auroc=1.0000 ap=1.0000 f1=1.0000 | TEST auroc=1.0000 ap=1.0000 f1=0.7500 P=1.0000 R=0.6000 Acc=0.8723 conf={'tn': 32, 'fp': 0, 'fn': 6, 'tp': 9}
+[seed 0] cat=zipper info={"model": "fusion", "weight_w_on_comp0": 0.0, "components": [{"model": "mahalanobis", "params": {}, "preprocess": ["standardize"], "n_fit": 160, "fit_dim": 768, "resolved": {"cov": "LedoitWolf(shrinkage)", "shrinkage": 0.1153}}, {"model": "logreg", "params": {"C": 0.01, "class_weight": null}, "preprocess": ["standardize"], "n_fit": 200, "fit_dim": 768, "resolved": {"C": 0.01, "alpha": 100.0, "class_weight": null, "solver": "lbfgs"}}]}
+[seed 0] done in 1.0s
+[seed 1] split (val_fraction=0.2): hazelnut: train=200 val=50 test=55, zipper: train=200 val=50 test=47
+[fusion] cat=hazelnut comp0 mahalanobis fitted (z-score mean=764.5370 sd=2062.2596)
+[fusion] cat=hazelnut comp1 logreg fitted (z-score mean=0.2000 sd=0.3247)
+[grid] cat=hazelnut w=0.00 val_auroc=0.9950 val_ap=0.9809
+[grid] cat=hazelnut w=0.25 val_auroc=0.9975 val_ap=0.9909
+[grid] cat=hazelnut w=0.50 val_auroc=1.0000 val_ap=1.0000
+[grid] cat=hazelnut w=0.75 val_auroc=0.9975 val_ap=0.9909
+[grid] cat=hazelnut w=1.00 val_auroc=0.9825 val_ap=0.9063
+[grid] cat=hazelnut -> chosen w=0.50
+[fusion] cat=zipper comp0 mahalanobis fitted (z-score mean=1013.6181 sd=2053.3962)
+[fusion] cat=zipper comp1 logreg fitted (z-score mean=0.2000 sd=0.3651)
+[grid] cat=zipper w=0.00 val_auroc=1.0000 val_ap=1.0000
+[grid] cat=zipper w=0.25 val_auroc=1.0000 val_ap=1.0000
+[grid] cat=zipper w=0.50 val_auroc=1.0000 val_ap=1.0000
+[grid] cat=zipper w=0.75 val_auroc=1.0000 val_ap=1.0000
+[grid] cat=zipper w=1.00 val_auroc=0.9925 val_ap=0.9769
+[grid] cat=zipper -> chosen w=0.00
+[seed 1] cat=hazelnut threshold=0.383005 rule=val_f1 | VAL auroc=1.0000 ap=1.0000 f1=1.0000 | TEST auroc=0.9983 ap=0.9958 f1=0.9286 P=1.0000 R=0.8667 Acc=0.9636 conf={'tn': 40, 'fp': 0, 'fn': 2, 'tp': 13}
+[seed 1] cat=hazelnut info={"model": "fusion", "weight_w_on_comp0": 0.5, "components": [{"model": "mahalanobis", "params": {}, "preprocess": ["standardize"], "n_fit": 160, "fit_dim": 768, "resolved": {"cov": "LedoitWolf(shrinkage)", "shrinkage": 0.1566}}, {"model": "logreg", "params": {"C": 0.01, "class_weight": null}, "preprocess": ["standardize"], "n_fit": 200, "fit_dim": 768, "resolved": {"C": 0.01, "alpha": 100.0, "class_weight": null, "solver": "lbfgs"}}]}
+[seed 1] cat=zipper threshold=-0.0528182 rule=val_f1 | VAL auroc=1.0000 ap=1.0000 f1=1.0000 | TEST auroc=1.0000 ap=1.0000 f1=0.9677 P=0.9375 R=1.0000 Acc=0.9787 conf={'tn': 31, 'fp': 1, 'fn': 0, 'tp': 15}
+[seed 1] cat=zipper info={"model": "fusion", "weight_w_on_comp0": 0.0, "components": [{"model": "mahalanobis", "params": {}, "preprocess": ["standardize"], "n_fit": 160, "fit_dim": 768, "resolved": {"cov": "LedoitWolf(shrinkage)", "shrinkage": 0.1099}}, {"model": "logreg", "params": {"C": 0.01, "class_weight": null}, "preprocess": ["standardize"], "n_fit": 200, "fit_dim": 768, "resolved": {"C": 0.01, "alpha": 100.0, "class_weight": null, "solver": "lbfgs"}}]}
+[seed 1] done in 0.99s
+[seed 2] split (val_fraction=0.2): hazelnut: train=200 val=50 test=55, zipper: train=200 val=50 test=47
+[fusion] cat=hazelnut comp0 mahalanobis fitted (z-score mean=730.1020 sd=1840.3972)
+[fusion] cat=hazelnut comp1 logreg fitted (z-score mean=0.2000 sd=0.3232)
+[grid] cat=hazelnut w=0.00 val_auroc=0.9975 val_ap=0.9909
+[grid] cat=hazelnut w=0.25 val_auroc=0.9975 val_ap=0.9909
+[grid] cat=hazelnut w=0.50 val_auroc=1.0000 val_ap=1.0000
+[grid] cat=hazelnut w=0.75 val_auroc=0.9950 val_ap=0.9809
+[grid] cat=hazelnut w=1.00 val_auroc=0.9200 val_ap=0.7094
+[grid] cat=hazelnut -> chosen w=0.50
+[fusion] cat=zipper comp0 mahalanobis fitted (z-score mean=912.8530 sd=1698.7900)
+[fusion] cat=zipper comp1 logreg fitted (z-score mean=0.2000 sd=0.3604)
+[grid] cat=zipper w=0.00 val_auroc=1.0000 val_ap=1.0000
+[grid] cat=zipper w=0.25 val_auroc=1.0000 val_ap=1.0000
+[grid] cat=zipper w=0.50 val_auroc=1.0000 val_ap=1.0000
+[grid] cat=zipper w=0.75 val_auroc=1.0000 val_ap=1.0000
+[grid] cat=zipper w=1.00 val_auroc=1.0000 val_ap=1.0000
+[grid] cat=zipper -> chosen w=0.00
+[seed 2] cat=hazelnut threshold=0.284682 rule=val_f1 | VAL auroc=1.0000 ap=1.0000 f1=1.0000 | TEST auroc=1.0000 ap=1.0000 f1=1.0000 P=1.0000 R=1.0000 Acc=1.0000 conf={'tn': 40, 'fp': 0, 'fn': 0, 'tp': 15}
+[seed 2] cat=hazelnut info={"model": "fusion", "weight_w_on_comp0": 0.5, "components": [{"model": "mahalanobis", "params": {}, "preprocess": ["standardize"], "n_fit": 160, "fit_dim": 768, "resolved": {"cov": "LedoitWolf(shrinkage)", "shrinkage": 0.1587}}, {"model": "logreg", "params": {"C": 0.01, "class_weight": null}, "preprocess": ["standardize"], "n_fit": 200, "fit_dim": 768, "resolved": {"C": 0.01, "alpha": 100.0, "class_weight": null, "solver": "lbfgs"}}]}
+[seed 2] cat=zipper threshold=1.55219 rule=val_f1 | VAL auroc=1.0000 ap=1.0000 f1=1.0000 | TEST auroc=1.0000 ap=1.0000 f1=0.8889 P=1.0000 R=0.8000 Acc=0.9362 conf={'tn': 32, 'fp': 0, 'fn': 3, 'tp': 12}
+[seed 2] cat=zipper info={"model": "fusion", "weight_w_on_comp0": 0.0, "components": [{"model": "mahalanobis", "params": {}, "preprocess": ["standardize"], "n_fit": 160, "fit_dim": 768, "resolved": {"cov": "LedoitWolf(shrinkage)", "shrinkage": 0.1146}}, {"model": "logreg", "params": {"C": 0.01, "class_weight": null}, "preprocess": ["standardize"], "n_fit": 200, "fit_dim": 768, "resolved": {"C": 0.01, "alpha": 100.0, "class_weight": null, "solver": "lbfgs"}}]}
+[seed 2] done in 1.01s
+[summary] TEST macro (mean±std over 3 seeds): AUROC=0.9994±0.0004  AP=0.9986±0.0010  F1=0.9114±0.0493  P=0.9785  R=0.8667  Acc=0.9524
+[summary] hazelnut AUROC=0.9989±0.0008 AP=0.9972±0.0020 F1=0.9540±0.0326 (threshold_mean=0.201959)
+[summary] zipper   AUROC=1.0000±0.0000 AP=1.0000±0.0000 F1=0.8689±0.0900 (threshold_mean=1.13935)
+[done] results -> D:\01-项目\data-mining-2026-project\tasks\task2-image-anomaly\results\20261222-1653_e4_fusion_score_mahalanobis_logreg  (8.7s)

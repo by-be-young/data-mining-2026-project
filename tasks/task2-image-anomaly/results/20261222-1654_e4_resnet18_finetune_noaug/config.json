@@ -1,0 +1,55 @@
+{
+  "exp_id": "20261222-1654_e4_resnet18_finetune_noaug",
+  "name": "e4_resnet18_finetune_noaug",
+  "description": "E4 ablation (augmentation): fine-tuned ResNet-18 (per-category) without flip/rot90 augmentation",
+  "run": {
+    "config_path": "D:\\01-项目\\data-mining-2026-project\\tasks\\task2-image-anomaly\\configs\\e4_resnet18_finetune_noaug.yaml",
+    "command": "python -m src.run --config D:\\01-项目\\data-mining-2026-project\\tasks\\task2-image-anomaly\\configs\\e4_resnet18_finetune_noaug.yaml",
+    "created_at": "2026-12-22T17:00:36+08:00",
+    "git_commit": "456420538cd6d967dd8012c47153c93a31b051c9"
+  },
+  "experiment": {
+    "name": "e4_resnet18_finetune_noaug",
+    "group": "E4",
+    "paradigm": "supervised",
+    "feature": null,
+    "scope": "per_category",
+    "model": "finetune_resnet18",
+    "model_params": {
+      "max_epochs": 12,
+      "patience": 3,
+      "lr": 0.001,
+      "weight_decay": 0.0001,
+      "batch_size": 16,
+      "augment": [],
+      "pos_weight": null
+    },
+    "threshold_rule": "val_f1",
+    "seeds": [
+      0,
+      1,
+      2
+    ],
+    "description": "E4 ablation (augmentation): fine-tuned ResNet-18 (per-category) without flip/rot90 augmentation"
+  },
+  "environment": {
+    "python": "3.13.16",
+    "platform": "Windows-11-10.0.26300-SP0",
+    "numpy": "2.5.5",
+    "scipy": "1.18.1",
+    "scikit-learn": "1.10.0",
+    "pillow": "13.0.0",
+    "opencv": "5.1.0",
+    "scikit-image": "0.26.0",
+    "torch": "2.16.0+cpu",
+    "torchvision": "0.29.2+cpu",
+    "timm": "1.0.32",
+    "matplotlib": "3.11.2",
+    "cuda_available": false,
+    "device": "cpu"
+  },
+  "timing_sec": {
+    "feature_and_fit": 392.51,
+    "total": 396.44
+  }
+}

@@ -1,0 +1,67 @@
+==============================================================================
+[run] exp_id=20261222-1641_e3_resnet18_finetune_joint  name=e3_resnet18_finetune_joint  group=E3  paradigm=supervised
+[run] config=D:\01-项目\data-mining-2026-project\tasks\task2-image-anomaly\configs\e3_resnet18_finetune_joint.yaml
+[run] command=python -m src.run --config D:\01-项目\data-mining-2026-project\tasks\task2-image-anomaly\configs\e3_resnet18_finetune_joint.yaml
+[run] started_at=2026-12-22T16:41:51+08:00
+[run] git_commit=456420538cd6d967dd8012c47153c93a31b051c9
+[run] env={"python": "3.13.16", "platform": "Windows-11-10.0.26300-SP0", "numpy": "2.5.5", "scipy": "1.18.1", "scikit-learn": "1.10.0", "pillow": "13.0.0", "opencv": "5.1.0", "scikit-image": "0.26.0", "torch": "2.16.0+cpu", "torchvision": "0.29.2+cpu", "timm": "1.0.32", "matplotlib": "3.11.2", "cuda_available": false, "device": "cpu"}
+[run] description=E3: fine-tuned ResNet-18 trained jointly on both categories (per-category thresholds)
+[data] n_train=500 n_test=102 categories=['hazelnut', 'zipper'] test_counts={'hazelnut': 55, 'zipper': 47}
+[seed 0] split (val_fraction=0.2): hazelnut: train=200 val=50 test=55, zipper: train=200 val=50 test=47
+  [finetune] epoch 1/12 loss=0.5154 val_auroc=0.6756
+  [finetune] epoch 2/12 loss=0.3856 val_auroc=0.9812
+  [finetune] epoch 3/12 loss=0.3201 val_auroc=0.9762
+  [finetune] epoch 4/12 loss=0.2256 val_auroc=0.9763
+  [finetune] epoch 5/12 loss=0.1997 val_auroc=0.9856
+  [finetune] epoch 6/12 loss=0.1557 val_auroc=0.9919
+  [finetune] epoch 7/12 loss=0.1508 val_auroc=1.0000
+  [finetune] epoch 8/12 loss=0.1741 val_auroc=0.9869
+  [finetune] epoch 9/12 loss=0.1146 val_auroc=0.9912
+  [finetune] epoch 10/12 loss=0.1128 val_auroc=0.9956
+  [finetune] early stop at epoch 10 (best epoch 7, val_auroc=1.0000)
+[finetune] joint best_epoch=7 best_val_auroc=1.0
+[seed 0] cat=hazelnut threshold=0.961112 rule=val_f1 | VAL auroc=1.0000 ap=1.0000 f1=1.0000 | TEST auroc=1.0000 ap=1.0000 f1=0.9655 P=1.0000 R=0.9333 Acc=0.9818 conf={'tn': 40, 'fp': 0, 'fn': 1, 'tp': 14}
+[seed 0] cat=hazelnut info={"model": "finetune_resnet18", "backbone": "resnet18.a1_in1k", "weights_source": "hub", "augment": ["hflip", "vflip", "rot90"], "max_epochs": 12, "patience": 3, "lr": 0.001, "weight_decay": 0.0001, "batch_size": 16, "pos_weight": null, "best_epoch": 7, "best_val_auroc": 1.0, "history": [{"epoch": 1, "train_loss": 0.51542, "val_auroc": 0.6756}, {"epoch": 2, "train_loss": 0.38563, "val_auroc": 0.9812}, {"epoch": 3, "train_loss": 0.32006, "val_auroc": 0.9762}, {"epoch": 4, "train_loss": 0.22564, "val_auroc": 0.9763}, {"epoch": 5, "train_loss": 0.19971, "val_auroc": 0.9856}, {"epoch": 6, "train_loss": 0.15574, "val_auroc": 0.9919}, {"epoch": 7, "train_loss": 0.15077, "val_auroc": 1.0}, {"epoch": 8, "train_loss": 0.17411, "val_auroc": 0.9869}, {"epoch": 9, "train_loss": 0.11456, "val_auroc": 0.9912}, {"epoch": 10, "train_loss": 0.11283, "val_auroc": 0.9956}], "train_sec": 140.0}
+[seed 0] cat=zipper threshold=0.962069 rule=val_f1 | VAL auroc=1.0000 ap=1.0000 f1=1.0000 | TEST auroc=0.9875 ap=0.9810 f1=0.8000 P=1.0000 R=0.6667 Acc=0.8936 conf={'tn': 32, 'fp': 0, 'fn': 5, 'tp': 10}
+[seed 0] cat=zipper info={"model": "finetune_resnet18", "backbone": "resnet18.a1_in1k", "weights_source": "hub", "augment": ["hflip", "vflip", "rot90"], "max_epochs": 12, "patience": 3, "lr": 0.001, "weight_decay": 0.0001, "batch_size": 16, "pos_weight": null, "best_epoch": 7, "best_val_auroc": 1.0, "history": [{"epoch": 1, "train_loss": 0.51542, "val_auroc": 0.6756}, {"epoch": 2, "train_loss": 0.38563, "val_auroc": 0.9812}, {"epoch": 3, "train_loss": 0.32006, "val_auroc": 0.9762}, {"epoch": 4, "train_loss": 0.22564, "val_auroc": 0.9763}, {"epoch": 5, "train_loss": 0.19971, "val_auroc": 0.9856}, {"epoch": 6, "train_loss": 0.15574, "val_auroc": 0.9919}, {"epoch": 7, "train_loss": 0.15077, "val_auroc": 1.0}, {"epoch": 8, "train_loss": 0.17411, "val_auroc": 0.9869}, {"epoch": 9, "train_loss": 0.11456, "val_auroc": 0.9912}, {"epoch": 10, "train_loss": 0.11283, "val_auroc": 0.9956}], "train_sec": 140.0}
+[seed 0] done in 140.21s
+[seed 1] split (val_fraction=0.2): hazelnut: train=200 val=50 test=55, zipper: train=200 val=50 test=47
+  [finetune] epoch 1/12 loss=0.4875 val_auroc=0.7994
+  [finetune] epoch 2/12 loss=0.4089 val_auroc=0.8731
+  [finetune] epoch 3/12 loss=0.3133 val_auroc=0.9788
+  [finetune] epoch 4/12 loss=0.2415 val_auroc=0.9756
+  [finetune] epoch 5/12 loss=0.2089 val_auroc=0.9956
+  [finetune] epoch 6/12 loss=0.1376 val_auroc=0.9994
+  [finetune] epoch 7/12 loss=0.1451 val_auroc=0.9988
+  [finetune] epoch 8/12 loss=0.1481 val_auroc=0.9919
+  [finetune] epoch 9/12 loss=0.1032 val_auroc=0.9962
+  [finetune] early stop at epoch 9 (best epoch 6, val_auroc=0.9994)
+[finetune] joint best_epoch=6 best_val_auroc=0.9994
+[seed 1] cat=hazelnut threshold=0.798766 rule=val_f1 | VAL auroc=1.0000 ap=1.0000 f1=1.0000 | TEST auroc=1.0000 ap=1.0000 f1=1.0000 P=1.0000 R=1.0000 Acc=1.0000 conf={'tn': 40, 'fp': 0, 'fn': 0, 'tp': 15}
+[seed 1] cat=hazelnut info={"model": "finetune_resnet18", "backbone": "resnet18.a1_in1k", "weights_source": "hub", "augment": ["hflip", "vflip", "rot90"], "max_epochs": 12, "patience": 3, "lr": 0.001, "weight_decay": 0.0001, "batch_size": 16, "pos_weight": null, "best_epoch": 6, "best_val_auroc": 0.9994, "history": [{"epoch": 1, "train_loss": 0.48746, "val_auroc": 0.7994}, {"epoch": 2, "train_loss": 0.40886, "val_auroc": 0.8731}, {"epoch": 3, "train_loss": 0.3133, "val_auroc": 0.9788}, {"epoch": 4, "train_loss": 0.24147, "val_auroc": 0.9756}, {"epoch": 5, "train_loss": 0.20892, "val_auroc": 0.9956}, {"epoch": 6, "train_loss": 0.13761, "val_auroc": 0.9994}, {"epoch": 7, "train_loss": 0.14509, "val_auroc": 0.9988}, {"epoch": 8, "train_loss": 0.14814, "val_auroc": 0.9919}, {"epoch": 9, "train_loss": 0.10318, "val_auroc": 0.9962}], "train_sec": 139.5}
+[seed 1] cat=zipper threshold=0.0446081 rule=val_f1 | VAL auroc=0.9975 ap=0.9909 f1=0.9524 | TEST auroc=0.9875 ap=0.9768 f1=0.8462 P=1.0000 R=0.7333 Acc=0.9149 conf={'tn': 32, 'fp': 0, 'fn': 4, 'tp': 11}
+[seed 1] cat=zipper info={"model": "finetune_resnet18", "backbone": "resnet18.a1_in1k", "weights_source": "hub", "augment": ["hflip", "vflip", "rot90"], "max_epochs": 12, "patience": 3, "lr": 0.001, "weight_decay": 0.0001, "batch_size": 16, "pos_weight": null, "best_epoch": 6, "best_val_auroc": 0.9994, "history": [{"epoch": 1, "train_loss": 0.48746, "val_auroc": 0.7994}, {"epoch": 2, "train_loss": 0.40886, "val_auroc": 0.8731}, {"epoch": 3, "train_loss": 0.3133, "val_auroc": 0.9788}, {"epoch": 4, "train_loss": 0.24147, "val_auroc": 0.9756}, {"epoch": 5, "train_loss": 0.20892, "val_auroc": 0.9956}, {"epoch": 6, "train_loss": 0.13761, "val_auroc": 0.9994}, {"epoch": 7, "train_loss": 0.14509, "val_auroc": 0.9988}, {"epoch": 8, "train_loss": 0.14814, "val_auroc": 0.9919}, {"epoch": 9, "train_loss": 0.10318, "val_auroc": 0.9962}], "train_sec": 139.5}
+[seed 1] done in 139.88s
+[seed 2] split (val_fraction=0.2): hazelnut: train=200 val=50 test=55, zipper: train=200 val=50 test=47
+  [finetune] epoch 1/12 loss=0.5134 val_auroc=0.8063
+  [finetune] epoch 2/12 loss=0.3775 val_auroc=0.7569
+  [finetune] epoch 3/12 loss=0.3180 val_auroc=0.9394
+  [finetune] epoch 4/12 loss=0.2701 val_auroc=0.9806
+  [finetune] epoch 5/12 loss=0.2428 val_auroc=0.9894
+  [finetune] epoch 6/12 loss=0.1821 val_auroc=0.9581
+  [finetune] epoch 7/12 loss=0.1537 val_auroc=0.9844
+  [finetune] epoch 8/12 loss=0.1103 val_auroc=0.9950
+  [finetune] epoch 9/12 loss=0.1002 val_auroc=0.9950
+  [finetune] epoch 10/12 loss=0.0819 val_auroc=0.9931
+  [finetune] epoch 11/12 loss=0.0797 val_auroc=0.9981
+  [finetune] epoch 12/12 loss=0.0607 val_auroc=0.9988
+[finetune] joint best_epoch=12 best_val_auroc=0.9988
+[seed 2] cat=hazelnut threshold=0.895296 rule=val_f1 | VAL auroc=1.0000 ap=1.0000 f1=1.0000 | TEST auroc=1.0000 ap=1.0000 f1=1.0000 P=1.0000 R=1.0000 Acc=1.0000 conf={'tn': 40, 'fp': 0, 'fn': 0, 'tp': 15}
+[seed 2] cat=hazelnut info={"model": "finetune_resnet18", "backbone": "resnet18.a1_in1k", "weights_source": "hub", "augment": ["hflip", "vflip", "rot90"], "max_epochs": 12, "patience": 3, "lr": 0.001, "weight_decay": 0.0001, "batch_size": 16, "pos_weight": null, "best_epoch": 12, "best_val_auroc": 0.9988, "history": [{"epoch": 1, "train_loss": 0.51341, "val_auroc": 0.8063}, {"epoch": 2, "train_loss": 0.3775, "val_auroc": 0.7569}, {"epoch": 3, "train_loss": 0.31803, "val_auroc": 0.9394}, {"epoch": 4, "train_loss": 0.27011, "val_auroc": 0.9806}, {"epoch": 5, "train_loss": 0.24276, "val_auroc": 0.9894}, {"epoch": 6, "train_loss": 0.18213, "val_auroc": 0.9581}, {"epoch": 7, "train_loss": 0.15367, "val_auroc": 0.9844}, {"epoch": 8, "train_loss": 0.1103, "val_auroc": 0.995}, {"epoch": 9, "train_loss": 0.10019, "val_auroc": 0.995}, {"epoch": 10, "train_loss": 0.08185, "val_auroc": 0.9931}, {"epoch": 11, "train_loss": 0.0797, "val_auroc": 0.9981}, {"epoch": 12, "train_loss": 0.06073, "val_auroc": 0.9988}], "train_sec": 208.5}
+[seed 2] cat=zipper threshold=0.169343 rule=val_f1 | VAL auroc=0.9975 ap=0.9909 f1=0.9524 | TEST auroc=1.0000 ap=1.0000 f1=0.9677 P=0.9375 R=1.0000 Acc=0.9787 conf={'tn': 31, 'fp': 1, 'fn': 0, 'tp': 15}
+[seed 2] cat=zipper info={"model": "finetune_resnet18", "backbone": "resnet18.a1_in1k", "weights_source": "hub", "augment": ["hflip", "vflip", "rot90"], "max_epochs": 12, "patience": 3, "lr": 0.001, "weight_decay": 0.0001, "batch_size": 16, "pos_weight": null, "best_epoch": 12, "best_val_auroc": 0.9988, "history": [{"epoch": 1, "train_loss": 0.51341, "val_auroc": 0.8063}, {"epoch": 2, "train_loss": 0.3775, "val_auroc": 0.7569}, {"epoch": 3, "train_loss": 0.31803, "val_auroc": 0.9394}, {"epoch": 4, "train_loss": 0.27011, "val_auroc": 0.9806}, {"epoch": 5, "train_loss": 0.24276, "val_auroc": 0.9894}, {"epoch": 6, "train_loss": 0.18213, "val_auroc": 0.9581}, {"epoch": 7, "train_loss": 0.15367, "val_auroc": 0.9844}, {"epoch": 8, "train_loss": 0.1103, "val_auroc": 0.995}, {"epoch": 9, "train_loss": 0.10019, "val_auroc": 0.995}, {"epoch": 10, "train_loss": 0.08185, "val_auroc": 0.9931}, {"epoch": 11, "train_loss": 0.0797, "val_auroc": 0.9981}, {"epoch": 12, "train_loss": 0.06073, "val_auroc": 0.9988}], "train_sec": 208.5}
+[seed 2] done in 208.8s
+[summary] TEST macro (mean±std over 3 seeds): AUROC=0.9958±0.0029  AP=0.9930±0.0051  F1=0.9299±0.0416  P=0.9896  R=0.8889  Acc=0.9615
+[summary] hazelnut AUROC=1.0000±0.0000 AP=1.0000±0.0000 F1=0.9885±0.0163 (threshold_mean=0.885058)
+[summary] zipper   AUROC=0.9917±0.0059 AP=0.9859±0.0101 F1=0.8713±0.0708 (threshold_mean=0.392007)
+[done] results -> D:\01-项目\data-mining-2026-project\tasks\task2-image-anomaly\results\20261222-1641_e3_resnet18_finetune_joint  (494.92s)
