@@ -13,7 +13,7 @@
 | 任务 2 图像异常检测 | 吴昌骏 | IN_REVIEW | `task2-image-anomaly` | `20261222-1634_e2_dinov2_vits14_logreg` | E0–E4 共 45 个现行配置完成（43 个干净提交 `4564205`；2 个 OCSVM 配置修复阈值生成舍入与 CSV 精度后按原配置重导出于 `4a68cd7`，旧记录保留，3 seeds 指标不变）：主方案 DINOv2 ViT-S/14（原图特征）+ LogReg 3 seeds macro AUROC 1.0000、AP 1.0000、F1 0.9712±0.0082、Acc 0.9838；预注册对照 ViT-B/14 + LogReg AUROC 0.9994、F1 0.9176；E0 最佳 PCA 重构 AUROC 0.8578、E1 最佳 Mahalanobis 0.9705、E3 最佳 ResNet-18 联合微调 0.9958；E4 消融无单项显著超过主配置 | PR #4 复核意见已修复并推送（CSV `.17g`、原始阈值、回读测试、`task2.tex` 第 179 行修正），待林绍宁确认后合并；待 12/25 统稿编译 | 无 |
 | 任务 3 时序预测 | 林绍宁 | DONE | `main` | `20261221-2123_weather-forecast` | RMSE 3.350 ppm，MAE 1.845 ppm，R² 0.9802 | 已并入 `main`（#2）；待 12/25 统稿编译 | 无 |
 | 任务 4 无监督疾病判断 | 林绍宁 | DONE | `main` | `20261221-2123_thyroid` | AUROC 0.9760，AP 0.8028，F1 0.7257 | 已并入 `main`（#3）；待 12/25 统稿编译 | 无 |
-| 拓展一 跨模态异常检测 | 林绍宁 | IN_REVIEW | `ext-cross-modal` | 复用任务 2、4 | 分组近邻打分与正常样本校准 | 吴昌骏复核并统稿 | 无 |
+| 拓展一 跨模态异常检测 | 林绍宁 | DONE | `main` | 复用任务 2、4 | 分组近邻打分与正常样本校准（分析短文，未新增实验） | 已并入 `main`（#5，`228296f`）；统稿时替换占位段、加入 `bates2021outliers` 并改 `\cite` | 无 |
 | 报告 | 吴昌骏（整合） | IN_PROGRESS | `main` | — | 模板已改造为两位作者并补全学号/院系；任务一 `task1.tex` + 5 图、任务三 `task3.tex` + 1 图、任务四 `task4.tex` + 1 图初稿已并入 `main`（任务一初稿独立编译通过，0 overfull）；任务二 `task2.tex` 初稿 + 8 图已完成（独立编译通过，0 overfull） | 12/23–12/25 补齐任务二章节与图，整合 `course-report.tex` 并编译检查 | 无 |
 | 提交包 | 吴昌骏 | TODO | — | — | — | 12/26 演练、12/27 18:00 前提交 | 无 |
 
@@ -25,7 +25,7 @@
 | 任务 2 | macro AUROC 1.0000±0.0000、AP 1.0000±0.0000、F1 0.9712±0.0082、P 0.9896、R 0.9556、Acc 0.9838（3 seeds，test 102 张） | E0 最佳 AUROC 0.8578 / F1 0.7070（PCA 重构）；E1 最佳 AUROC 0.9705 / F1 0.8865（DINOv2 ViT-S/14 + Mahalanobis）；E3 最佳 AUROC 0.9958 / F1 0.9299（ResNet-18 联合微调）；预注册 ViT-B/14 + LogReg AUROC 0.9994 / F1 0.9176 | `20261222-1634_e2_dinov2_vits14_logreg` | 45 个现行配置中 43 个 `git_commit=4564205`；`e0_classical_ocsvm`（`20261222-1734_e0_classical_ocsvm`）与 `e0_hog_ocsvm`（`20261222-1735_e0_hog_ocsvm`）修复代表 seed 阈值舍入与 CSV 精度后按原配置重导出于 `git_commit=4a68cd7`，旧记录保留于 `results/` 并在 `results/superseded.json` 登记；测试标签仅最终评估用，未参与选型；`tests/test_predictions_csv.py` 从 CSV 回读复算全部 45 个现行结果并通过；报告图 8 张（重生成确认仅 PDF 时间戳变化）+ `report_assets/summary.md` + `report/sections/task2.tex` 初稿已就绪（复核修改后独立编译通过，0 overfull） |
 | 任务 3 | RMSE 3.350 ppm，MAE 1.845 ppm，R² 0.9802 | 持续性 RMSE 3.530 | `20261221-2123_weather-forecast` | 按验证 RMSE 选择提升树 |
 | 任务 4 | AUROC 0.9760，AP 0.8028，F1 0.7257 | 马氏距离 AP 0.7956 | `20261221-2123_thyroid` | 主模型预先固定为鲁棒 KDE |
-| 拓展 | 分析短文 | 无新增实验 | 复用任务 2、4 | 见 report/sections/extension.tex |
+| 拓展 | 分析短文 | 无新增实验 | 复用任务 2、4 | `report/sections/extension.tex` 已并入 `main`（#5） |
 
 ## 3. 工作日志（追加，不改旧条目）
 
@@ -48,6 +48,8 @@
 - 2026-12-22 | 林绍宁 | 拓展一完成章节初稿，引用 20261222-1634_e2_dinov2_vits14_logreg 和 20261221-2123_thyroid。已核对误判计数、校准样本量和引用，通过独立双栏试编译，待吴昌骏复核与整合。
 
 - 2026-12-22 | 林绍宁 | [拓展一 PR #5](https://github.com/by-be-young/data-mining-2026-project/pull/5) 按复核意见修正实验编号断行与段落标题标点。主报告副本编译通过，附录分工表分页待统稿复查。
+
+- 2026-12-22 | 吴昌骏 | **复核 PR #5（拓展一）并 Approve，随后 Squash merge（`228296f`），已删除远程分支 `ext-cross-modal`**：初核指出 `extension.tex`「结果来源」段两个长 exp_id 在 pdfLaTeX + acmart 双栏下 `\texttt{\_\allowbreak}` 不断行（`Overfull \hbox` 46.05pt 出界）、3 处 `\paragraph{...。}` 被自动追加句点（渲染为「。 .」），要求修改；林绍宁提交 `88d13ac`（改 `\nolinkurl`、删除标题内句号）后，在 `course-report.tex` 副本中把占位段替换为 `\input{sections/extension}` 重新用 pdfLaTeX + BibTeX + pdfLaTeX 编译（6 页）：`Overfull \hbox` 消失、无未解析引用、编号在栏内、标题单句点，数字与任务二/四冻结 `metrics.json` 复核一致。统稿待办：把 Bates 脚注（arXiv:2104.08279）加入 `report/bib` 并改 `\cite{bates2021outliers}`；附录分工表跨页 `Overfull \vbox` 26.46pt 来自当前占位稿分页，统稿后复查。
 
 ## 4. 待决事项
 
