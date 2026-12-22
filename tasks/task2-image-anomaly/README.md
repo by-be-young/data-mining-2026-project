@@ -11,7 +11,7 @@
 | 核心指标（macro AUROC / AP / F1） | 1.0000±0.0000 / 1.0000±0.0000 / 0.9712±0.0082（3 seeds）；P 0.9896、R 0.9556、Acc 0.9838 |
 | 预注册主骨干对照 | `20261222-1633_e2_dinov2_vitb14_logreg`（DINOv2 ViT-B/14 + LogReg）：AUROC 0.9994±0.0004、AP 0.9986±0.0010、F1 0.9176±0.0544 |
 
-> 45 个配置（E0–E4）全部来自干净提交 `4564205`（所有 `metrics.json` 的 `git_commit` 一致），汇总见 [`figures/summary_table.md`](figures/summary_table.md)，报告素材见 [`report_assets/summary.md`](report_assets/summary.md)。
+> 45 个配置（E0–E4）全部完成：43 个配置来自干净提交 `4564205`，2 个受阈值/CSV 导出精度问题影响的 OCSVM 配置（`e0_classical_ocsvm`、`e0_hog_ocsvm`）按原配置在干净提交 `4a68cd7` 上重导出（旧记录原样保留并在 `results/superseded.json` 登记，不计入现行汇总；3 seeds 汇总指标不变）。汇总见 [`figures/summary_table.md`](figures/summary_table.md)，报告素材见 [`report_assets/summary.md`](report_assets/summary.md)。
 
 ## 环境与运行
 
@@ -68,14 +68,17 @@ python tasks/task2-image-anomaly/run_experiment.py --config tasks/task2-image-an
 ```powershell
 .\.venv\Scripts\python.exe -m src.summarize     # → figures/summary_table.md / .csv
 .\.venv\Scripts\python.exe -m src.make_figures  # → report/figures/task2/*.pdf（默认 --final-config e2_dinov2_vits14_logreg）
+.\.venv\Scripts\python.exe -m unittest discover -s tests -v   # CSV 回读一致性校验（45 个现行结果）
 ```
+
+`tests/test_predictions_csv.py` 对每个现行 `results/<exp_id>/predictions.csv` 按类别回读 `label`/`pred` 算混淆矩阵、按 `label`/`score` 算 AUROC 与 AP，再与 `metrics.json` 的 `test_per_seed["0"].per_category`、macro 对比，并检查 `pred == (score >= 原始阈值)`；旧记录（`results/superseded.json`）保留但不参与校验。
 
 ### 5. 评测口径与防泄漏
 
 - 按类别独立建模；每 seed 在该类 250 张训练图（200 good / 50 bad）内做**分层 80/20 划分**得到 train-part（200 张：160 good + 40 bad）与 val（50 张：40 good + 10 bad）；**测试集（hazelnut 55 / zipper 47）只在最终评估时使用**。
 - 单类方法只用 train-part 的 GOOD（160 张）拟合；有监督方法用 train-part 的 good+bad；超参网格按 per-category **验证集 AUROC** 选择；阈值只在验证集（`val_f1`，平台中位数）或 train-part GOOD 分位数（`good_qXX`）上确定；冻结后才对测试集打分。
 - 必报指标：AUROC / AP / F1 / Precision / Recall / Accuracy、混淆矩阵、分类别 + macro、阈值；随机方法 3 seeds（0,1,2）报 mean±std；另对代表 seed（seed 0）做 1000 次分层 bootstrap 给出测试集 95% CI（post-hoc 参考）。
-- `metrics.json` 中 `git_commit` 记录运行时代码提交，`predictions.csv` 为代表 seed 的 102 条测试预测（`path, score, pred, label, category`），`label` 仅用于评估。全部 45 个配置的 `git_commit` 均为 `456420538cd6d967dd8012c47153c93a31b051c9`。
+- `metrics.json` 中 `git_commit` 记录运行时代码提交，`predictions.csv` 为代表 seed 的 102 条测试预测（`path, score, pred, label, category`），`label` 仅用于评估。分类、bootstrap 与 `predictions.csv` 共用原始（未舍入）阈值；`score` 以 `.17g` 可往返浮点精度写出，阈值在 `metrics.json` 中保存原始值，仅在日志/展示时舍入。43 个配置的 `git_commit` 为 `4564205`，重导出的 2 个 OCSVM 配置为 `4a68cd7`。
 
 ### 6. 预期耗时 / 硬件
 
@@ -121,25 +124,28 @@ tasks/task2-image-anomaly/
 │   ├── run_batch.py         # 批量运行（按配置名跳过已完成）
 │   ├── summarize.py         # 汇总 summary_table.{md,csv}
 │   └── make_figures.py      # 生成 report/figures/task2/*.pdf
+├── tests/
+│   └── test_predictions_csv.py  # 从 predictions.csv 回读复算并对照 metrics.json
 ├── results/<exp_id>/        # config.json, metrics.json, run.log, predictions.csv
+├── results/superseded.json  # 旧记录索引（保留审计，不进入现行汇总）
 ├── figures/                 # summary_table.md / .csv
 └── report_assets/summary.md # 最佳实验摘要（供报告整合）
 ```
 
 ## 实验日志
 
-> E0–E4 共 45 个配置全部完成（2026-12-22 一次干净重跑，全部 `git_commit = 4564205`）。表中为 3 seeds（0,1,2）的测试集 macro 指标：AUROC / AP / F1 为 mean±std，P / R / Acc 为 3 seeds 均值，`val AUROC` 为验证集 macro AUROC 均值；`h/z` 为 hazelnut / zipper 两类各自均值。逐行数字来自 `results/<exp_id>/metrics.json`，完整字段见 `figures/summary_table.{md,csv}`。
+> E0–E4 共 45 个配置全部完成：43 个来自 2026-12-22 干净重跑（`git_commit = 4564205`）；`e0_classical_ocsvm`、`e0_hog_ocsvm` 为修复代表 seed 阈值舍入与 CSV 精度后按原配置重导出（`git_commit = 4a68cd7`），3 seeds 指标与原记录相同，旧 exp_id（`20261222-1627_e0_classical_ocsvm`、`20261222-1628_e0_hog_ocsvm`）原样保留于 `results/` 并在 `results/superseded.json` 登记。表中为 3 seeds（0,1,2）的测试集 macro 指标：AUROC / AP / F1 为 mean±std，P / R / Acc 为 3 seeds 均值，`val AUROC` 为验证集 macro AUROC 均值；`h/z` 为 hazelnut / zipper 两类各自均值。逐行数字来自 `results/<exp_id>/metrics.json`，完整字段见 `figures/summary_table.{md,csv}`。
 
 | exp_id | 特征 / 预处理 | 模型 | val AUROC | AUROC | AP | F1 | 结论 |
 |---|---|---|---|---|---|---|---|
 | `20261222-1626_e0_classical_iforest` | classical 1693d | IForest | 0.8087 | 0.7751±0.0045 | 0.6772±0.0215 | 0.5443±0.0357 | 经典特征单类最弱；IForest 不如同特征 OCSVM/LOF |
 | `20261222-1627_e0_classical_lof` | classical Std | LOF | 0.9058 | 0.8099±0.0083 | 0.7424±0.0031 | 0.6637±0.0293 | 局部密度方法，介于 OCSVM 与 IForest 之间 |
-| `20261222-1627_e0_classical_ocsvm` | classical Std | OCSVM-RBF | 0.8994 | 0.8362±0.0314 | 0.7331±0.0244 | 0.7261±0.0131 | 拼接特征 OCSVM：AUROC 0.8362，F1 0.7261 为 E0 最高 |
+| `20261222-1734_e0_classical_ocsvm` | classical Std | OCSVM-RBF | 0.8994 | 0.8362±0.0314 | 0.7331±0.0244 | 0.7261±0.0131 | 拼接特征 OCSVM：AUROC 0.8362，F1 0.7261 为 E0 最高 |
 | `20261222-1627_e0_classical_pca_recon` | classical Std | PCA 重构 | 0.9113 | 0.8578±0.0067 | 0.7715±0.0062 | 0.7070±0.0467 | 与 HOG 基本并列 E0 最高 AUROC（0.8578 vs 0.8579），F1 0.7070 更均衡 |
 | `20261222-1627_e0_colorhist_ocsvm` | colorhist 288d Std | OCSVM-RBF | 0.6590 | 0.6267±0.0401 | 0.5414±0.0163 | 0.3411±0.0956 | 颜色直方图区分力弱（AUROC 0.6267，F1 0.3411） |
 | `20261222-1627_e0_gabor_ocsvm` | gabor 48d Std | OCSVM-RBF | 0.8750 | 0.8224±0.0039 | 0.7657±0.0057 | 0.6268±0.0281 | 多尺度纹理 AUROC 0.8224，阈值差拖累 F1（0.6268） |
 | `20261222-1627_e0_glcm_ocsvm` | glcm 18d Std | OCSVM-RBF | 0.7017 | 0.6344±0.0167 | 0.5735±0.0119 | 0.5040±0.0783 | 灰度共生统计偏弱（0.6344） |
-| `20261222-1628_e0_hog_ocsvm` | hog 1296d Std | OCSVM-RBF | 0.8967 | 0.8579±0.0110 | 0.6819±0.0166 | 0.6276±0.1094 | 单特征最高 AUROC 0.8579；zipper 0.9469 / hazelnut 0.7689 |
+| `20261222-1735_e0_hog_ocsvm` | hog 1296d Std | OCSVM-RBF | 0.8967 | 0.8579±0.0110 | 0.6819±0.0166 | 0.6276±0.1094 | 单特征最高 AUROC 0.8579；zipper 0.9469 / hazelnut 0.7689 |
 | `20261222-1628_e0_lbp_ocsvm` | lbp 40d Std | OCSVM-RBF | 0.5908 | 0.6300±0.0509 | 0.4284±0.0457 | 0.4292±0.0510 | LBP 几乎无区分力（AUROC 0.6300，F1 0.4292） |
 | `20261222-1628_e1_clip_vitb16_mahalanobis` | CLIP ViT-B/16 768d Std | Mahalanobis | 0.9738 | 0.9295±0.0048 | 0.8588±0.0065 | 0.7159±0.0139 | CLIP 全局特征 0.9295，弱于 DINOv2 家族 |
 | `20261222-1629_e1_convnext_tiny_mahalanobis` | ConvNeXt-Tiny 768d Std | Mahalanobis | 0.9767 | 0.9673±0.0014 | 0.9398±0.0021 | 0.8253±0.0082 | 0.9673，两类较均衡（h F1 0.8672 / z 0.7833） |
@@ -185,4 +191,14 @@ tasks/task2-image-anomaly/
 3. **有监督线性分类器（E2）接近饱和**：DINOv2 ViT-B/14 + LogReg 0.9994 / F1 0.9176，同特征上 SVM 0.9997、MLP 0.9986；换 ViT-S/14 后 AUROC/AP 1.0000、F1 0.9712。CLIP ViT-B/16 的 val AUROC 1.0000 但 test 0.9536，说明小验证集（50 张/类）上的 val 满分不可靠。
 4. **微调与 patch 方法（E3）**：ResNet-18 两类联合微调 0.9958 / F1 0.9299（比按类分别微调 0.9847 / 0.9164 更好，但 CPU 上 495 s）；PatchCore-lite 0.9875 / F1 0.9028；PaDiM 0.9713 / F1 0.8548（hazelnut 仅 0.7450）。
 5. **消融（E4，ViT-B/14 + LogReg 基线 0.9994 / 0.9176）**：增强+TTA 无明显增益（0.9994 / 0.9250）；不标准化与标准化持平，L2 归一化变差（0.9928）；good q95/q99 分位数阈值 F1 只有 0.8449 / 0.9110，不如验证集 F1 阈值（0.9176）；特征级融合掉到 0.9808，分数级融合与基线持平（权重多数选为纯 LogReg）；ResNet-18 去掉增强变差（0.9825 / 0.9010）。
-6. **无泄漏**：测试标签只在评估阶段读取；网格搜索在验证集上做；阈值仅用 val 或 train-part good；45 个配置一次性在干净提交上跑完，未覆盖任何结果。
+6. **无泄漏**：测试标签只在评估阶段读取；网格搜索在验证集上做；阈值仅用 val 或 train-part good；45 个配置分别在干净提交上跑完/重导出，未覆盖任何结果（2 个 OCSVM 配置按协议保留旧记录并换新 exp_id，未重新选参）。
+
+## 复核修复记录（2026-12-22，PR #4）
+
+复核发现 `src/run.py` 代表 seed 的阈值先舍入到 6 位再用于 bootstrap 与 `predictions.csv`，且 CSV 的 `score` 只写 8 位小数：OCSVM 的 decision 分数密集在 0.01/0.05 附近，前者直接改变 `pred`（hazelnut 全判为 good、zipper 大量 FP），后者把大量不同分数压成并列值（zipper AUROC 由 0.9552 掉到 0.5000）。修复与重导出如下：
+
+- **修复**：代表 seed 阈值不再舍入，分类、bootstrap 与 `predictions.csv` 共用原始阈值；`score` 以 `.17g` 写出（IEEE-754 double 可往返）；`threshold`、`test_per_seed[*].threshold`、`threshold_mean`、`threshold_per_seed` 保存原始值，仅日志/展示舍入。其它 43 个配置经回读校验原本即可复现 `metrics.json`（其 `predictions.csv` 保持原样未动）。
+- **受影响与重导出**（按原配置、不重新选参；3 seeds 汇总指标与旧记录一致，仅代表 seed 的 CSV、bootstrap F1 CI 与阈值展示修正）：
+  - `e0_classical_ocsvm`：旧 `20261222-1627_e0_classical_ocsvm` → 新 `20261222-1734_e0_classical_ocsvm`；新记录代表 seed 混淆矩阵 hazelnut `[32,8,5,10]`、zipper `[28,4,0,15]`（与 `metrics.json` 一致），bootstrap macro F1 95% CI 由退化的 [0.25, 0.2885] 修正为 [0.6347, 0.8387]。
+  - `e0_hog_ocsvm`：旧 `20261222-1628_e0_hog_ocsvm` → 新 `20261222-1735_e0_hog_ocsvm`；新记录代表 seed 混淆矩阵 hazelnut `[33,7,3,12]`、zipper `[27,5,0,15]`（与 `metrics.json` 一致），bootstrap macro F1 95% CI 由 [0.4608, 0.6855] 修正为 [0.6878, 0.8698]。
+- **回归测试**：`tests/test_predictions_csv.py`（`python -m unittest discover -s tests -v`）校验全部 45 个现行结果：CSV 行数/类别计数、按类与 macro 的 AUROC/AP/F1/P/R/Acc 与混淆矩阵逐项等于 `metrics.json` 代表 seed 结果、`pred == (score >= 原始阈值)`、旧记录保留且指向有效替身。

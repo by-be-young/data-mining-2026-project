@@ -1,6 +1,6 @@
 # 任务 2 图像异常检测 · 最佳实验摘要
 
-> 供报告整合直接取用。下述数字均来自 `tasks/task2-image-anomaly/results/<exp_id>/metrics.json`（2026-12-22 干净重跑，45 个配置全部 `git_commit = 456420538cd6d967dd8012c47153c93a31b051c9`）。
+> 供报告整合直接取用。下述数字均来自 `tasks/task2-image-anomaly/results/<exp_id>/metrics.json`（2026-12-22 干净重跑：43 个配置 `git_commit = 456420538cd6d967dd8012c47153c93a31b051c9`；`e0_classical_ocsvm`、`e0_hog_ocsvm` 在修复代表 seed 阈值舍入与 CSV 精度后按原配置重导出，`git_commit = 4a68cd7c451094e5db11e1f8be48939c7d493501`，3 seeds 汇总指标不变；旧记录保留于 `results/` 并在 `results/superseded.json` 登记）。
 > 全量汇总表：`tasks/task2-image-anomaly/figures/summary_table.{md,csv}`（由 `python -m src.summarize` 生成）。
 > 图：`report/figures/task2/fig_*.pdf`（由 `python -m src.make_figures` 生成）。
 
@@ -35,11 +35,11 @@
 
 | exp_id | 特征 / 预处理 | 模型 | val AUROC | AUROC | AP | F1 | P | R | Acc |
 |---|---|---|---|---|---|---|---|---|---|
-| `20261222-1627_e0_classical_ocsvm` | classical Std | OCSVM-RBF（nu×gamma 网格） | 0.8994 | 0.8362±0.0314 | 0.7331±0.0244 | 0.7261±0.0131 | 0.7086 | 0.7556 | 0.8458 |
+| `20261222-1734_e0_classical_ocsvm` | classical Std | OCSVM-RBF（nu×gamma 网格） | 0.8994 | 0.8362±0.0314 | 0.7331±0.0244 | 0.7261±0.0131 | 0.7086 | 0.7556 | 0.8458 |
 | `20261222-1626_e0_classical_iforest` | classical 1693d | IForest（max_samples 网格） | 0.8087 | 0.7751±0.0045 | 0.6772±0.0215 | 0.5443±0.0357 | 0.6893 | 0.5000 | 0.7815 |
 | `20261222-1627_e0_classical_lof` | classical Std | LOF（k=5/10/20） | 0.9058 | 0.8099±0.0083 | 0.7424±0.0031 | 0.6637±0.0293 | 0.6806 | 0.6667 | 0.8039 |
 | `20261222-1627_e0_classical_pca_recon` | classical Std | PCA 重构（k=16..256） | 0.9113 | 0.8578±0.0067 | 0.7715±0.0062 | 0.7070±0.0467 | 0.7248 | 0.7556 | 0.8387 |
-| `20261222-1628_e0_hog_ocsvm` | hog 1296d Std | OCSVM-RBF | 0.8967 | 0.8579±0.0110 | 0.6819±0.0166 | 0.6276±0.1094 | 0.6770 | 0.6444 | 0.8291 |
+| `20261222-1735_e0_hog_ocsvm` | hog 1296d Std | OCSVM-RBF | 0.8967 | 0.8579±0.0110 | 0.6819±0.0166 | 0.6276±0.1094 | 0.6770 | 0.6444 | 0.8291 |
 | `20261222-1628_e0_lbp_ocsvm` | lbp 40d Std | OCSVM-RBF | 0.5908 | 0.6300±0.0509 | 0.4284±0.0457 | 0.4292±0.0510 | 0.3786 | 0.6222 | 0.5469 |
 | `20261222-1627_e0_colorhist_ocsvm` | colorhist 288d Std | OCSVM-RBF | 0.6590 | 0.6267±0.0401 | 0.5414±0.0163 | 0.3411±0.0956 | 0.6476 | 0.3778 | 0.6460 |
 | `20261222-1627_e0_glcm_ocsvm` | glcm 18d Std | OCSVM-RBF | 0.7017 | 0.6344±0.0167 | 0.5735±0.0119 | 0.5040±0.0783 | 0.8041 | 0.4444 | 0.7789 |
