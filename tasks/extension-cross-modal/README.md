@@ -21,3 +21,7 @@
 用 `\input{sections/extension}` 替换主文件中拓展任务的整段占位内容。章节已包含节标题和 `sec:extension` 标签。
 
 局部特征库引用已有的 [Roth 等，CVPR 2022](https://arxiv.org/abs/2106.08265)。校准方法引用 [Bates 等，Testing for Outliers with Conformal p-values](https://arxiv.org/abs/2104.08279)，目前以脚注给出。统稿时可用 PR 附带的 BibTeX 条目替换脚注。
+
+## 排版复核
+
+2026-12-22 在主报告副本中替换拓展占位段，用 pdfLaTeX、BibTeX、pdfLaTeX 两遍完成编译。核对第 5 页，两个实验编号均在栏内，三处段落标题由 acmart 自动补句点。占位稿的附录分工表仍跨页，统稿后需重新检查。
