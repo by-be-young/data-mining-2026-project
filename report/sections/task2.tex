@@ -35,17 +35,21 @@
 
 \textbf{评价指标。} 记测试集上 $TP,FP,TN,FN$ 分别为真阳性、假阳性、真阴性、假阴性。阈值无关指标采用 ROC 曲线下面积 AUROC 与平均精度 AP（Average Precision，即 PR 曲线下的阶梯面积）\cite{bergmann2019}：
 \begin{equation}
-  \mathrm{AUROC}=\Pr\bigl[s(\vect x^{+})>s(\vect x^{-})\bigr],\qquad
-  \mathrm{AP}=\sum_{k}\bigl(R_k-R_{k-1}\bigr)P_k,
+  \begin{aligned}
+    \mathrm{AUROC}&=\Pr\bigl[s(\vect x^{+})>s(\vect x^{-})\bigr],\\
+    \mathrm{AP}&=\sum_{k}\bigl(R_k-R_{k-1}\bigr)P_k,
+  \end{aligned}
   \label{eq:task2-ranking}
 \end{equation}
 其中 $\vect x^{+}\sim\mathcal D^{\mathrm{bad}}$、$\vect x^{-}\sim\mathcal D^{\mathrm{good}}$ 独立抽取，$(P_k,R_k)$ 为按分数从高到低取前 $k$ 个判为 bad 时的精确率与召回率。
 AUROC 与 AP 都不依赖阈值，后者在正类只有 29.4\% 的不平衡测试集上对假阳性更敏感。阈值相关指标为
 \begin{equation}
-  \mathrm{Precision}=\frac{TP}{TP+FP},\quad
-  \mathrm{Recall}=\frac{TP}{TP+FN},\quad
-  F_1=\frac{2\,TP}{2\,TP+FP+FN},\quad
-  \mathrm{Acc}=\frac{TP+TN}{TP+TN+FP+FN}.
+  \begin{aligned}
+    \mathrm{Precision}&=\tfrac{TP}{TP+FP}, &
+    \mathrm{Recall}&=\tfrac{TP}{TP+FN},\\
+    F_1&=\tfrac{2\,TP}{2\,TP+FP+FN}, &
+    \mathrm{Acc}&=\tfrac{TP+TN}{TP+TN+FP+FN}.
+  \end{aligned}
   \label{eq:task2-threshold-metrics}
 \end{equation}
 每个指标先对 hazelnut、zipper 两类分别计算，再取两类算术平均作为 macro 值（$F_1$ 的 macro 平均是两类 $F_1$ 的算术平均，而不是合并样本后的 $F_1$）。
@@ -73,7 +77,7 @@ E3 的 patch 特征取 DINOv2 ViT-B/14 最后一层的 256 个 patch token（$16
 
 \textbf{E1 预训练深度特征。} 通过 timm 从 Hugging Face Hub 加载 6 个冻结骨干（输入 $224\times224$），覆盖 ImageNet 有监督卷积网络、ImageNet 有监督 ViT、对比学习 CLIP 与自监督 DINOv2 四类预训练方式：
 
-\begin{table}[tbp]
+\begin{table*}[tbp]
   \caption{E1 预训练深度特征（全部冻结、只用全局池化特征；耗时为 602 张图像在本机 CPU 上一次性提取的时间）。}
   \label{tab:task2-backbones}
   \centering
@@ -90,7 +94,7 @@ E3 的 patch 特征取 DINOv2 ViT-B/14 最后一层的 256 个 patch token（$16
     DINOv2 ViT-B/14 & \texttt{vit\_base\_patch14\_dinov2.lvd142m} & LVD-142M 自监督 & 768 & 62.3\\
     \bottomrule
   \end{tabular}
-\end{table}
+\end{table*}
 
 其中 ResNet-50\cite{he2016}、ConvNeXt-Tiny\cite{liu2022}、ViT-B/16\cite{dosovitskiy2021} 与 CLIP\cite{radford2021} 的预训练都直接或间接使用了人工类别标签，
 DINOv2\cite{oquab2024} 只在 LVD-142M 图像上用自监督目标训练，没有见过任何类别标注。参数量分别为 23.5M、27.8M、85.8M、85.8M、21.6M 与 85.7M。
@@ -141,8 +145,10 @@ patch token 则把这种偏离定位到 $16\times16$ 网格上，代价是维数
   \end{equation}
   \item \textbf{Mahalanobis 距离}\cite{mahalanobis1936}：用正常特征估计均值与协方差，协方差用 Ledoit--Wolf 收缩\cite{ledoit2004}做良态估计（$d=768$ 与样本数 160 同量级，样本协方差不可逆）：
   \begin{equation}
-    s_{\mathrm{Maha}}(\vect z)=(\vect z-\hat{\vect\mu})^{\top}\hat{\Sigma}_{\mathrm{LW}}^{-1}(\vect z-\hat{\vect\mu}),\qquad
-    \hat{\Sigma}_{\mathrm{LW}}=(1-\lambda)\hat{\Sigma}_{\mathrm{sample}}+\lambda\,\bar\sigma^2 I,
+    \begin{aligned}
+      s_{\mathrm{Maha}}(\vect z)&=(\vect z-\hat{\vect\mu})^{\top}\hat{\Sigma}_{\mathrm{LW}}^{-1}(\vect z-\hat{\vect\mu}),\\
+      \hat{\Sigma}_{\mathrm{LW}}&=(1-\lambda)\hat{\Sigma}_{\mathrm{sample}}+\lambda\,\bar\sigma^2 I,
+    \end{aligned}
     \label{eq:task2-mahalanobis}
   \end{equation}
   $\bar\sigma^2$ 为样本方差均值、$\lambda$ 由 Ledoit--Wolf 解析式给出。
@@ -166,7 +172,7 @@ patch token 则把这种偏离定位到 $16\times16$ 网格上，代价是维数
   \item \textbf{PaDiM}\cite{defard2021}：对每类用 train-part 正常图像的 patch token 拟合逐位置高斯。按种子随机选 $d_{\mathrm{sel}}\in\{64,128\}$ 维，标准化后对 256 个位置各估计均值 $\hat{\vect\mu}_p\in\mathbb R^{d_{\mathrm{sel}}}$ 与协方差 $\hat{\Sigma}_p$（加 $\rho I$ 正则，$\rho\in\{0.01,0.05\}$），
   逐位置平方马氏距离 $d_p(\vect x)=(\vect z_p-\hat{\vect\mu}_p)^{\top}\hat{\Sigma}_p^{-1}(\vect z_p-\hat{\vect\mu}_p)$ 再聚合为图像分数：
   \begin{equation}
-    s_{\mathrm{PaDiM}}(\vect x)=\operatorname*{agg}_{p=1,\dots,256} d_p(\vect x),\qquad \operatorname{agg}\in\{\max,\ \text{top-5 均值}\}.
+    s_{\mathrm{PaDiM}}(\vect x)=\operatorname*{agg}_{p=1,\dots,256} d_p(\vect x),\quad \operatorname{agg}\in\{\max,\ \text{top-5 均值}\}.
     \label{eq:task2-padim}
   \end{equation}
   \item \textbf{PatchCore-lite}\cite{roth2022}：用 train-part 正常图像的 $160\times256$ 个 patch 建立记忆库。按种子随机选 128 维并 L2 归一化，随机抽 8192 个 patch 组成记忆库 $\mathcal B$；
@@ -189,7 +195,7 @@ PaDiM 需对 256 个位置各求逆一个 $d_{\mathrm{sel}}\times d_{\mathrm{sel
 \label{sec:task2-result}
 
 \textbf{实验设置。} 环境为 Windows 11、Python 3.13.16、numpy 2.5.5、scikit-learn 1.10.0、PyTorch 2.16.0（CPU）、timm 1.0.32，无 GPU。
-共 45 个配置（E0 单类经典 9 个、E1 单类深度 9 个、E2 有监督 11 个、E3 微调与 patch 4 个、E4 消融 12 个），每个配置在独立目录 \texttt{results/<exp\_id>/} 下保存 \texttt{config.json}、\texttt{metrics.json}、\texttt{run.log}、\texttt{predictions.csv}（代表 seed 0 的 102 条测试预测）。
+共 45 个配置（E0 单类经典 9 个、E1 单类深度 9 个、E2 有监督 11 个、E3 微调与 patch 4 个、E4 消融 12 个），每个配置在独立目录 \texttt{results/<exp\_id>/} 下保存 \texttt{config.json}、\allowbreak \texttt{metrics.json}、\allowbreak \texttt{run.log}、\allowbreak \texttt{predictions.csv}（代表 seed 0 的 102 条测试预测）。
 43 个配置的 \texttt{metrics.json} 的 \texttt{git\_commit} 字段为 \texttt{4564205}（干净提交上一次跑完）；\texttt{e0\_classical\_ocsvm} 与 \texttt{e0\_hog\_ocsvm} 在复核发现代表 seed 阈值舍入与预测 CSV 精度问题后，按原配置重导出于干净提交 \texttt{4a68cd7}（旧目录保留、不重新选参；现行 45 个结果均可从 \texttt{predictions.csv} 回读复现代表 seed 指标，由 \texttt{tests/test\_predictions\_csv.py} 校验）。特征已缓存时 45 个配置首轮全量运行 33.7 min，2 个重导出配置另计 45.4 s。
 下表及正文中的 test 指标均为 3 seeds 的 macro 均值（± 为跨种子标准差，$F_1$/P/R/Acc 若未标 ± 为 3 seeds 均值）；逐行完整数字见 \texttt{figures/summary\_table.md}。
 由于不同配置的 exp\_id 都带时间戳前缀（如主方案为 \texttt{20261222-1634\_e2\_dinov2\_vits14\_logreg}），表内以配置名标识，时间戳前缀与完整 exp\_id 的一一对应关系见该汇总表。
@@ -431,8 +437,9 @@ PaDiM（验证集网格选出 $d_{\mathrm{sel}}=64$、top-5 均值聚合）0.971
 （iv）局限：所有结论限于 hazelnut 与 zipper 两类；没有像素级标签，patch 热力图只能定性；验证集每类仅 50 张，阈值与超参的选择方差偏大，若实际部署可考虑 5 折交叉验证或用更多正常样本做分位数校准；CPU 上没有测 GPU 训练时间，微调方法的时间对比只在本机条件下成立。
 所有实验的测试标签只在评估函数中读取，超参与阈值只来自验证集或 train-part good 分位数；45 个现行配置来自干净提交 \texttt{4564205}（43 个）或按原配置重导出 \texttt{4a68cd7}（2 个 OCSVM 配置，旧记录保留未覆盖），目录按 exp\_id 防覆盖；现行结果均经 \texttt{tests/test\_predictions\_csv.py} 从 CSV 回读复算校验，满足协议要求。
 
-\textbf{结论与推荐。} 在 hazelnut / zipper 图像级异常检测上，最划算的方案是\textbf{冻结的 DINOv2 ViT-S/14 特征（384 维）+ StandardScaler + Logistic Regression}，阈值取验证集 $F_1$ 最大（配置 \texttt{e2\_\allowbreak dinov2\_\allowbreak vits14\_\allowbreak logreg}，完整 exp\_id \texttt{20261222-1634\_\allowbreak e2\_\allowbreak dinov2\_\allowbreak vits14\_\allowbreak logreg}）：
+\textbf{结论与推荐。} 在 hazelnut / zipper 图像级异常检测上，最划算的方案是\textbf{冻结的 DINOv2 ViT-S/14 特征（384 维）+ StandardScaler + Logistic Regression}，阈值取验证集 $F_1$ 最大（配置 \nolinkurl{e2_dinov2_vits14_logreg}，完整 exp\_id \nolinkurl{20261222-1634_e2_dinov2_vits14_logreg}）：
 3 seeds 测试集 macro AUROC 1.0000、AP 1.0000、$F_1$ 0.9712$\pm$0.0082、Acc 0.9838；只需 19.4 s 特征提取与 3.9 s 拟合，无需微调。
-若场景中完全没有异常样本，推荐 \textbf{DINOv2 ViT-S/14 + 收缩 Mahalanobis 距离}（\texttt{20261222-1630\_e1\_dinov2\_vits14\_\allowbreak mahalanobis}，AUROC 0.9705、$F_1$ 0.8865）；若需要缺陷定位，PatchCore-lite（\texttt{20261222-1635\_e3\_patchknn\_dinov2\_vitb14}，AUROC 0.9875）可直接给出 patch 热力图。
+若场景中完全没有异常样本，推荐 \textbf{DINOv2 ViT-S/14 + 收缩 Mahalanobis 距离}（\nolinkurl{20261222-1630_e1_dinov2_vits14_mahalanobis}，AUROC 0.9705、$F_1$ 0.8865）；需要缺陷定位时，PatchCore-lite（\nolinkurl{20261222-1635_e3_patchknn_dinov2_vitb14}，AUROC 0.9875）可给出 patch 级热力图。
+
 \endgroup
 

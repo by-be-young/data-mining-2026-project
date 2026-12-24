@@ -65,4 +65,5 @@ cd report
 
 - 模板已入库并改造为两位作者（学号/院系已补全）。
 - 五个章节初稿均已并入 `main`：`task1.tex`（5 图）、`task2.tex`（8 图）、`task3.tex`（1 图）、`task4.tex`（1 图）、`extension.tex`（分析短文，无图）；各章独立编译通过。
-- `course-report.tex` 仍是模板占位稿，尚未用 `\input` 合并章节；统稿时替换占位段、补 `bates2021outliers` 文献条目并全量编译。
+- `course-report.tex` 已完成统稿：中英文摘要与关键词、引言、`\input` 五个章节、总结与展望、参考文献（39 条，正文引用 36 条，含 `bates2021outliers`）、附录小组分工；`bates2021outliers` 已补入 `bib/course-report-references.bib` 并在 `extension.tex` 中用 `\cite` 引用；`task3.tex`/`task4.tex` 已补 `\label`。
+- 按本页 pdfLaTeX + BibTeX 流程编译出 `report/build-course-report/course-report.pdf`（26 页，0 错误、0 Overfull、无未解析引用）；提交物 `课程报告.pdf`、`小组分工说明.pdf`、`仓库链接.txt` 及压缩包已于 2026-12-24 放至桌面（暂未上传北航网盘）。

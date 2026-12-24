@@ -14,8 +14,8 @@
 | 任务 3 时序预测 | 林绍宁 | DONE | `main` | `20261221-2123_weather-forecast` | RMSE 3.350 ppm，MAE 1.845 ppm，R² 0.9802 | 已并入 `main`（#2）；待 12/25 统稿编译 | 无 |
 | 任务 4 无监督疾病判断 | 林绍宁 | DONE | `main` | `20261221-2123_thyroid` | AUROC 0.9760，AP 0.8028，F1 0.7257 | 已并入 `main`（#3）；待 12/25 统稿编译 | 无 |
 | 拓展一 跨模态异常检测 | 林绍宁 | DONE | `main` | 复用任务 2、4 | 分组近邻打分与正常样本校准（分析短文，未新增实验） | 已并入 `main`（#5，`228296f`）；统稿时替换占位段、加入 `bates2021outliers` 并改 `\cite` | 无 |
-| 报告 | 吴昌骏（整合） | IN_PROGRESS | `main` | — | 模板已改造为两位作者并补全学号/院系；五个章节初稿均已并入 `main`：任务一 `task1.tex` + 5 图、任务二 `task2.tex` + 8 图、任务三 `task3.tex` + 1 图、任务四 `task4.tex` + 1 图、拓展一 `extension.tex`（无图），各章独立编译通过；主文件 `course-report.tex` 仍为模板占位稿 | 整合 `course-report.tex`：替换各章占位段（`\input{sections/taskN}` 与 `\input{sections/extension}`）、补 `bates2021outliers` 并改 `\cite`、写摘要/引言/总结、全量编译检查 | 无 |
-| 提交包 | 吴昌骏 | TODO | — | — | — | 12/26 演练、12/27 18:00 前提交 | 无 |
+| 报告 | 吴昌骏（整合） | DONE | `main` | — | 主报告 `report/course-report.tex` 已统稿并编译为 `report/build-course-report/course-report.pdf`（26 页）：中英文摘要与关键词、引言、任务一至任务四（`\input` 各章）、拓展一、总结与展望、参考文献（39 条，正文引用 36 条，含 `bates2021outliers`）、附录小组分工；pdfLaTeX 三遍 0 错误、0 Overfull、无未解析引用与文献 | 已完成统稿编译；提交物已按提交清单产出并放桌面（见提交包行） | 无 |
+| 提交包 | 吴昌骏 | DONE | `main` | — | 2026-12-24 已产出并放在本机桌面（按要求暂不上传北航网盘）：`课程报告.pdf`（2180277 字节，26 页）、`小组分工说明.pdf`（1 页，姓名/学号/任务分工/占比 50%+50%）、`仓库链接.txt`，以及按规则命名的 `24371379_吴昌骏_24373146_林绍宁_数据挖掘导论2026课程大作业.zip`（内含上述三文件，已校验解压后 SHA256 一致）；源文件 `submission/小组分工说明.tex`、`submission/仓库链接.txt` 已入库 | 待用户上传北航网盘前确认仓库可见性（当前 private）并勾选 `docs/submission.md` 上传项、提交后打 tag `submission-2026` | 无（按用户指示暂不上传） |
 
 ## 2. 各任务实验最佳结果（有结果后填写）
 
@@ -52,6 +52,8 @@
 - 2026-12-22 | 吴昌骏 | **复核 PR #5（拓展一）并 Approve，随后 Squash merge（`228296f`），已删除远程分支 `ext-cross-modal`**：初核指出 `extension.tex`「结果来源」段两个长 exp_id 在 pdfLaTeX + acmart 双栏下 `\texttt{\_\allowbreak}` 不断行（`Overfull \hbox` 46.05pt 出界）、3 处 `\paragraph{...。}` 被自动追加句点（渲染为「。 .」），要求修改；林绍宁提交 `88d13ac`（改 `\nolinkurl`、删除标题内句号）后，在 `course-report.tex` 副本中把占位段替换为 `\input{sections/extension}` 重新用 pdfLaTeX + BibTeX + pdfLaTeX 编译（6 页）：`Overfull \hbox` 消失、无未解析引用、编号在栏内、标题单句点，数字与任务二/四冻结 `metrics.json` 复核一致。统稿待办：把 Bates 脚注（arXiv:2104.08279）加入 `report/bib` 并改 `\cite{bates2021outliers}`；附录分工表跨页 `Overfull \vbox` 26.46pt 来自当前占位稿分页，统稿后复查。
 
 - 2026-12-24 | 吴昌骏 | **文档同步（拓展一与任务二完成状态）**：`main` 上任务二已并入（PR #4，`27a1630`）、拓展一已并入（PR #5，`228296f`），全仓文档清理“暂不做/有余力再做/未开始/尚未写代码”等过期表述——更新根 `README.md`、`AGENTS.md`（阶段、成员职责、各任务入口命令、上下文包索引）、`tasks/README.md`、`docs/tasks/README.md` 与任务 1–4 上下文包状态行、`docs/tasks/extension-cross-modal.md`（改为已完成并记录验收与统稿待办）、`tasks/extension-cross-modal/README.md`、`docs/decisions/0003-extension-choice.md`（补执行结果、勾选启动检查清单）与 ADR 索引、`docs/experiment-protocol.md`、`docs/roadmap.md`、`docs/task-division.md`、`docs/architecture.md`、`docs/report-guide.md`、`docs/submission.md`、`docs/requirements.md`、`report/README.md`、`report/sections/README.md`、`report/figures/README.md`、任务一/二 README 状态行；本看板任务二行改为 DONE（`main`）、报告行更新为五章初稿齐备待统稿。未改动任何代码、结果、报告 `.tex` 与 bib。
+
+- 2026-12-24 | 吴昌骏 | **报告统稿编译与提交物制作（仅放桌面，不上传北航网盘）**：重写 `report/course-report.tex`（中英文摘要与关键词、引言、`\input` 五个章节、总结与展望、参考文献、附录分工表），补 `bates2021outliers` 文献并改 `extension.tex` 引用，`task3.tex`/`task4.tex` 补 `\label`；以 pdfLaTeX + BibTeX 三遍编译为 26 页 PDF，修复任务二阈值指标/排序指标/Mahalanobis 公式与表 4 溢出、实验设置段与长 `exp_id` 断行、任务三末句与任务四个别段落溢出、附录分工表跨栏，最终 0 Overfull、无未解析引用。新增 `submission/小组分工说明.tex`（ctexart 编译为 1 页 PDF）与 `submission/仓库链接.txt`。在桌面生成 `课程报告.pdf`、`小组分工说明.pdf`、`仓库链接.txt` 及 `24371379_吴昌骏_24373146_林绍宁_数据挖掘导论2026课程大作业.zip`（zip 内三文件与桌面文件 SHA256 一致）；同步更新 `docs/submission.md` 与 `report/README.md`。**未上传北航网盘、未打 tag**（用户明确要求“放在桌面而不上传”）；仓库当前为 private，上传前需确认评审可访问。
 
 ## 4. 待决事项
 

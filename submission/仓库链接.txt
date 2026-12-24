@@ -1,0 +1,27 @@
+数据挖掘导论 2026 课程大作业 —— 代码仓库
+========================================
+
+仓库地址：https://github.com/by-be-young/data-mining-2026-project
+主分支：main
+
+仓库内容
+--------
+- 四个必做任务：
+  tasks/task1-cluster/            任务一 图像无监督聚类
+  tasks/task2-image-anomaly/      任务二 图像异常检测
+  tasks/task3-weather-forecast/   任务三 时间序列预测
+  tasks/task4-thyroid/            任务四 无监督疾病判断
+- 拓展一（分析短文，无代码）：tasks/extension-cross-modal/
+- 课程报告 LaTeX 源码：report/
+- 各任务结果（含 metrics.json）与任务说明：tasks/<任务目录>/README.md、report_assets/summary.md
+
+环境配置与运行方法
+------------------
+见仓库根目录 README.md 与各任务目录下的 README.md：
+每个任务 README 的「环境与运行」给出了环境创建、依赖安装（requirements.txt）、数据前置条件与一键复现命令。
+全部实验在 CPU 上完成，无 GPU 依赖。
+
+成员
+----
+吴昌骏  24371379  软件学院
+林绍宁  24373146  软件学院

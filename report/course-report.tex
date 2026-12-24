@@ -1,6 +1,6 @@
 % !TeX program = pdflatex
 % !TeX encoding = UTF-8
-% 编译：./build-course-report.sh
+% 编译：./build-course-report.sh（或 report/README.md 里的 pdflatex + bibtex 手动流程）
 % 字体依照 Word 的批注要求；双栏、页边距、浮动体和数学样式依照 acmart。
 \documentclass[sigconf,nonacm,screen]{acmart}
 \usepackage{styles/course-report}
@@ -26,440 +26,104 @@
 \makeatother
 
 \begin{abstract}
-本报告为数据挖掘导论课程大作业报告，完成四个必做任务，并视余力选做拓展一（跨模态异常检测，分析短文）。
-四个必做任务依次涉及聚类、异常检测、时间序列预测与无监督判断，每个任务独立成章，
-按问题描述与定义、数据处理、方法设计、实验结果分析四部分组织。
-在此概述各任务的数据规模、所采用的方法与主要量化结果；若完成拓展一，再给出其核心结论。
+本报告完成数据挖掘导论课程大作业的四个必做任务，并选做拓展一（跨模态异常检测分析短文）。
+任务一对 600 张六类工业图像做无监督聚类，以冻结的 DINOv2 ViT-B/14 特征（L2 归一化）配合 KMeans 为主方案，
+10 个随机种子下 ACC、NMI、ARI 均为 1.0000，Silhouette 为 0.9088，并系统比较了像素、手工特征、六种预训练骨干、九种聚类设定与预处理消融。
+任务二对 hazelnut、zipper 两类工业图像做图像级异常检测，比较单类、有监督、微调与 patch 方法共 45 个配置，
+推荐 DINOv2 ViT-S/14 冻结特征加逻辑回归，3 个种子下测试集 macro AUROC 与 AP 均为 1.0000，F1 为 0.9712，准确率为 0.9838。
+任务三用过去 2 小时 21 项气象指标预测下一时刻 CO$_2$ 浓度，以提升树拟合相邻时刻的浓度增量，测试 RMSE 3.350 ppm、$R^2$ 0.9802，较持续性基线降低约 5.1\%。
+任务四仅用 1839 条正常甲状腺记录训练鲁棒核密度估计，在校准集上取 97.5\% 分位数定阈值，测试 AUROC 0.976、F1 0.726。
+拓展一从任务二、四的误判出发，提出由分组正常参照库、近邻打分与组内共形校准组成的统一单类检测框架，并给出验证方案与适用边界。
 
-\noindent\textbf{关键词}\quad 数据挖掘；聚类；异常检测；时间序列预测；无监督学习
+\noindent\textbf{关键词}\quad 数据挖掘；聚类；异常检测；时间序列预测；无监督学习；共形校准
 
 \par\medskip
 {\normalfont\zihao{5}\noindent\textbf{Abstract}\quad
-This report presents the course project of Introduction to Data Mining. It covers four
-required tasks and, if time permits, one extension essay on cross-modal anomaly detection. The four required tasks concern clustering,
-anomaly detection, time-series forecasting, and unsupervised decision making, respectively.
-Each task forms an independent chapter, organized as problem description and definition,
-data processing, method, and analysis of experimental results. Summarize the data, the
-methods, and the quantitative results of each task here.
+This report presents the course project of Introduction to Data Mining, covering four
+required tasks and an extension essay on cross-modal anomaly detection.
+Task~1 clusters 600 industrial images from six classes without labels: frozen DINOv2 ViT-B/14
+features with L2 normalization and KMeans achieve ACC, NMI and ARI of 1.0000 and a Silhouette
+of 0.9088 across 10 random seeds, and pixel features, handcrafted features, six pretrained
+backbones, nine clustering settings and preprocessing ablations are compared systematically.
+Task~2 addresses image-level anomaly detection on hazelnut and zipper across 45 configurations
+of one-class, supervised, fine-tuning and patch methods; the recommended frozen DINOv2
+ViT-S/14 features with logistic regression reach macro AUROC and AP of 1.0000, an F1 of 0.9712
+and an accuracy of 0.9838 over 3 seeds.
+Task~3 predicts the next CO$_2$ concentration from the past two hours of 21 meteorological
+indicators; a gradient boosting model fitted on concentration increments attains a test RMSE
+of 3.350 ppm and an $R^2$ of 0.9802, about 5.1\% lower RMSE than the persistence baseline.
+Task~4 trains a robust kernel density estimator on 1839 normal thyroid records and sets the
+threshold at the 97.5\% quantile of a calibration set, reaching a test AUROC of 0.976 and an
+F1 of 0.726.
+The extension essay starts from misclassifications of Tasks~2 and~4 and proposes a unified
+one-class detection framework consisting of group-wise normal reference libraries,
+nearest-neighbour scoring and within-group conformal calibration, together with its
+validation plan and applicability limits.
 \par\noindent\raggedright\textbf{Key words}\quad data mining; clustering; anomaly detection;
-time-series forecasting; unsupervised learning\par}
+time-series forecasting; unsupervised learning; conformal calibration\par}
 \end{abstract}
 
 \begin{document}
 \maketitle
+
 \section{引言}
 \label{sec:intro}
+\begingroup\sloppy
+
 \subsection{任务背景与目标}
 \label{sec:sub11}
-异质信息网络是对多种类型的对象及其相互关系的抽象。
-在此填写报告的研究背景、问题定义、研究动机与主要贡献。
 
-介绍离群点检测的已有工作时，应使用真实文献支持相关论述，
-例如动态图与图异常检测综述\cite{akoglu2015}。
+数据挖掘是在没有先验答案的数据中发现结构、识别背离、预测变化并辅助决策的方法总称。本报告对应数据挖掘导论课程大作业的四个必做任务与一个选做拓展任务，它们覆盖了四种典型的学习设定。
 
-在此梳理与报告相关的研究工作，比较同质网络与异质网络、
-静态检测与动态检测的适用条件及主要区别。
+\begin{itemize}
+  \item \textbf{任务一（图像无监督聚类）}：给定 600 张、6 个类别的工业图像，不提供任何标签，要求把图像划分为 6 个簇。它对应无监督学习中的聚类问题：没有正确答案可供拟合，只能借助簇内紧致、簇间分离的内部指标与跨种子稳定性来比较特征与算法\cite{macqueen1967,lloyd1982}。主方案采用自监督预训练的 DINOv2 视觉特征\cite{oquab2024}与 KMeans。
+  \item \textbf{任务二（图像异常检测）}：给定 hazelnut、zipper 两个工业品类的训练集（含正常与异常标注）与 102 张测试图像，要求判定每张图像是否异常。它同时具备单类检测与有监督二分类两种范式\cite{scholkopf2001,bergmann2019}，评价兼顾阈值无关的 AUROC/AP 与阈值相关的 F1，并用 patch 级记忆库\cite{roth2022}给出缺陷位置的线索。
+  \item \textbf{任务三（时间序列预测）}：气象站每 10 分钟记录一次 21 项指标，要求用过去 2 小时（12 个时刻）的观测预测下一时刻的 CO$_2$ 浓度，按时间顺序划分训练、验证与测试段。主方案用梯度提升树\cite{friedman2001}拟合相邻时刻的浓度增量。
+  \item \textbf{任务四（无监督疾病判断）}：训练集仅含 1839 条正常甲状腺记录，测试集 1933 条中 94 条阳性（4.86\%），要求只用正常样本学习异常分数并选定阈值。
+  \item \textbf{拓展一（跨模态异常检测）}：以分析短文形式讨论任务二与任务四这两种模态在异常定义、监督信息与决策条件上的异同，并提出统一的检测框架。
+\end{itemize}
+
+报告的目标有三点：为每个任务给出可复现的完整流程（一份 YAML 配置对应一次独立实验，固定随机种子，结果写入 \nolinkurl{results/<exp_id>/metrics.json}）；为每个任务建立从简单基线到强方法的对比与消融，用可追溯的数字说明选择依据；全程执行评测纪律，真实标签只在最终评估时读取，不参与特征、模型、超参数与阈值的选择。
 
 \subsection{数据集与实验环境}
 \label{sec:sub12}
-在此描述直接项集 DIS、间接项集 IIS、特征权值与聚类过程，
-明确各符号的含义、边界情况及参数选择。
 
-在此描述动态离群点检测的完整流程，包括时间窗口、特征更新、
-聚类变化判断、离群点判定规则与复杂度分析。
-图\ref{fig:framework}使用原模板的 \texttt{figure*} 环境跨双栏显示，适合较宽的流程图。
+报告使用课程提供的四份数据集。任务一的 Cluster 数据集含 bottle、cable、leather、pill、tile、transistor 六类各 100 张 RGB 图像，分辨率在 $800\times800$ 到 $1024\times1024$ 之间；任务二的图像异常检测数据集含 $1024\times1024$ 的 hazelnut 与 zipper 图像共 602 张，训练集每类 250 张（200 正常、50 异常），测试集 102 张（30 异常，占 29.4\%）；任务三的气象数据共 26200 行、21 个指标，每 10 分钟一条；任务四的甲状腺数据集含 6 个脱敏数值特征，训练集 1839 条全为正常，测试集 1933 条中 94 条阳性。
 
-在此给出实验环境、数据来源、参数设置、对比方法、评价指标与结果分析。
+全部实验在同一台不带 GPU 的计算机上完成：Windows 11、Python 3.13、numpy 2.5.5、scikit-learn 1.10.0、PyTorch 2.16.0（CPU）、timm 1.0.32。深度特征由 timm 加载冻结的预训练权重，输入统一为 $224\times224$。随机算法按任务分别重复 10 个（任务一，种子 0--9）、3 个（任务二，种子 0--2）或固定种子 42（任务四）。每个配置输出到独立的结果目录，内含 \texttt{config.json}、\texttt{metrics.json} 与运行日志；\texttt{metrics.json} 记录对应的代码提交，正文中的全部数字均可在其中核对。
 
 \subsection{报告组织结构}
 \label{sec:sub13}
-需要跨栏表格时，可将 \texttt{table} 改为 \texttt{table*}，
-表格内容及三线表写法保持一致。
 
-异质信息网络是对多种类型的对象及其相互关系的抽象。
-在此填写报告的研究背景、问题定义、研究动机与主要贡献。
-
-介绍离群点检测的已有工作时，应使用真实文献支持相关论述，
-例如动态图与图异常检测综述\cite{akoglu2015}。
-
-以下保留原 LaTeX 模板的三类公式写法，便于直接替换。
-行内公式示例为 $\lim_{n\to\infty}x=0$；带编号公式为
-\begin{equation}
-  \sum_{i=0}^{\infty}x_i=\int_{0}^{\pi+2}f(x)\,\mathrm dx.
-  \label{eq:latex-sample}
-\end{equation}
-不带编号公式使用原模板的 \texttt{displaymath} 环境：
-\begin{displaymath}
-  \sum_{i=0}^{\infty}(x_i+1).
-\end{displaymath}
-式\eqref{eq:latex-sample}仅为排版示例，请替换为报告使用的实际公式。
-
-\section{任务一}
-\label{sec:task1}
-\subsection{问题描述与定义}
-\label{sec:task1-problem}
-在此说明如何将不同类型的数据组织为张量索引树，解释节点、层次、
-时序信息与实体类型的对应关系。图\ref{fig:tree}给出可编辑的结构示意。
-
-在此描述直接项集 DIS、间接项集 IIS、特征权值与聚类过程，
-明确各符号的含义、边界情况及参数选择。
-
-在此描述动态离群点检测的完整流程，包括时间窗口、特征更新、
-聚类变化判断、离群点判定规则与复杂度分析。
-图\ref{fig:framework}使用原模板的 \texttt{figure*} 环境跨双栏显示，适合较宽的流程图。
-
-\begin{reportdefinition}[异质信息网络]
-设 $G=(V,E,\phi,\psi)$ 为一个有向图，其中 $V$ 为节点集合，$E$ 为边集合，
-$\phi:V\to\mathcal A$ 与 $\psi:E\to\mathcal R$ 分别表示对象类型与关系类型映射。
-当 $|\mathcal A|>1$ 或 $|\mathcal R|>1$ 时，该网络为异质信息网络。
-\end{reportdefinition}
-
-一个 $N$ 阶张量可写作
-\begin{equation}
-  \tensor{X}\in\mathbb R^{I_1\times I_2\times\cdots\times I_N}.
-  \label{eq:tensor}
-\end{equation}
-
-\subsection{图像特征表示}
-\label{sec:task1-feature}
-在此总结报告解决的问题、采用的方法、主要实验发现和存在的局限。
-
-需要跨栏表格时，可将 \texttt{table} 改为 \texttt{table*}，
-表格内容及三线表写法保持一致。
-
-异质信息网络是对多种类型的对象及其相互关系的抽象。
-在此填写报告的研究背景、问题定义、研究动机与主要贡献。
-
-\subsection{方法}
-\label{sec:task1-method}
-普通变量使用数学斜体，例如 $x_i$ 和 $\alpha$；
-向量与张量使用黑斜体，例如 $\vect{x}$ 与 $\tensor{X}$。
-
-在此说明如何将不同类型的数据组织为张量索引树，解释节点、层次、
-时序信息与实体类型的对应关系。图\ref{fig:tree}给出可编辑的结构示意。
-
-在此描述直接项集 DIS、间接项集 IIS、特征权值与聚类过程，
-明确各符号的含义、边界情况及参数选择。
-
-\begin{algorithm}[tbp]
-  \caption{短文本特征权值计算算法（排版示例）}
-  \label{alg:features}
-  \begin{algorithmic}[1]
-    \Require 张量索引树 $T$，源节点 $s$，目标类型 $t$
-    \Ensure 特征表示 $\vect{d}_s$
-    \State $\mathrm{DIS}\gets\varnothing$;
-      $\mathrm{IIS}\gets\varnothing$
-    \State $P\gets\Call{BreadthFirstSearch}{T,s}$
-    \For{每条包含 $s$ 的路径 $p\in P$}
-      \State $\mathrm{DIS}\gets\mathrm{DIS}\cup\Call{GetItemSet}{p,t}$
-    \EndFor
-    \State $C\gets\Call{GetChildNode}{\mathrm{DIS},t}$
-    \For{每个候选前驱节点 $u$}
-      \If{$u$ 至少关联 $C$ 中的两个节点}
-        \State $\mathrm{IIS}\gets\mathrm{IIS}\cup\Call{GetItemSet}{u,t}$
-      \EndIf
-    \EndFor
-    \State $\vect{d}_s\gets\Call{ComputeWeights}{\mathrm{DIS},\mathrm{IIS}}$
-    \State \Return $\vect{d}_s$
-  \end{algorithmic}
-\end{algorithm}
-
-\subsection{实验结果分析}
-\label{sec:task1-result}
-分析结果时，应结合具体数值说明现象、解释可能原因，
-并讨论结果的稳定性、局限性与适用条件。
-
-在此总结报告解决的问题、采用的方法、主要实验发现和存在的局限。
-
-需要跨栏表格时，可将 \texttt{table} 改为 \texttt{table*}，
-表格内容及三线表写法保持一致。
-
-\begin{table}[tbp]
-  \caption{TRBOutlier 方法在 AMiner 上的实验结果（原 Word 示例）。\\Results on AMiner (source-template data).}
-  \label{tab:aminer}
-  \centering
-  \setlength{\tabcolsep}{3.5pt}
-  \begin{tabular}{ccccc}
-    \toprule
-    $\beta$ & \shortstack{Out\\Precision} & \shortstack{Out\\Recall}
-      & F-Measure & Accuracy\\
-    \midrule
-    0.4 & 1.000 & 0.320 & 0.485 & 0.454\\
-    0.6 & 1.000 & 0.385 & 0.556 & 0.527\\
-    0.8 & 0.980 & 0.430 & 0.598 & 0.635\\
-    1.0 & 0.956 & 0.525 & 0.678 & 0.752\\
-    2.0 & 0.937 & 0.695 & 0.798 & 0.896\\
-    3.0 & 0.915 & 0.830 & 0.870 & 0.938\\
-    \bottomrule
-  \end{tabular}
-\end{table}
-
-\section{任务二}
-\label{sec:task2}
-\subsection{问题描述与定义}
-\label{sec:task2-problem}
-本节介绍异质信息网络的表示方式、必要符号以及张量索引树的构建过程。
-
-普通变量使用数学斜体，例如 $x_i$ 和 $\alpha$；
-向量与张量使用黑斜体，例如 $\vect{x}$ 与 $\tensor{X}$。
-
-在此说明如何将不同类型的数据组织为张量索引树，解释节点、层次、
-时序信息与实体类型的对应关系。图\ref{fig:tree}给出可编辑的结构示意。
-
-\subsection{图像特征表示}
-\label{sec:task2-feature}
-表\ref{tab:aminer}保留 Word 表格中前六行示例数值，采用原 LaTeX
-的 \texttt{booktabs} 三线表样式。表题位于表上方，图题位于图下方。
-图\ref{fig:performance}绘制同一组数据，说明如何在双栏中显示实验曲线。
-
-分析结果时，应结合具体数值说明现象、解释可能原因，
-并讨论结果的稳定性、局限性与适用条件。
-
-在此总结报告解决的问题、采用的方法、主要实验发现和存在的局限。
-
-\begin{figure}[tbp]
-  \centering
-  \begin{tikzpicture}[level distance=11mm,
-    level 1/.style={sibling distance=33mm},
-    level 2/.style={sibling distance=17mm},
-    every node/.style={report node},edge from parent/.style={report arrow}]
-    \node {Time $t$}
-      child {node {Author A}
-        child {node {Paper 1}}
-        child {node {Paper 2}}}
-      child {node {Author B}
-        child {node {Paper 3}}
-        child {node {Paper 4}}};
-  \end{tikzpicture}
-  \caption{张量索引树结构示意。\\Tensor index tree schematic.}
-  \Description{根节点为时间，下一层为作者，再下一层为论文，共两位作者及四篇论文。}
-  \label{fig:tree}
-\end{figure}
-
-\subsection{方法}
-\label{sec:task2-method}
-可按研究问题或技术路线组织论述，最后说明本报告准备解决的问题。
-涉及张量分解时，可引用相关综述\cite{kolda2009}。
-
-本节介绍异质信息网络的表示方式、必要符号以及张量索引树的构建过程。
-
-普通变量使用数学斜体，例如 $x_i$ 和 $\alpha$；
-向量与张量使用黑斜体，例如 $\vect{x}$ 与 $\tensor{X}$。
-
-\subsection{实验结果分析}
-\label{sec:task2-result}
-在此介绍实际使用的数据集、获取方式、规模、实体与关系类型、
-时间跨度、预处理过程和训练测试划分。使用 AMiner 时可引用其原始工作\cite{tang2008}。
-
-表\ref{tab:aminer}保留 Word 表格中前六行示例数值，采用原 LaTeX
-的 \texttt{booktabs} 三线表样式。表题位于表上方，图题位于图下方。
-图\ref{fig:performance}绘制同一组数据，说明如何在双栏中显示实验曲线。
-
-分析结果时，应结合具体数值说明现象、解释可能原因，
-并讨论结果的稳定性、局限性与适用条件。
-
-\begin{figure}[tbp]
-  \centering
-  \begin{tikzpicture}
-    \begin{axis}[report plot,xlabel={$\beta$},ylabel={Score},
-      xmin=.3,xmax=3.1,ymin=.25,ymax=1.05,
-      xtick={.4,.8,1,2,3},ytick={.4,.6,.8,1}]
-      \addplot[black,mark=square*] coordinates {
-        (.4,1) (.6,1) (.8,.98) (1,.956) (2,.937) (3,.915)};
-      \addlegendentry{Precision}
-      \addplot[black,dashed,mark=triangle*] coordinates {
-        (.4,.32) (.6,.385) (.8,.43) (1,.525) (2,.695) (3,.83)};
-      \addlegendentry{Recall}
-    \end{axis}
-  \end{tikzpicture}
-  \caption{原 Word 示例数据的精确率与召回率曲线。\\Precision and recall from source-template data.}
-  \Description{随着 beta 从 0.4 增大到 3，精确率从 1 缓慢下降到 0.915，召回率从 0.32 上升到 0.83。}
-  \label{fig:performance}
-\end{figure}
-
-\section{任务三}
-\label{sec:task3}
-\subsection{问题描述与定义}
-\label{sec:task3-problem}
-在此梳理与报告相关的研究工作，比较同质网络与异质网络、
-静态检测与动态检测的适用条件及主要区别。
-
-可按研究问题或技术路线组织论述，最后说明本报告准备解决的问题。
-涉及张量分解时，可引用相关综述\cite{kolda2009}。
-
-本节介绍异质信息网络的表示方式、必要符号以及张量索引树的构建过程。
-
-\subsection{数据预处理与划分}
-\label{sec:task3-preprocess}
-在此给出实验环境、数据来源、参数设置、对比方法、评价指标与结果分析。
-
-在此介绍实际使用的数据集、获取方式、规模、实体与关系类型、
-时间跨度、预处理过程和训练测试划分。使用 AMiner 时可引用其原始工作\cite{tang2008}。
-
-表\ref{tab:aminer}保留 Word 表格中前六行示例数值，采用原 LaTeX
-的 \texttt{booktabs} 三线表样式。表题位于表上方，图题位于图下方。
-图\ref{fig:performance}绘制同一组数据，说明如何在双栏中显示实验曲线。
-
-\begin{figure*}[t]
-  \centering
-  \begin{tikzpicture}[node distance=10mm]
-    \node[report node] (data) {Heterogeneous\\network};
-    \node[report node,right=of data] (tensor) {Tensor\\representation};
-    \node[report node,right=of tensor] (tree) {Tensor\\index tree};
-    \node[report node,right=of tree] (cluster) {Feature extraction\\and clustering};
-    \node[report node,right=of cluster] (outlier) {Dynamic\\outliers};
-    \draw[report arrow] (data)--(tensor);
-    \draw[report arrow] (tensor)--(tree);
-    \draw[report arrow] (tree)--(cluster);
-    \draw[report arrow] (cluster)--(outlier);
-  \end{tikzpicture}
-  \caption{动态离群点检测方法的整体框架（结构示意）。\\Overall framework of dynamic outlier detection.}
-  \Description{异质网络依次经过张量表示、张量索引树、特征提取与聚类，最终输出动态离群点。}
-  \label{fig:framework}
-\end{figure*}
-
-\subsection{方法}
-\label{sec:task3-method}
-介绍离群点检测的已有工作时，应使用真实文献支持相关论述，
-例如动态图与图异常检测综述\cite{akoglu2015}。
-
-在此梳理与报告相关的研究工作，比较同质网络与异质网络、
-静态检测与动态检测的适用条件及主要区别。
-
-可按研究问题或技术路线组织论述，最后说明本报告准备解决的问题。
-涉及张量分解时，可引用相关综述\cite{kolda2009}。
-
-\subsection{实验结果分析}
-\label{sec:task3-result}
-在此描述动态离群点检测的完整流程，包括时间窗口、特征更新、
-聚类变化判断、离群点判定规则与复杂度分析。
-图\ref{fig:framework}使用原模板的 \texttt{figure*} 环境跨双栏显示，适合较宽的流程图。
-
-在此给出实验环境、数据来源、参数设置、对比方法、评价指标与结果分析。
-
-在此介绍实际使用的数据集、获取方式、规模、实体与关系类型、
-时间跨度、预处理过程和训练测试划分。使用 AMiner 时可引用其原始工作\cite{tang2008}。
-
-当公式较长时，可使用 \texttt{aligned} 在单栏宽度内分行。
-例如，余弦相似度可以写作
-\begin{equation}
-  \begin{aligned}
-    \operatorname{Sim}(\vect{d}_i,\vect{d}_j)
-      &=\frac{\vect{d}_i^{\mathsf T}\vect{d}_j}
-        {\lVert\vect{d}_i\rVert_2\lVert\vect{d}_j\rVert_2},\\
-    &\hspace{4mm}\lVert\vect{d}_i\rVert_2\lVert\vect{d}_j\rVert_2>0.
-  \end{aligned}
-  \label{eq:similarity}
-\end{equation}
-使用时还需说明零向量的处理规则，避免直接计算未定义的相似度。
-
-\section{任务四}
-\label{sec:task4}
-\subsection{问题描述与定义}
-\label{sec:task4-problem}
-异质信息网络是对多种类型的对象及其相互关系的抽象。
-在此填写报告的研究背景、问题定义、研究动机与主要贡献。
-
-介绍离群点检测的已有工作时，应使用真实文献支持相关论述，
-例如动态图与图异常检测综述\cite{akoglu2015}。
-
-在此梳理与报告相关的研究工作，比较同质网络与异质网络、
-静态检测与动态检测的适用条件及主要区别。
-
-\subsection{数据处理与特征表示}
-\label{sec:task4-feature}
-在此描述直接项集 DIS、间接项集 IIS、特征权值与聚类过程，
-明确各符号的含义、边界情况及参数选择。
-
-在此描述动态离群点检测的完整流程，包括时间窗口、特征更新、
-聚类变化判断、离群点判定规则与复杂度分析。
-图\ref{fig:framework}使用原模板的 \texttt{figure*} 环境跨双栏显示，适合较宽的流程图。
-
-在此给出实验环境、数据来源、参数设置、对比方法、评价指标与结果分析。
-
-\subsection{方法}
-\label{sec:task4-method}
-需要跨栏表格时，可将 \texttt{table} 改为 \texttt{table*}，
-表格内容及三线表写法保持一致。
-
-异质信息网络是对多种类型的对象及其相互关系的抽象。
-在此填写报告的研究背景、问题定义、研究动机与主要贡献。
-
-介绍离群点检测的已有工作时，应使用真实文献支持相关论述，
-例如动态图与图异常检测综述\cite{akoglu2015}。
-
-根据任务选择评价指标，并明确定义每个指标所用的集合与统计口径。
-例如，令 $\mathcal C$ 为被检测为离群的数据集合，$\mathcal O$ 为真实离群点集合，
-则在分母非零时有
-\begin{equation}
-  \begin{aligned}
-    \operatorname{Precision}&=\frac{|\mathcal C\cap\mathcal O|}{|\mathcal C|},\\
-    \operatorname{Recall}&=\frac{|\mathcal C\cap\mathcal O|}{|\mathcal O|}.
-  \end{aligned}
-  \label{eq:metrics}
-\end{equation}
-这里的指标定义为排版示例；若研究使用不同的离群判定口径，应相应调整。
-
-\subsection{实验结果分析}
-\label{sec:task4-result}
-在此说明如何将不同类型的数据组织为张量索引树，解释节点、层次、
-时序信息与实体类型的对应关系。图\ref{fig:tree}给出可编辑的结构示意。
-
-在此描述直接项集 DIS、间接项集 IIS、特征权值与聚类过程，
-明确各符号的含义、边界情况及参数选择。
-
-在此描述动态离群点检测的完整流程，包括时间窗口、特征更新、
-聚类变化判断、离群点判定规则与复杂度分析。
-图\ref{fig:framework}使用原模板的 \texttt{figure*} 环境跨双栏显示，适合较宽的流程图。
-
-% 本组已选定拓展一：跨模态异常检测（无代码分析短文，暂不做，有余力再做）；若最终未完成，整合时删除本节。
-\section{拓展任务}
-\label{sec:extension}
-本组选做拓展一：跨模态异常检测（分析短文，无代码）；若未完成则删除本节。
-
-\subsection{问题分析}
-\label{sec:ext-problem}
-在此总结报告解决的问题、采用的方法、主要实验发现和存在的局限。
-
-需要跨栏表格时，可将 \texttt{table} 改为 \texttt{table*}，
-表格内容及三线表写法保持一致。
-
-异质信息网络是对多种类型的对象及其相互关系的抽象。
-在此填写报告的研究背景、问题定义、研究动机与主要贡献。
-
-\subsection{框架/方法设计}
-\label{sec:ext-method}
-普通变量使用数学斜体，例如 $x_i$ 和 $\alpha$；
-向量与张量使用黑斜体，例如 $\vect{x}$ 与 $\tensor{X}$。
-
-在此说明如何将不同类型的数据组织为张量索引树，解释节点、层次、
-时序信息与实体类型的对应关系。图\ref{fig:tree}给出可编辑的结构示意。
-
-在此描述直接项集 DIS、间接项集 IIS、特征权值与聚类过程，
-明确各符号的含义、边界情况及参数选择。
-
-\subsection{结果与讨论}
-\label{sec:ext-result}
-分析结果时，应结合具体数值说明现象、解释可能原因，
-并讨论结果的稳定性、局限性与适用条件。
-
-在此总结报告解决的问题、采用的方法、主要实验发现和存在的局限。
-
-需要跨栏表格时，可将 \texttt{table} 改为 \texttt{table*}，
-表格内容及三线表写法保持一致。
+第~\ref{sec:task1}~节至第~\ref{sec:task4}~节依次报告任务一至任务四，每节按评分点组织为问题描述与定义、数据与特征表示、方法、实验结果分析四部分；第~\ref{sec:extension}~节为拓展一的分析短文；第~\ref{sec:conclusion}~节总结全文并讨论局限与展望；附录~\ref{app:division}~给出小组分工。
+
+\endgroup
+\input{sections/task1}
+\input{sections/task2}
+\input{sections/task3}
+\input{sections/task4}
+\input{sections/extension}
 
 \FloatBarrier
 \section{总结与展望}
 \label{sec:conclusion}
-\label{sec:conclusion-body}
-本节介绍异质信息网络的表示方式、必要符号以及张量索引树的构建过程。
+\begingroup\sloppy
 
-普通变量使用数学斜体，例如 $x_i$ 和 $\alpha$；
-向量与张量使用黑斜体，例如 $\vect{x}$ 与 $\tensor{X}$。
+本报告围绕数据挖掘导论的四个必做任务与拓展一，完成了从数据处理、方法对比、消融到误差分析的全流程实验。所有结果均在统一协议下产生：每个配置由一份 YAML 描述并写入独立的 \texttt{results/} 目录，指标保存在 \texttt{metrics.json} 中，测试标签只在最终评估时读取一次。
 
-在此说明如何将不同类型的数据组织为张量索引树，解释节点、层次、
-时序信息与实体类型的对应关系。图\ref{fig:tree}给出可编辑的结构示意。
+任务一表明，该图像数据集在颜色、纹理和形状上高度可分：除 18 维 GLCM 外，从 $32\times32$ 像素到六种预训练骨干的所有特征，以及 KMeans、GMM、层次聚类、谱聚类等八种算法设定，都得到 ACC、NMI、ARI 全为 1.0000 的同一划分。在“所有方法同样好”的前提下，选择依据转向内部指标与代价：DINOv2 ViT-B/14 的 L2 特征配合 KMeans 在 10 个种子上 Silhouette 为 0.9088、stability 为 1.0，聚类仅耗时 1.85 s；L2$\to$PCA64$\to$L2 把维度压到 64 维后 Silhouette 升至 0.9328，而 PCA 白化与特征拼接都带来了明确的退化。
 
+任务二的 45 个配置呈现出清晰的梯度：全局手工特征的单类 AUROC 最高只有 0.8579，冻结深度特征的单类方法达到 0.96--0.98，有监督线性分类器在冻结特征上接近饱和（主方案 3 种子 macro AUROC 1.0000、AP 1.0000、F1 0.9712、Acc 0.9838），微调 ResNet-18 与 patch 方法为 0.98--0.99。消融表明训练增强、TTA 与分数融合的收益都在噪声范围内，阈值规则才是 F1 的主要杠杆；测试集只有 102 张（30 个异常），bootstrap 区间提示 1.0000 的 AUROC 不能解读为“方法完美”。
+
+任务三的增量建模让提升树在测试集上取得 RMSE 3.350 ppm、MAE 1.845 ppm、$R^2$ 0.9802，较持续性基线（RMSE 3.530 ppm）降低约 5.1\%。误差主要集中在浓度突变的窗口：相邻浓度变化小于 5 ppm 的 3452 个窗口 MAE 为 1.107 ppm，其余 427 个窗口的 MAE 达到 7.810 ppm，是后续改进的重点。
+
+任务四在只有正常样本的条件下比较了六种异常检测方法。鲁棒核密度估计以校准集 97.5\% 分位数定阈值，测试 AUROC 0.976、AP 0.803、F1 0.726（召回 0.872、精确率 0.621）；百分比标准化的 KDE 精确率更高（0.636），说明排序的改善没有转化为固定阈值下更高的 F1。第二个特征在测试集上的右尾偏移与 56 条重复正常记录提醒我们，阈值效果同时取决于分数排序与正常群体是否稳定。
+
+拓展一把任务二与任务四放在同一视角下：两者都需要先回答“拿谁作参照”，再回答“偏离多少才报警”。所提出的分组正常参照库、近邻打分与组内共形校准流程尚未运行，其价值在于把两个任务的阈值规则统一为可解释的尾部概率；校准集大小对可取值报警水平的限制以及正常群体漂移，是它落地前必须验证的两个问题。
+
+本工作仍有若干局限。任务一的数据完全可分，无法据此判断哪种深度特征在更难的数据上更好；任务二的测试集小、验证集每类仅 50 张，阈值与超参数估计的方差较大，结论限于 hazelnut 与 zipper 两类，patch 热力图缺少像素级标签只能定性；任务三的 MLP 在 35 轮训练预算内未收敛，且没有 GPU，未能与更深的时序模型比较；任务四的校准分位数与阈值规则是预先固定的，未尝试按实际复核成本选择报警水平。后续工作可以在更多异常类别与像素级标注上验证任务二的方法，用交叉验证稳定阈值选择，为任务三探索对浓度突变更敏感的特征与损失函数，并在多组数据上实际运行拓展一的统一流程、检验其误报率是否接近名义水平。
+
+\endgroup
 
 \bibliographystyle{ACM-Reference-Format}
 \bibliography{bib/course-report-references}
@@ -467,19 +131,19 @@ $\phi:V\to\mathcal A$ 与 $\psi:E\to\mathcal R$ 分别表示对象类型与关�
 \appendix
 \section{小组分工}
 \label{app:division}
-\begin{center}
-\captionof{table}{小组成员及分工}
-\label{tab:division}
-\setlength{\tabcolsep}{3.5pt}
-\begin{tabular}{llp{3.4cm}c}
-  \toprule
-  姓名 & 学号 & 负责内容 & 工作量占比\\
-  \midrule
-  吴昌骏 & 24371379 & 任务一、任务二；仓库文档与报告整合 & 50\%\\
-  林绍宁 & 24373146 & 任务三、任务四；拓展一（有余力再做） & 50\%\\
-  \bottomrule
-\end{tabular}
-\end{center}
-
-表中工作量占比之和为 100\%，提交前按实际贡献确认最终百分比。
+\begin{table}[htbp]
+  \centering
+  \caption{小组成员及分工}
+  \label{tab:division}
+  \setlength{\tabcolsep}{3.5pt}
+  \begin{tabular}{llp{3.1cm}c}
+    \toprule
+    姓名 & 学号 & 负责内容 & 工作量占比\\
+    \midrule
+    吴昌骏 & 24371379 & 任务一、任务二；\newline 仓库文档与报告整合 & 50\%\\
+    林绍宁 & 24373146 & 任务三、任务四；\newline 拓展一 & 50\%\\
+    \bottomrule
+  \end{tabular}
+\end{table}
+两人工作量各占 50\%，已由两位成员确认。
 \end{document}
