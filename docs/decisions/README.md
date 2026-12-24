@@ -15,4 +15,4 @@
 |---|---|---|---|
 | [0001](0001-repo-layout-and-ownership.md) | 按数据模态划分工作流与仓库布局 | Accepted | 2026-12-21 |
 | [0002](0002-optional-task-policy.md) | 拓展作业策略：暂缓决策、时间盒与 Go/No-Go | Superseded by 0003 | 2026-12-21 |
-| [0003](0003-extension-choice.md) | 拓展作业选定拓展一（跨模态异常检测），暂缓至有余力再做 | Accepted | 2026-12-21 |
+| [0003](0003-extension-choice.md) | 拓展作业选定拓展一（跨模态异常检测），暂缓至有余力再做（已执行完成，PR #5） | Accepted（已完成） | 2026-12-21 |

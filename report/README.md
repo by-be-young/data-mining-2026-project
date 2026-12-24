@@ -49,7 +49,7 @@ cd report
 |---|---|---|
 | `report/course-report.tex` | 吴昌骏（整合人） | 主文件：合并章节、统稿、格式与编译 |
 | `report/sections/task1.tex`、`task2.tex` | 吴昌骏 | 任务 1、2 章节初稿 |
-| `report/sections/task3.tex`、`task4.tex`、`extension.tex` | 林绍宁 | 任务 3、4 章节初稿；拓展一章节（暂不做，有余力再写） |
+| `report/sections/task3.tex`、`task4.tex`、`extension.tex` | 林绍宁 | 任务 3、4 章节初稿；拓展一章节（已完成，已并入 `main`） |
 | `report/figures/taskN/` | 对应任务 owner | 最终报告图（矢量 PDF 优先） |
 | `report/bib/course-report-references.bib` | 吴昌骏整合 | 其他人通过 Issue / PR 评论提供真实文献条目 |
 | `report/styles/`、`report/fonts/`、`report/latexmkrc`、`report/build-course-report.sh` | 不修改 | 模板基础设施；字体约 42 MB 属已批准的入库例外 |
@@ -61,7 +61,8 @@ cd report
 - 所有数字须可追溯到 `tasks/<task>/results/<exp_id>/metrics.json`；图必须由脚本生成并在 `report_assets/summary.md` 记录生成命令。
 - 更多细则见 [`docs/report-guide.md`](../docs/report-guide.md)。
 
-## 当前状态（2026-12-21）
+## 当前状态（2026-12-24）
 
-- 模板已入库并改造为两位作者（学号/院系已补全）；**尚未写任何报告正文**。
-- `sections/` 与 `figures/` 目前只有说明文件；章节初稿计划 12/23 起由各 owner 写入，12/25 起整合。
+- 模板已入库并改造为两位作者（学号/院系已补全）。
+- 五个章节初稿均已并入 `main`：`task1.tex`（5 图）、`task2.tex`（8 图）、`task3.tex`（1 图）、`task4.tex`（1 图）、`extension.tex`（分析短文，无图）；各章独立编译通过。
+- `course-report.tex` 仍是模板占位稿，尚未用 `\input` 合并章节；统稿时替换占位段、补 `bates2021outliers` 文献条目并全量编译。

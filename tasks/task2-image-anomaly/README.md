@@ -6,7 +6,7 @@
 | 分支 | `task2-image-anomaly` |
 | 上下文包 | [`docs/tasks/task2-image-anomaly.md`](../../docs/tasks/task2-image-anomaly.md) |
 | 数据 | `data/raw/DM_2026_Dataset/Image_Anomaly_Detection/`（hazelnut、zipper，共 602 张） |
-| 状态 | IN_REVIEW（PR 待林绍宁复核，见 [`docs/status.md`](../../docs/status.md)） |
+| 状态 | DONE（PR #4 已并入 `main`，见 [`docs/status.md`](../../docs/status.md)） |
 | 当前最佳 exp_id | `20261222-1634_e2_dinov2_vits14_logreg`（主方案：DINOv2 ViT-S/14 + 标准化 + LogReg） |
 | 核心指标（macro AUROC / AP / F1） | 1.0000±0.0000 / 1.0000±0.0000 / 0.9712±0.0082（3 seeds）；P 0.9896、R 0.9556、Acc 0.9838 |
 | 预注册主骨干对照 | `20261222-1633_e2_dinov2_vitb14_logreg`（DINOv2 ViT-B/14 + LogReg）：AUROC 0.9994±0.0004、AP 0.9986±0.0010、F1 0.9176±0.0544 |

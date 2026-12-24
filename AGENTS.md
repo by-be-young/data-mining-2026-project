@@ -7,14 +7,14 @@
 
 - 课程：数据挖掘导论 2026 大作业（北京航空航天大学）。
 - 截止：**2026-12-27（周日）23:59**（校历第 16 周周日）。
-- 当前阶段：**文档与协作框架就绪，尚未写代码**（以 `docs/status.md` 为准）。
-- 分值：4 个必做任务各 25 分（共 100）；拓展作业已选定**拓展一（跨模态异常检测，无代码分析短文）**，暂不做、有余力再做（ADR-0003）；不选做拓展二 FinanceQA。
+- 当前阶段：**4 个必做任务与拓展一均已完成并并入 `main`，报告统稿与提交包整理进行中**（以 `docs/status.md` 为准）。
+- 分值：4 个必做任务各 25 分（共 100）；拓展作业已选**拓展一（跨模态异常检测，无代码分析短文）**并已完成（ADR-0003，PR #5）；不选做拓展二 FinanceQA。
 - 成员与所有权：
 
 | 成员 | GitHub | 职责 | 负责目录 / 任务 |
 |---|---|---|---|
 | 吴昌骏 | `by-be-young` | 仓库与文档维护、报告整合 | `tasks/task1-cluster/`、`tasks/task2-image-anomaly/`；`report/course-report.tex`、`report/bib/`；仓库级文档 |
-| 林绍宁 | `Derawaze` | 拓展一撰写（有余力再做） | `tasks/task3-weather-forecast/`、`tasks/task4-thyroid/`、`tasks/extension-cross-modal/`（占位，暂不做）；对应报告章节 |
+| 林绍宁 | `Derawaze` | 拓展一撰写 | `tasks/task3-weather-forecast/`、`tasks/task4-thyroid/`、`tasks/extension-cross-modal/`（分析短文，无代码）；对应报告章节 |
 
 ## 1. 开工前必读（按顺序）
 
@@ -37,7 +37,7 @@
    - 任务 2：`image_anomaly_labels.json` 只含测试集 102 张的标签，**只在最终评估时使用**；模型/阈值/超参只能用训练集（含训练集内验证切分）确定。
    - 任务 3：按时间顺序划分训练/验证/测试；标准化、缺失处理等只能在训练段拟合；不得打乱时间顺序制造泄漏。
    - 任务 4：`test-set.csv` 的 `label` 列只用于最终评估；模型拟合、超参与阈值只能基于 `train-set.csv`（`label` 列不得出现在训练/选型流程中）。
-   - 拓展一（暂不做，有余力启动后）：无代码，只写 `report/sections/extension.tex`；只能引用任务 2、4 已冻结的最终结果，不得改动其目录/结果或写入未记录数字；不选做 FinanceQA。
+   - 拓展一（已完成，无代码分析短文）：只写 `report/sections/extension.tex`；只能引用任务 2、4 已冻结的最终结果，不得改动其目录/结果或写入未记录数字；不选做 FinanceQA。
 3. **禁止编造结果**：任何出现在 README、报告、图表、总结里的数字，必须能追溯到 `tasks/<task>/results/<exp_id>/metrics.json`。没有结果就写 `—` 或 `TODO`，不要填占位数字假装结果。
 4. **目录隔离**：只写自己 owner 的目录与文件；**不要修改他人任务目录**。共享文件（根目录 `README.md`、`AGENTS.md`、`docs/` 公共文档、`report/course-report.tex`、`report/bib/`）由吴昌骏维护，其他人通过 Issue 或 PR 评论提议；`docs/status.md` 中任务 owner 只能更新自己的行并追加工作日志。
 5. **一文件一写者**：同一时间一个文件/分支只有一个写作者；禁止两人在同一分支提交；不 force-push `main`；不重写已推送的公共历史。
@@ -48,7 +48,7 @@
 
 1. 同步与建分支：
    - `git pull --rebase origin main`
-   - 在任务分支工作（`task1-cluster` / `task2-image-anomaly` / `task3-weather-forecast` / `task4-thyroid` / `ext-cross-modal`（仅启动拓展一时）），或从 main 新建 `taskN/<短描述>` 分支。分支规则见 `docs/task-division.md`。
+   - 四个任务分支（`task1-cluster` / `task2-image-anomaly` / `task3-weather-forecast` / `task4-thyroid`）与 `ext-cross-modal` 均已合并；后续改动从 `main` 新建短期分支（`docs/<主题>`、`taskN/<短描述>`）。分支规则见 `docs/task-division.md`。
 2. 确认现状：读 `docs/status.md` 与任务 README 的"下一步"。
 3. 小步提交：代码 + 配置 + `results/<exp_id>/metrics.json` + 更新任务 README 实验日志 + 报告片段（如有）。
 4. 自检：逐条对照任务上下文包"交付物与验收清单"和 `docs/experiment-protocol.md`"结果记录清单"。
@@ -58,7 +58,7 @@
 
 ## 4. 环境与命令
 
-**当前仓库尚无代码。** 某个任务落地代码后，其 owner 必须在该任务 `README.md` 顶部"环境与运行"补全：
+四个必做任务均已落地代码，环境与运行命令见各任务 `README.md`（入口摘要见下表）。任务 `README.md` 顶部"环境与运行"写明：
 
 - 环境创建与依赖安装命令（任务级 `requirements.txt`，Python 3.11+）
 - 数据前置条件（`data/raw/DM_2026_Dataset/...`）
@@ -69,11 +69,11 @@
 
 | 任务 | 目录 | 入口命令 | 维护人 |
 |---|---|---|---|
-| 任务 1 | `tasks/task1-cluster/` | 待补充 | 吴昌骏 |
-| 任务 2 | `tasks/task2-image-anomaly/` | 待补充 | 吴昌骏 |
-| 任务 3 | `tasks/task3-weather-forecast/` | 待补充 | 林绍宁 |
-| 任务 4 | `tasks/task4-thyroid/` | 待补充 | 林绍宁 |
-| 拓展一 | `tasks/extension-cross-modal/` | 不写代码（分析短文，暂不做） | 林绍宁（有余力再做） |
+| 任务 1 | `tasks/task1-cluster/` | `python tasks/task1-cluster/run_experiment.py --config tasks/task1-cluster/configs/e2_dinov2_vitb14_kmeans.yaml`（目录内另有 `python -m src.run_batch "*.yaml"` 全量入口） | 吴昌骏 |
+| 任务 2 | `tasks/task2-image-anomaly/` | `python tasks/task2-image-anomaly/run_experiment.py --config tasks/task2-image-anomaly/configs/e2_dinov2_vits14_logreg.yaml`（目录内另有 `python -m src.run_batch "*.yaml"` 全量入口） | 吴昌骏 |
+| 任务 3 | `tasks/task3-weather-forecast/` | `python tasks/task3-weather-forecast/src/run.py` | 林绍宁 |
+| 任务 4 | `tasks/task4-thyroid/` | `python tasks/task4-thyroid/src/run.py` | 林绍宁 |
+| 拓展一 | `tasks/extension-cross-modal/` | 不写代码（分析短文，已完成） | 林绍宁 |
 
 ## 5. 结果与报告的一致性
 
@@ -85,11 +85,11 @@
 
 | 任务 | 上下文包 | 工作目录 | Owner | 分支 |
 |---|---|---|---|---|
-| 任务 1 图像聚类 | `docs/tasks/task1-cluster.md` | `tasks/task1-cluster/` | 吴昌骏 | `task1-cluster` |
-| 任务 2 图像异常检测 | `docs/tasks/task2-image-anomaly.md` | `tasks/task2-image-anomaly/` | 吴昌骏 | `task2-image-anomaly` |
-| 任务 3 时序预测 | `docs/tasks/task3-weather-forecast.md` | `tasks/task3-weather-forecast/` | 林绍宁 | `task3-weather-forecast` |
-| 任务 4 无监督疾病判断 | `docs/tasks/task4-thyroid.md` | `tasks/task4-thyroid/` | 林绍宁 | `task4-thyroid` |
-| 拓展一 跨模态异常检测（已选定，暂不做） | `docs/tasks/extension-cross-modal.md` | `tasks/extension-cross-modal/` | 林绍宁（有余力再做） | `ext-cross-modal`（若启动） |
+| 任务 1 图像聚类 | `docs/tasks/task1-cluster.md` | `tasks/task1-cluster/` | 吴昌骏 | `task1-cluster`（已合并） |
+| 任务 2 图像异常检测 | `docs/tasks/task2-image-anomaly.md` | `tasks/task2-image-anomaly/` | 吴昌骏 | `task2-image-anomaly`（已合并） |
+| 任务 3 时序预测 | `docs/tasks/task3-weather-forecast.md` | `tasks/task3-weather-forecast/` | 林绍宁 | `task3-weather-forecast`（已合并） |
+| 任务 4 无监督疾病判断 | `docs/tasks/task4-thyroid.md` | `tasks/task4-thyroid/` | 林绍宁 | `task4-thyroid`（已合并） |
+| 拓展一 跨模态异常检测（已完成） | `docs/tasks/extension-cross-modal.md` | `tasks/extension-cross-modal/` | 林绍宁 | `ext-cross-modal`（已合并删除） |
 
 ## 7. 提交前总检查（12/26 起逐项确认）
 
@@ -104,4 +104,4 @@
 ## 8. 文档维护
 
 - 修改本文件需 PR 并经另一名成员同意；涉及分工/架构的变更同步写入 `docs/decisions/`。
-- 本文件最后更新：2026-12-21（初始化；同步成员信息与拓展一选题）。
+- 本文件最后更新：2026-12-24（同步 4 个必做任务与拓展一完成状态、各任务入口命令）。

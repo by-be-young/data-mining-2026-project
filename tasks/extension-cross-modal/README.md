@@ -1,6 +1,6 @@
 # 拓展一　跨模态异常检测
 
-林绍宁撰写，吴昌骏复核。分支 `ext-cross-modal`，状态 IN_REVIEW。
+林绍宁撰写，吴昌骏复核。分支 `ext-cross-modal`，状态 **DONE**（PR #5 已 Squash merge 到 `main`，`228296f`，2026-12-22；远程分支已删除）。
 
 [报告章节](../../report/sections/extension.tex) 从拉链图像的漏检和甲状腺记录的误报出发，讨论如何让不同模态共用一套报警规则。我们为榛子、拉链和甲状腺记录分别建立正常参照库，按最近邻距离打分，再用各组独立的正常校准集计算尾部排名。图像保留局部特征，表格保留完整的六维组合。
 
@@ -18,9 +18,9 @@
 
 ## 报告整合
 
-用 `\input{sections/extension}` 替换主文件中拓展任务的整段占位内容。章节已包含节标题和 `sec:extension` 标签。
+统稿时用 `\input{sections/extension}` 替换主文件 `report/course-report.tex` 中拓展任务的整段占位内容（当前 `main` 上主文件仍为占位稿）。章节已包含节标题和 `sec:extension` 标签。
 
-局部特征库引用已有的 [Roth 等，CVPR 2022](https://arxiv.org/abs/2106.08265)。校准方法引用 [Bates 等，Testing for Outliers with Conformal p-values](https://arxiv.org/abs/2104.08279)，目前以脚注给出。统稿时可用 PR 附带的 BibTeX 条目替换脚注。
+局部特征库引用已有的 [Roth 等，CVPR 2022](https://arxiv.org/abs/2106.08265)（`roth2022`，已在 bib 中）。校准方法引用 [Bates 等，Testing for Outliers with Conformal p-values](https://arxiv.org/abs/2104.08279)，目前以脚注给出；统稿时把 PR 附带的 BibTeX 条目加入 `report/bib/course-report-references.bib`（`bates2021outliers`）并用 `\cite` 替换脚注。
 
 ## 排版复核
 

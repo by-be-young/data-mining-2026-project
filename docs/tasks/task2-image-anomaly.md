@@ -5,8 +5,8 @@
 | 分值 | 25 分（2.0 形式化 5 / 2.1 图像特征 5 / 2.2 模型与设计思想 10 / 2.3 评估 5） |
 | Owner | 吴昌骏（@by-be-young） |
 | 工作目录 | `tasks/task2-image-anomaly/` |
-| 分支 | `task2-image-anomaly` |
-| 当前状态 | 未开始（见 `docs/status.md`） |
+| 分支 | `task2-image-anomaly`（已并入 `main`，PR #4） |
+| 当前状态 | DONE（见 `docs/status.md`）；主方案 `20261222-1634_e2_dinov2_vits14_logreg` |
 | 数据 | `data/raw/DM_2026_Dataset/Image_Anomaly_Detection/`（来源 `Image_Anomaly_Detection.zip`） |
 
 > 开工前先读：`AGENTS.md`、`docs/data.md` 第 4 节、`docs/experiment-protocol.md` 第 2 节任务 2。

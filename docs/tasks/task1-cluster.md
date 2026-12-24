@@ -5,8 +5,8 @@
 | 分值 | 25 分（1.0 形式化 5 / 1.1 图像特征 5 / 1.2 聚类算法 10 / 1.3 评估 5） |
 | Owner | 吴昌骏（@by-be-young） |
 | 工作目录 | `tasks/task1-cluster/` |
-| 分支 | `task1-cluster` |
-| 当前状态 | 未开始（见 `docs/status.md`） |
+| 分支 | `task1-cluster`（已并入 `main`，PR #1） |
+| 当前状态 | DONE（见 `docs/status.md`）；主方案 `20261221-2050_e2_dinov2_vitb14_kmeans` |
 | 数据 | `data/raw/DM_2026_Dataset/Cluster/`（来源 `Cluster.zip`） |
 
 > 开工前先读：`AGENTS.md`、`docs/data.md` 第 3 节、`docs/experiment-protocol.md` 第 2 节任务 1。

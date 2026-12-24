@@ -5,8 +5,8 @@
 | 分值 | 25 分（4.0 形式化 5 / 4.1 方法选择与理由 5 / 4.2 模型实现与训练 10 / 4.3 评估 5） |
 | Owner | 林绍宁（@Derawaze） |
 | 工作目录 | `tasks/task4-thyroid/` |
-| 分支 | `task4-thyroid` |
-| 当前状态 | 未开始（见 `docs/status.md`） |
+| 分支 | `task4-thyroid`（已并入 `main`，PR #3） |
+| 当前状态 | DONE（见 `docs/status.md`）；实验 `20261221-2123_thyroid` |
 | 数据 | `data/raw/DM_2026_Dataset/thyroid/`（来源 `thyroid.zip`） |
 
 > 开工前先读：`AGENTS.md`、`docs/data.md` 第 6 节、`docs/experiment-protocol.md` 第 2 节任务 4。

@@ -87,7 +87,7 @@
 - train / test 规则：train 的问题、参考答案与评测反馈可用于开发优化；**test 的参考答案与评分反馈不得用于设计方法或生成回答**；test 需固定方法后自动一次完成全部 19 题，先保存整批预测与日志，再运行 `evaluation_only/evaluate.py` 独立评测。
 - 提交：系统代码与运行说明、数据准备方法、prompt/Skill/memory 初始版本、train/test 预测、真实工具日志、运行配置与依赖版本、模型用量与耗时、独立评测结果与实验分析。
 
-详细数据见 [docs/data.md](data.md) 第 7 节。**本组已选定拓展一（跨模态异常检测），暂不做、有余力再做（见 [ADR-0003](decisions/0003-extension-choice.md)）；不选做拓展二 FinanceQA Agent。**
+详细数据见 [docs/data.md](data.md) 第 7 节。**本组已选定并完成拓展一（跨模态异常检测，分析短文，`report/sections/extension.tex`，2026-12-22 并入 `main`，见 [ADR-0003](decisions/0003-extension-choice.md)）；不选做拓展二 FinanceQA Agent。**
 
 ## 4. 提交要求
 

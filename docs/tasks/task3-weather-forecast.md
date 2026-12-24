@@ -5,8 +5,8 @@
 | 分值 | 25 分（3.0 形式化 5 / 3.1 预处理 + 划分 5 / 3.2 模型与设计思想 10 / 3.3 评估 5） |
 | Owner | 林绍宁（@Derawaze） |
 | 工作目录 | `tasks/task3-weather-forecast/` |
-| 分支 | `task3-weather-forecast` |
-| 当前状态 | 未开始（见 `docs/status.md`） |
+| 分支 | `task3-weather-forecast`（已并入 `main`，PR #2） |
+| 当前状态 | DONE（见 `docs/status.md`）；实验 `20261221-2123_weather-forecast` |
 | 数据 | `data/raw/DM_2026_Dataset/weather.csv` |
 
 > 开工前先读：`AGENTS.md`、`docs/data.md` 第 5 节、`docs/experiment-protocol.md` 第 2 节任务 3。

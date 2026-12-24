@@ -2,19 +2,19 @@
 
 > 每次工作会话结束前更新：① 自己的任务行；② 在文末追加一条工作日志。
 > 状态取值：`TODO`（未开始）/ `IN_PROGRESS`（进行中）/ `IN_REVIEW`（待复核）/ `BLOCKED`（阻塞）/ `DONE`（完成）/ `DEFERRED`（暂缓，有余力再做）/ `PENDING_DECISION`（待决策）。
-> 最近更新：2026-12-22（吴昌骏）。
+> 最近更新：2026-12-24（吴昌骏）。
 
 ## 1. 总览
 
 | 模块 | Owner | 状态 | 当前分支 | 最新 exp_id | 关键结果 | 下一步 | 阻塞 |
 |---|---|---|---|---|---|---|---|
-| 仓库与文档 | 吴昌骏 | DONE | `main` | — | 私有仓库 + 文档体系 + 报告模板已就绪；两人信息已补全；拓展一已选定（ADR-0003） | 两人 clone 并准备数据 | 无 |
+| 仓库与文档 | 吴昌骏 | DONE | `main` | — | 私有仓库 + 文档体系 + 报告模板已就绪；两人信息已补全；2026-12-24 全仓文档已同步为任务 1–4 与拓展一全部完成状态 | 提交包准备（见提交包行） | 无 |
 | 任务 1 图像聚类 | 吴昌骏 | DONE | `main` | `20261221-2050_e2_dinov2_vitb14_kmeans` | E0–E4 共 31 个配置全部完成（干净提交 `0663a02`）：主方案 DINOv2 ViT-B/14（L2）+ KMeans 10 seeds ACC/NMI/ARI 1.0000、Silhouette 0.9088、stability 1.0；PCA64 变体 `20261221-2051_e4_dinov2_pca64_l2_kmeans` Silhouette 0.9328；PCA 白化崩溃（ACC 0.43–0.62）、GLCM 0.9267 为唯一未满分 | 已并入 `main`（#1，林绍宁复核通过）；待 12/25 统稿编译 | 无 |
-| 任务 2 图像异常检测 | 吴昌骏 | IN_REVIEW | `task2-image-anomaly` | `20261222-1634_e2_dinov2_vits14_logreg` | E0–E4 共 45 个现行配置完成（43 个干净提交 `4564205`；2 个 OCSVM 配置修复阈值生成舍入与 CSV 精度后按原配置重导出于 `4a68cd7`，旧记录保留，3 seeds 指标不变）：主方案 DINOv2 ViT-S/14（原图特征）+ LogReg 3 seeds macro AUROC 1.0000、AP 1.0000、F1 0.9712±0.0082、Acc 0.9838；预注册对照 ViT-B/14 + LogReg AUROC 0.9994、F1 0.9176；E0 最佳 PCA 重构 AUROC 0.8578、E1 最佳 Mahalanobis 0.9705、E3 最佳 ResNet-18 联合微调 0.9958；E4 消融无单项显著超过主配置 | PR #4 复核意见已修复并推送（CSV `.17g`、原始阈值、回读测试、`task2.tex` 第 179 行修正），待林绍宁确认后合并；待 12/25 统稿编译 | 无 |
+| 任务 2 图像异常检测 | 吴昌骏 | DONE | `main` | `20261222-1634_e2_dinov2_vits14_logreg` | E0–E4 共 45 个现行配置完成（43 个干净提交 `4564205`；2 个 OCSVM 配置修复阈值生成舍入与 CSV 精度后按原配置重导出于 `4a68cd7`，旧记录保留，3 seeds 指标不变）：主方案 DINOv2 ViT-S/14（原图特征）+ LogReg 3 seeds macro AUROC 1.0000、AP 1.0000、F1 0.9712±0.0082、Acc 0.9838；预注册对照 ViT-B/14 + LogReg AUROC 0.9994、F1 0.9176；E0 最佳 PCA 重构 AUROC 0.8578、E1 最佳 Mahalanobis 0.9705、E3 最佳 ResNet-18 联合微调 0.9958；E4 消融无单项显著超过主配置 | 已并入 `main`（#4，`27a1630`）；待 12/25 统稿编译 | 无 |
 | 任务 3 时序预测 | 林绍宁 | DONE | `main` | `20261221-2123_weather-forecast` | RMSE 3.350 ppm，MAE 1.845 ppm，R² 0.9802 | 已并入 `main`（#2）；待 12/25 统稿编译 | 无 |
 | 任务 4 无监督疾病判断 | 林绍宁 | DONE | `main` | `20261221-2123_thyroid` | AUROC 0.9760，AP 0.8028，F1 0.7257 | 已并入 `main`（#3）；待 12/25 统稿编译 | 无 |
 | 拓展一 跨模态异常检测 | 林绍宁 | DONE | `main` | 复用任务 2、4 | 分组近邻打分与正常样本校准（分析短文，未新增实验） | 已并入 `main`（#5，`228296f`）；统稿时替换占位段、加入 `bates2021outliers` 并改 `\cite` | 无 |
-| 报告 | 吴昌骏（整合） | IN_PROGRESS | `main` | — | 模板已改造为两位作者并补全学号/院系；任务一 `task1.tex` + 5 图、任务三 `task3.tex` + 1 图、任务四 `task4.tex` + 1 图初稿已并入 `main`（任务一初稿独立编译通过，0 overfull）；任务二 `task2.tex` 初稿 + 8 图已完成（独立编译通过，0 overfull） | 12/23–12/25 补齐任务二章节与图，整合 `course-report.tex` 并编译检查 | 无 |
+| 报告 | 吴昌骏（整合） | IN_PROGRESS | `main` | — | 模板已改造为两位作者并补全学号/院系；五个章节初稿均已并入 `main`：任务一 `task1.tex` + 5 图、任务二 `task2.tex` + 8 图、任务三 `task3.tex` + 1 图、任务四 `task4.tex` + 1 图、拓展一 `extension.tex`（无图），各章独立编译通过；主文件 `course-report.tex` 仍为模板占位稿 | 整合 `course-report.tex`：替换各章占位段（`\input{sections/taskN}` 与 `\input{sections/extension}`）、补 `bates2021outliers` 并改 `\cite`、写摘要/引言/总结、全量编译检查 | 无 |
 | 提交包 | 吴昌骏 | TODO | — | — | — | 12/26 演练、12/27 18:00 前提交 | 无 |
 
 ## 2. 各任务实验最佳结果（有结果后填写）
@@ -50,6 +50,8 @@
 - 2026-12-22 | 林绍宁 | [拓展一 PR #5](https://github.com/by-be-young/data-mining-2026-project/pull/5) 按复核意见修正实验编号断行与段落标题标点。主报告副本编译通过，附录分工表分页待统稿复查。
 
 - 2026-12-22 | 吴昌骏 | **复核 PR #5（拓展一）并 Approve，随后 Squash merge（`228296f`），已删除远程分支 `ext-cross-modal`**：初核指出 `extension.tex`「结果来源」段两个长 exp_id 在 pdfLaTeX + acmart 双栏下 `\texttt{\_\allowbreak}` 不断行（`Overfull \hbox` 46.05pt 出界）、3 处 `\paragraph{...。}` 被自动追加句点（渲染为「。 .」），要求修改；林绍宁提交 `88d13ac`（改 `\nolinkurl`、删除标题内句号）后，在 `course-report.tex` 副本中把占位段替换为 `\input{sections/extension}` 重新用 pdfLaTeX + BibTeX + pdfLaTeX 编译（6 页）：`Overfull \hbox` 消失、无未解析引用、编号在栏内、标题单句点，数字与任务二/四冻结 `metrics.json` 复核一致。统稿待办：把 Bates 脚注（arXiv:2104.08279）加入 `report/bib` 并改 `\cite{bates2021outliers}`；附录分工表跨页 `Overfull \vbox` 26.46pt 来自当前占位稿分页，统稿后复查。
+
+- 2026-12-24 | 吴昌骏 | **文档同步（拓展一与任务二完成状态）**：`main` 上任务二已并入（PR #4，`27a1630`）、拓展一已并入（PR #5，`228296f`），全仓文档清理“暂不做/有余力再做/未开始/尚未写代码”等过期表述——更新根 `README.md`、`AGENTS.md`（阶段、成员职责、各任务入口命令、上下文包索引）、`tasks/README.md`、`docs/tasks/README.md` 与任务 1–4 上下文包状态行、`docs/tasks/extension-cross-modal.md`（改为已完成并记录验收与统稿待办）、`tasks/extension-cross-modal/README.md`、`docs/decisions/0003-extension-choice.md`（补执行结果、勾选启动检查清单）与 ADR 索引、`docs/experiment-protocol.md`、`docs/roadmap.md`、`docs/task-division.md`、`docs/architecture.md`、`docs/report-guide.md`、`docs/submission.md`、`docs/requirements.md`、`report/README.md`、`report/sections/README.md`、`report/figures/README.md`、任务一/二 README 状态行；本看板任务二行改为 DONE（`main`）、报告行更新为五章初稿齐备待统稿。未改动任何代码、结果、报告 `.tex` 与 bib。
 
 ## 4. 待决事项
 

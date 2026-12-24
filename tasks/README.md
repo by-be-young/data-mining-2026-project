@@ -4,15 +4,15 @@
 
 | 任务 | 目录 | Owner | 分支 | 上下文包 | 状态 |
 |---|---|---|---|---|---|
-| 任务 1 图像聚类（25 分） | `tasks/task1-cluster/` | 吴昌骏 | `task1-cluster` | `docs/tasks/task1-cluster.md` | 未开始 |
-| 任务 2 图像异常检测（25 分） | `tasks/task2-image-anomaly/` | 吴昌骏 | `task2-image-anomaly` | `docs/tasks/task2-image-anomaly.md` | 未开始 |
-| 任务 3 时序预测（25 分） | `tasks/task3-weather-forecast/` | 林绍宁 | `task3-weather-forecast` | `docs/tasks/task3-weather-forecast.md` | 未开始 |
-| 任务 4 无监督疾病判断（25 分） | `tasks/task4-thyroid/` | 林绍宁 | `task4-thyroid` | `docs/tasks/task4-thyroid.md` | 未开始 |
-| 拓展一 跨模态异常检测（已选定，+10 分，暂不做） | `tasks/extension-cross-modal/` | 林绍宁（有余力再做） | `ext-cross-modal`（若启动） | `docs/tasks/extension-cross-modal.md` | DEFERRED（有余力再做） |
+| 任务 1 图像聚类（25 分） | `tasks/task1-cluster/` | 吴昌骏 | `task1-cluster`（已合并） | `docs/tasks/task1-cluster.md` | DONE（PR #1） |
+| 任务 2 图像异常检测（25 分） | `tasks/task2-image-anomaly/` | 吴昌骏 | `task2-image-anomaly`（已合并） | `docs/tasks/task2-image-anomaly.md` | DONE（PR #4） |
+| 任务 3 时序预测（25 分） | `tasks/task3-weather-forecast/` | 林绍宁 | `task3-weather-forecast`（已合并） | `docs/tasks/task3-weather-forecast.md` | DONE（PR #2） |
+| 任务 4 无监督疾病判断（25 分） | `tasks/task4-thyroid/` | 林绍宁 | `task4-thyroid`（已合并） | `docs/tasks/task4-thyroid.md` | DONE（PR #3） |
+| 拓展一 跨模态异常检测（+10 分，分析短文） | `tasks/extension-cross-modal/` | 林绍宁 | `ext-cross-modal`（已合并删除） | `docs/tasks/extension-cross-modal.md` | DONE（PR #5） |
 
 ## 当前状态
 
-**尚未写代码。** 各任务目录目前只有 `README.md` 作为占位与入口；开始实现后，由 owner 按 `docs/architecture.md` 落地 `configs/`、`src/`、`results/`、`figures/`、`report_assets/`，并立即把环境与一键运行命令写进对应 `README.md`。
+**四个必做任务与拓展一均已完成并并入 `main`。** 每个任务目录含 `configs/`、`src/`、`results/`、`figures/`、`report_assets/`，环境与一键运行命令见各任务 `README.md`；`tasks/extension-cross-modal/` 为无代码分析短文，仅有 `README.md`。
 
 ## 规则速记
 

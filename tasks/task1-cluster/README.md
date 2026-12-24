@@ -6,7 +6,7 @@
 | 分支 | `task1-cluster` |
 | 上下文包 | [`docs/tasks/task1-cluster.md`](../../docs/tasks/task1-cluster.md) |
 | 数据 | `data/raw/DM_2026_Dataset/Cluster/` |
-| 状态 | IN_REVIEW（PR 待林绍宁复核，见 [`docs/status.md`](../../docs/status.md)） |
+| 状态 | DONE（PR #1 已并入 `main`，见 [`docs/status.md`](../../docs/status.md)） |
 | 当前最佳 exp_id | `20261221-2050_e2_dinov2_vitb14_kmeans`（主方案：DINOv2 ViT-B/14 + L2 + KMeans） |
 | 核心指标（ACC / NMI / ARI） | 1.0000 / 1.0000 / 1.0000（10 seeds，std 0）；Silhouette 0.9088；CH 1100.9；DB 0.5162 |
 | 内部指标最优变体 | `20261221-2051_e4_dinov2_pca64_l2_kmeans`（L2→PCA64→L2→KMeans，64 维）：ACC 1.0000，Silhouette 0.9328 |

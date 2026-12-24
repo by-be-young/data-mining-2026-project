@@ -1,6 +1,6 @@
 # 仓库架构与工程约定
 
-> 状态：设计定稿（2026-12-21），代码尚未开始。所有后续代码、实验与报告产物按本文件约定落位。
+> 状态：设计定稿（2026-12-21）；4 个必做任务与拓展一均已落地并并入 `main`（2026-12-24 同步）。所有代码、实验与报告产物按本文件约定落位。
 > 维护人：吴昌骏；变更需 PR 并经另一名成员同意（重大变更记入 `docs/decisions/`）。
 
 ## 1. 设计原则
@@ -36,7 +36,7 @@
 │   ├── task2-image-anomaly/      # Owner: 吴昌骏
 │   ├── task3-weather-forecast/   # Owner: 林绍宁
 │   ├── task4-thyroid/            # Owner: 林绍宁
-│   └── extension-cross-modal/    # Owner: 林绍宁（拓展一，有余力再做；当前仅占位 README）
+│   └── extension-cross-modal/    # Owner: 林绍宁（拓展一，无代码分析短文，已完成；仅 README）
 ├── shared/                       # 预留公共工具（当前为空，见 shared/README.md）
 ├── report/                       # 课程报告工程
 │   ├── course-report.tex         # 主文件（仅吴昌骏整合修改）

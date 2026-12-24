@@ -8,12 +8,12 @@
 | 成员 | GitHub | 职责 | 负责内容 | 占比（拟） |
 |---|---|---|---|---|
 | 吴昌骏 | `by-be-young` | 仓库与文档维护 / 报告整合 | 任务 1 图像聚类、任务 2 图像异常检测；仓库与文档治理；报告统稿、编译与最终提交；交叉复核任务 3、4 | 50% |
-| 林绍宁 | `Derawaze` | 拓展一撰写（有余力再做） | 任务 3 时间序列预测、任务 4 无监督疾病判断；拓展一（跨模态异常检测，暂不做，有余力再做）；交叉复核任务 1、2 | 50% |
+| 林绍宁 | `Derawaze` | 拓展一撰写 | 任务 3 时间序列预测、任务 4 无监督疾病判断；拓展一（跨模态异常检测，分析短文，已完成）；交叉复核任务 1、2 | 50% |
 
 ### 为什么按“数据模态”拆分
 
 - 吴昌骏负责全部**图像任务**（任务 1、2）：共享视觉特征/预训练模型经验，但代码仍分目录独立。
-- 林绍宁负责全部**表格/时序任务**（任务 3、4）：共享 sklearn/数值建模经验；拓展一（无代码分析短文，暂不做，有余力再做）由其撰写。
+- 林绍宁负责全部**表格/时序任务**（任务 3、4）：共享 sklearn/数值建模经验；拓展一（无代码分析短文，已完成）由其撰写。
 - 每人独占 2 个任务（各 25 分，权重对等），从数据、代码、实验到报告章节端到端负责，无需在同一文件上协作，最大限度减少互相等待。
 - 报告只有一个整合人（吴昌骏），避免主 `.tex` 文件并发编辑冲突。
 
@@ -27,7 +27,7 @@
 | `tasks/task2-image-anomaly/**` | 吴昌骏 | 只读 + PR Review 评论 |
 | `tasks/task3-weather-forecast/**` | 林绍宁 | 只读 + PR Review 评论 |
 | `tasks/task4-thyroid/**` | 林绍宁 | 只读 + PR Review 评论 |
-| `tasks/extension-cross-modal/**` | 林绍宁（有余力再做） | 只读 + PR Review 评论 |
+| `tasks/extension-cross-modal/**` | 林绍宁 | 只读 + PR Review 评论 |
 | `report/sections/task1.tex`、`task2.tex`；`report/figures/task1/`、`task2/` | 吴昌骏 | 只读 |
 | `report/sections/task3.tex`、`task4.tex`、`extension.tex`；`report/figures/task3/`、`task4/`、`extension/` | 林绍宁 | 只读 |
 | `report/course-report.tex`、`report/bib/**`、`report/README.md` | 吴昌骏（整合人） | Issue / PR 评论提议 |
@@ -47,7 +47,7 @@
 | `task2-image-anomaly` | 任务 2 开发/实验/章节 | 吴昌骏 | 同上 |
 | `task3-weather-forecast` | 任务 3 | 林绍宁 | 同上 |
 | `task4-thyroid` | 任务 4 | 林绍宁 | 同上 |
-| `ext-cross-modal` | 拓展一（有余力再做，暂不启动） | 林绍宁 | 同上 |
+| `ext-cross-modal` | 拓展一（已完成并合并，分支已删除） | 林绍宁 | 同上 |
 | `taskN/<短描述>` | 从任务分支或 main 拉出的短期子分支 | 创建者 | 合并后删除 |
 | `docs/<主题>` | 文档修改 | 提议者 | 合并后删除 |
 
@@ -62,7 +62,7 @@
 
 ## 4. 交叉复核（Cross Review）
 
-- **吴昌骏** Review 林绍宁的 `task3-weather-forecast`、`task4-thyroid`（以及拓展一，若启动）。
+- **吴昌骏** Review 林绍宁的 `task3-weather-forecast`、`task4-thyroid` 与拓展一。
 - **林绍宁** Review 吴昌骏的 `task1-cluster`、`task2-image-anomaly`。
 - Reviewer 只做评论 / Request Changes，**不往作者分支推提交**；作者负责修改并回复。
 - 复核响应时限：正常 24 小时内；12/24 之后当日完成（最迟 12 小时）。
@@ -83,7 +83,7 @@
 | 任务 2 章节（`report/sections/task2.tex`） | 吴昌骏 | 林绍宁 | 吴昌骏 |
 | 任务 3 章节（`report/sections/task3.tex`） | 林绍宁 | 吴昌骏 | 吴昌骏 |
 | 任务 4 章节（`report/sections/task4.tex`） | 林绍宁 | 吴昌骏 | 吴昌骏 |
-| 拓展一章节（`report/sections/extension.tex`，有余力再做） | 林绍宁 | 吴昌骏 | 吴昌骏 |
+| 拓展一章节（`report/sections/extension.tex`，已完成） | 林绍宁 | 吴昌骏 | 吴昌骏 |
 | 统稿、编译、格式与最终 PDF | 吴昌骏 | 林绍宁终校 | 吴昌骏 |
 
 - 章节文件独占写入；`report/course-report.tex` 只由吴昌骏通过 `\input{sections/taskN}` 合并，两位不并发编辑同一 `.tex`。
@@ -94,7 +94,7 @@
 
 - 跨任务的决策/接口问题用 GitHub Issue，@对方；日常进度直接更新 `docs/status.md`。
 - 超过半天无进展或有阻塞，立即在 `docs/status.md` 标注 `BLOCKED` 并在 Issue 写明需要的帮助。
-- 节点检查：12/22、12/24 晚各一次同步（见 `docs/roadmap.md`）；拓展一默认不做，仅在 ADR-0003 启动条件全部满足且有余力时再启动。
+- 节点检查：12/22、12/24 晚各一次同步（见 `docs/roadmap.md`）；拓展一已于 12/22 完成并合并（PR #5）。
 - 若某成员因故无法继续：按**任务整体**转交 owner（改任务 README、`docs/status.md`、分支写者与 `docs/task-division.md`），不拆散单个任务的文件。
 
 ## 7. 分工说明（提交用）
@@ -104,7 +104,7 @@
 | 姓名 | 学号 | 负责内容 | 百分比（拟） |
 |---|---|---|---|
 | 吴昌骏 | 24371379 | 任务 1、任务 2；仓库治理；报告整合与提交 | 50% |
-| 林绍宁 | 24373146 | 任务 3、任务 4；拓展一（有余力再做）；交叉复核 | 50% |
+| 林绍宁 | 24373146 | 任务 3、任务 4；拓展一；交叉复核 | 50% |
 
 ## 8. 冲突最小化规则（速查）
 

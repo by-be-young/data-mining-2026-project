@@ -1,15 +1,15 @@
 # 数据挖掘导论 2026 课程大作业
 
 > 四个必做任务：图像聚类 · 图像异常检测 · 时间序列预测 · 无监督疾病判断。
-> 拓展作业：已选定**拓展一（跨模态异常检测，无代码分析短文）**，暂不做，有余力再做（见 [ADR-0003](docs/decisions/0003-extension-choice.md)）。
-> **当前阶段：仓库与文档就绪，尚未开始写代码（2026-12-21）。**
+> 拓展作业：**拓展一（跨模态异常检测，无代码分析短文）已完成**并并入 `main`（PR #5，见 [ADR-0003](docs/decisions/0003-extension-choice.md)）。
+> **当前阶段：4 个必做任务与拓展一均已完成并并入 `main`；章节初稿齐备，报告统稿与提交包整理进行中（2026-12-24，以 [docs/status.md](docs/status.md) 为准）。**
 
 ## 团队与分工
 
 | 成员 | GitHub | 职责 | 负责内容 | 分工占比（拟） |
 |---|---|---|---|---|
 | 吴昌骏 | [@by-be-young](https://github.com/by-be-young) | 仓库与文档维护 / 报告整合 | 任务 1 图像聚类、任务 2 图像异常检测；仓库与文档治理；报告统稿、编译与提交 | 50% |
-| 林绍宁 | [@Derawaze](https://github.com/Derawaze) | 拓展一撰写（有余力再做） | 任务 3 时间序列预测、任务 4 无监督疾病判断；拓展一（跨模态异常检测，暂不做，有余力再做）；交叉复核任务 1、2 | 50% |
+| 林绍宁 | [@Derawaze](https://github.com/Derawaze) | 拓展一撰写 | 任务 3 时间序列预测、任务 4 无监督疾病判断；拓展一（跨模态异常检测，分析短文，已完成）；交叉复核任务 1、2 | 50% |
 
 - 按**数据模态**拆分（图像 vs 表格/时序），每人独占两个任务的目录、分支、实验与报告章节，互不阻塞。
 - 交叉复核：林绍宁 Review 任务 1/2；吴昌骏 Review 任务 3/4（及拓展一）。
@@ -26,11 +26,11 @@
 
 | 任务 | 内容 | 数据 | 分值 | Owner | 上下文包 | 状态 |
 |---|---|---|---|---|---|---|
-| 任务 1 | 图像无监督聚类（6 类 × 100 张） | `Cluster.zip` | 25 | 吴昌骏 | [task1-cluster](docs/tasks/task1-cluster.md) | 未开始 |
-| 任务 2 | 图像异常检测（hazelnut / zipper） | `Image_Anomaly_Detection.zip` | 25 | 吴昌骏 | [task2-image-anomaly](docs/tasks/task2-image-anomaly.md) | 未开始 |
-| 任务 3 | 时间序列预测（预测下一时刻 CO₂） | `weather.csv` | 25 | 林绍宁 | [task3-weather-forecast](docs/tasks/task3-weather-forecast.md) | 未开始 |
-| 任务 4 | 无监督疾病判断（thyroid） | `thyroid.zip` | 25 | 林绍宁 | [task4-thyroid](docs/tasks/task4-thyroid.md) | 未开始 |
-| 拓展一 | 跨模态异常检测（分析短文，无代码；已选定，暂不做） | 任务 2/4 结果 | +10（封顶 100） | 林绍宁（有余力再做） | [extension-cross-modal](docs/tasks/extension-cross-modal.md) | DEFERRED（有余力再做） |
+| 任务 1 | 图像无监督聚类（6 类 × 100 张） | `Cluster.zip` | 25 | 吴昌骏 | [task1-cluster](docs/tasks/task1-cluster.md) | DONE（已并入 `main`，PR #1） |
+| 任务 2 | 图像异常检测（hazelnut / zipper） | `Image_Anomaly_Detection.zip` | 25 | 吴昌骏 | [task2-image-anomaly](docs/tasks/task2-image-anomaly.md) | DONE（已并入 `main`，PR #4） |
+| 任务 3 | 时间序列预测（预测下一时刻 CO₂） | `weather.csv` | 25 | 林绍宁 | [task3-weather-forecast](docs/tasks/task3-weather-forecast.md) | DONE（已并入 `main`，PR #2） |
+| 任务 4 | 无监督疾病判断（thyroid） | `thyroid.zip` | 25 | 林绍宁 | [task4-thyroid](docs/tasks/task4-thyroid.md) | DONE（已并入 `main`，PR #3） |
+| 拓展一 | 跨模态异常检测（无代码分析短文） | 任务 2/4 结果 | +10（封顶 100） | 林绍宁 | [extension-cross-modal](docs/tasks/extension-cross-modal.md) | DONE（已并入 `main`，PR #5） |
 
 > 必做任务合计 100 分；拓展作业最高加 10 分，总成绩按 100 分封顶。
 
@@ -44,9 +44,9 @@
 ├── docs/                      # 项目文档（需求、数据、架构、分工、协议、路线图、状态）
 │   ├── tasks/                 # 每个任务的上下文包（AI Agent 开工前必读）
 │   └── decisions/             # 架构 / 协作决策记录（ADR）
-├── tasks/                     # 四个必做任务 + 拓展一占位目录（当前仅 README）
+├── tasks/                     # 四个必做任务 + 拓展一（分析短文）：代码、配置、结果、图表与报告素材
 ├── shared/                    # 预留公共工具目录（当前为空）
-├── report/                    # 课程 LaTeX 报告模板（已验证可编译骨架）、章节、图表
+├── report/                    # 报告工程：主文件（统稿中）、章节初稿（sections/）、报告图（figures/）、文献（bib/）
 │   ├── sections/              # 按任务拆分的章节文件（owner 各自维护）
 │   └── figures/               # 报告用图（按任务分目录）
 └── data/                      # 数据占位目录（raw/ 等均被 .gitignore 忽略，不入库）
@@ -80,7 +80,7 @@
 
 1. 先读 [AGENTS.md](AGENTS.md)，再读 [docs/status.md](docs/status.md) 和对应任务的上下文包。
 2. 只修改自己 owner 的目录/文件，按 [docs/task-division.md](docs/task-division.md) 的分支与 PR 规则提交。
-3. 当前阶段没有代码与实验结果：**不得虚构结果或数字**；所有指标必须能追溯到 `tasks/<task>/results/<exp_id>/metrics.json`。
+3. 四个必做任务与拓展一均已完成：**不得虚构结果或数字**；所有指标必须能追溯到 `tasks/<task>/results/<exp_id>/metrics.json`，进度以 `docs/status.md` 为准。
 
 ## 课程资源说明
 

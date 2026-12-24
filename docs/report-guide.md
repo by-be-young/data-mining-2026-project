@@ -66,7 +66,7 @@ latexmk -c -outdir=build-course-report
 | `report/course-report.tex` | 吴昌骏 | 只有整合人修改；负责 `\input{sections/taskN}` 合并与排版 |
 | `report/sections/task1.tex`、`task2.tex` | 吴昌骏 | 任务 1、2 章节 |
 | `report/sections/task3.tex`、`task4.tex` | 林绍宁 | 任务 3、4 章节 |
-| `report/sections/extension.tex` | 林绍宁（有余力再做） | 拓展一：跨模态异常检测章节（暂不做） |
+| `report/sections/extension.tex` | 林绍宁 | 拓展一：跨模态异常检测章节（已完成，已并入 `main`） |
 | `report/figures/taskN/` | 对应任务 owner | 最终报告图（PDF/PNG） |
 | `report/bib/course-report-references.bib` | 吴昌骏整合 | 其他人通过 PR 评论/Issue 提交条目 |
 | `report/styles/`、`report/fonts/`、`report/latexmkrc` | 不要修改 | 模板基础设施 |
@@ -88,7 +88,7 @@ latexmk -c -outdir=build-course-report
 
 ## 6. 终稿检查清单
 
-- [ ] 摘要（中英文）写明四个必做任务的核心方法与量化结果（若完成拓展一，再补充拓展一）
+- [ ] 摘要（中英文）写明四个必做任务的核心方法与量化结果，并补充拓展一的核心结论
 - [ ] 每章包含形式化、数据处理、方法、实验结果（含表格/图）与分析
 - [ ] 所有图与 `metrics.json` 一致、可重新生成
 - [ ] 参考文献真实且格式统一
