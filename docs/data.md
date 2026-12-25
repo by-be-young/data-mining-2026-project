@@ -171,7 +171,7 @@ SWDR (W/m²), PAR (µmol/m²/s), max. PAR (µmol/m²/s), Tlog (degC), CO2 (ppm)
 | `agent_workspace/test/questions.json` | 19 道测试题（无答案） |
 | `agent_workspace/prompts/agent_system.txt` | 可修改的初始 system prompt |
 | `agent_workspace/contracts/` | 固定输入/输出协议（**不得修改**） |
-| `evaluation_only/` | 评测脚本、检查器 prompt、test 参考答案（**作答 Agent 不得读取**） |
+| `evaluation_only/` | 评测脚本、检查器 prompt、test 参考答案（**作答程序不得读取**） |
 
 ### 9 份年报（报告期末，非提交日）
 

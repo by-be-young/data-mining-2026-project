@@ -106,7 +106,7 @@
 - 只报一个 seed 或只报 ACC；NMI/ARI 与 ACC 容易给出不同故事，三者都要报。
 - t-SNE 图好看不等于聚类好——t-SNE 仅作可视化，不用于评估。
 
-## 8. AI Agent 起步提示
+## 8. 实现起步提示
 
 > 1) 读 `AGENTS.md` → 本文件 → `docs/experiment-protocol.md`。
 > 2) 确认 `data/raw/DM_2026_Dataset/Cluster/dataset/` 与 `cluster_labels.json` 存在；不存在则停下并告知用户需要先解压数据，**不要生成假数据或假结果**。

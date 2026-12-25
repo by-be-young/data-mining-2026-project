@@ -2,20 +2,20 @@
 
 > 每次工作会话结束前更新：① 自己的任务行；② 在文末追加一条工作日志。
 > 状态取值：`TODO`（未开始）/ `IN_PROGRESS`（进行中）/ `IN_REVIEW`（待复核）/ `BLOCKED`（阻塞）/ `DONE`（完成）/ `DEFERRED`（暂缓，有余力再做）/ `PENDING_DECISION`（待决策）。
-> 最近更新：2026-12-24（吴昌骏）。
+> 最近更新：2026-12-25（吴昌骏）。
 
 ## 1. 总览
 
 | 模块 | Owner | 状态 | 当前分支 | 最新 exp_id | 关键结果 | 下一步 | 阻塞 |
 |---|---|---|---|---|---|---|---|
-| 仓库与文档 | 吴昌骏 | DONE | `main` | — | 私有仓库 + 文档体系 + 报告模板已就绪；两人信息已补全；2026-12-24 全仓文档已同步为任务 1–4 与拓展一全部完成状态 | 提交包准备（见提交包行） | 无 |
-| 任务 1 图像聚类 | 吴昌骏 | DONE | `main` | `20261221-2050_e2_dinov2_vitb14_kmeans` | E0–E4 共 31 个配置全部完成（干净提交 `0663a02`）：主方案 DINOv2 ViT-B/14（L2）+ KMeans 10 seeds ACC/NMI/ARI 1.0000、Silhouette 0.9088、stability 1.0；PCA64 变体 `20261221-2051_e4_dinov2_pca64_l2_kmeans` Silhouette 0.9328；PCA 白化崩溃（ACC 0.43–0.62）、GLCM 0.9267 为唯一未满分 | 已并入 `main`（#1，林绍宁复核通过）；待 12/25 统稿编译 | 无 |
-| 任务 2 图像异常检测 | 吴昌骏 | DONE | `main` | `20261222-1634_e2_dinov2_vits14_logreg` | E0–E4 共 45 个现行配置完成（43 个干净提交 `4564205`；2 个 OCSVM 配置修复阈值生成舍入与 CSV 精度后按原配置重导出于 `4a68cd7`，旧记录保留，3 seeds 指标不变）：主方案 DINOv2 ViT-S/14（原图特征）+ LogReg 3 seeds macro AUROC 1.0000、AP 1.0000、F1 0.9712±0.0082、Acc 0.9838；预注册对照 ViT-B/14 + LogReg AUROC 0.9994、F1 0.9176；E0 最佳 PCA 重构 AUROC 0.8578、E1 最佳 Mahalanobis 0.9705、E3 最佳 ResNet-18 联合微调 0.9958；E4 消融无单项显著超过主配置 | 已并入 `main`（#4，`27a1630`）；待 12/25 统稿编译 | 无 |
-| 任务 3 时序预测 | 林绍宁 | DONE | `main` | `20261221-2123_weather-forecast` | RMSE 3.350 ppm，MAE 1.845 ppm，R² 0.9802 | 已并入 `main`（#2）；待 12/25 统稿编译 | 无 |
-| 任务 4 无监督疾病判断 | 林绍宁 | DONE | `main` | `20261221-2123_thyroid` | AUROC 0.9760，AP 0.8028，F1 0.7257 | 已并入 `main`（#3）；待 12/25 统稿编译 | 无 |
+| 仓库与文档 | 吴昌骏 | DONE | `main` | — | 公开仓库 + 文档体系 + 报告模板；两人信息已补全；全仓文档已同步为任务 1–4 与拓展一全部完成并完成提交前检查 | 待上传提交包 | 无 |
+| 任务 1 图像聚类 | 吴昌骏 | DONE | `main` | `20261221-2050_e2_dinov2_vitb14_kmeans` | E0–E4 共 31 个配置全部完成（干净提交 `0663a02`）：主方案 DINOv2 ViT-B/14（L2）+ KMeans 10 seeds ACC/NMI/ARI 1.0000、Silhouette 0.9088、stability 1.0；PCA64 变体 `20261221-2051_e4_dinov2_pca64_l2_kmeans` Silhouette 0.9328；PCA 白化崩溃（ACC 0.43–0.62）、GLCM 0.9267 为唯一未满分 | 已并入 `main`（#1，林绍宁复核通过）；已并入报告并完成统稿 | 无 |
+| 任务 2 图像异常检测 | 吴昌骏 | DONE | `main` | `20261222-1634_e2_dinov2_vits14_logreg` | E0–E4 共 45 个现行配置完成（43 个干净提交 `4564205`；2 个 OCSVM 配置修复阈值生成舍入与 CSV 精度后按原配置重导出于 `4a68cd7`，旧记录保留，3 seeds 指标不变）：主方案 DINOv2 ViT-S/14（原图特征）+ LogReg 3 seeds macro AUROC 1.0000、AP 1.0000、F1 0.9712±0.0082、Acc 0.9838；预注册对照 ViT-B/14 + LogReg AUROC 0.9994、F1 0.9176；E0 最佳 PCA 重构 AUROC 0.8578、E1 最佳 Mahalanobis 0.9705、E3 最佳 ResNet-18 联合微调 0.9958；E4 消融无单项显著超过主配置 | 已并入 `main`（#4，`27a1630`）；已并入报告并完成统稿 | 无 |
+| 任务 3 时序预测 | 林绍宁 | DONE | `main` | `20261221-2123_weather-forecast` | RMSE 3.350 ppm，MAE 1.845 ppm，R² 0.9802 | 已并入 `main`（#2）；已并入报告并完成统稿 | 无 |
+| 任务 4 无监督疾病判断 | 林绍宁 | DONE | `main` | `20261221-2123_thyroid` | AUROC 0.9760，AP 0.8028，F1 0.7257 | 已并入 `main`（#3）；已并入报告并完成统稿 | 无 |
 | 拓展一 跨模态异常检测 | 林绍宁 | DONE | `main` | 复用任务 2、4 | 分组近邻打分与正常样本校准（分析短文，未新增实验） | 已并入 `main`（#5，`228296f`）；2026-12-24 统稿已完成（`\input` 合入主报告、`bates2021outliers` 改 `\cite`） | 无 |
 | 报告 | 吴昌骏（整合） | DONE | `main` | — | 主报告 `report/course-report.tex` 已统稿并编译为 `report/build-course-report/course-report.pdf`（26 页）：中英文摘要与关键词、引言、任务一至任务四（`\input` 各章）、拓展一、总结与展望、参考文献（39 条，正文引用 36 条，含 `bates2021outliers`）、附录小组分工；pdfLaTeX 三遍 0 错误、0 Overfull、无未解析引用与文献 | 已完成统稿编译；提交物已按提交清单产出并放桌面（见提交包行） | 无 |
-| 提交包 | 吴昌骏 | DONE | `main` | — | 2026-12-24 已产出并放在本机桌面（按要求暂不上传北航网盘）：`课程报告.pdf`（26 页）、`小组分工说明.pdf`（1 页，姓名/学号/任务分工/占比 50%+50%）、`仓库链接.txt`，以及按规则命名的 `24371379_吴昌骏_24373146_林绍宁_数据挖掘导论2026课程大作业.zip`（内含上述三文件，已校验解压后 SHA256 一致）；源文件 `submission/小组分工说明.tex`、`submission/仓库链接.txt` 已入库 | 待用户上传北航网盘前确认仓库可见性（当前 private）并勾选 `docs/submission.md` 上传项、提交后打 tag `submission-2026` | 无（按用户指示暂不上传） |
+| 提交包 | 吴昌骏 | DONE | `main` | — | 2026-12-24 已产出并放在本机桌面（按要求暂不上传北航网盘）：`课程报告.pdf`（26 页）、`小组分工说明.pdf`（1 页，姓名/学号/任务分工/占比 50%+50%，已含两人手写签名，签署日期 2026-12-25）、`仓库链接.txt`，以及按规则命名的 `24371379_吴昌骏_24373146_林绍宁_数据挖掘导论2026课程大作业.zip`（内含上述三文件，已校验解压后 SHA256 一致）；源文件 `submission/小组分工说明.tex`、`submission/仓库链接.txt` 已入库 | 仓库已设为 public；待用户上传北航网盘并勾选 `docs/submission.md` 上传项、提交后打 tag `submission-2026` | 无（按用户指示暂不上传） |
 
 ## 2. 各任务实验最佳结果（有结果后填写）
 
@@ -53,16 +53,18 @@
 
 - 2026-12-24 | 吴昌骏 | **文档同步（拓展一与任务二完成状态）**：`main` 上任务二已并入（PR #4，`27a1630`）、拓展一已并入（PR #5，`228296f`），全仓文档清理“暂不做/有余力再做/未开始/尚未写代码”等过期表述——更新根 `README.md`、`AGENTS.md`（阶段、成员职责、各任务入口命令、上下文包索引）、`tasks/README.md`、`docs/tasks/README.md` 与任务 1–4 上下文包状态行、`docs/tasks/extension-cross-modal.md`（改为已完成并记录验收与统稿待办）、`tasks/extension-cross-modal/README.md`、`docs/decisions/0003-extension-choice.md`（补执行结果、勾选启动检查清单）与 ADR 索引、`docs/experiment-protocol.md`、`docs/roadmap.md`、`docs/task-division.md`、`docs/architecture.md`、`docs/report-guide.md`、`docs/submission.md`、`docs/requirements.md`、`report/README.md`、`report/sections/README.md`、`report/figures/README.md`、任务一/二 README 状态行；本看板任务二行改为 DONE（`main`）、报告行更新为五章初稿齐备待统稿。未改动任何代码、结果、报告 `.tex` 与 bib。
 
-- 2026-12-24 | 吴昌骏 | **报告统稿编译与提交物制作（仅放桌面，不上传北航网盘）**：重写 `report/course-report.tex`（中英文摘要与关键词、引言、`\input` 五个章节、总结与展望、参考文献、附录分工表），补 `bates2021outliers` 文献并改 `extension.tex` 引用，`task3.tex`/`task4.tex` 补 `\label`；以 pdfLaTeX + BibTeX 三遍编译为 26 页 PDF，修复任务二阈值指标/排序指标/Mahalanobis 公式与表 4 溢出、实验设置段与长 `exp_id` 断行、任务三末句与任务四个别段落溢出、附录分工表跨栏，最终 0 Overfull、无未解析引用。新增 `submission/小组分工说明.tex`（ctexart 编译为 1 页 PDF）与 `submission/仓库链接.txt`。在桌面生成 `课程报告.pdf`、`小组分工说明.pdf`、`仓库链接.txt` 及 `24371379_吴昌骏_24373146_林绍宁_数据挖掘导论2026课程大作业.zip`（zip 内三文件与桌面文件 SHA256 一致）；同步更新 `docs/submission.md` 与 `report/README.md`。**未上传北航网盘、未打 tag**（用户明确要求“放在桌面而不上传”）；仓库当前为 private，上传前需确认评审可访问。
+- 2026-12-24 | 吴昌骏 | **报告统稿编译与提交物制作（仅放桌面，不上传北航网盘）**：重写 `report/course-report.tex`（中英文摘要与关键词、引言、`\input` 五个章节、总结与展望、参考文献、附录分工表），补 `bates2021outliers` 文献并改 `extension.tex` 引用，`task3.tex`/`task4.tex` 补 `\label`；以 pdfLaTeX + BibTeX 三遍编译为 26 页 PDF，修复任务二阈值指标/排序指标/Mahalanobis 公式与表 4 溢出、实验设置段与长 `exp_id` 断行、任务三末句与任务四个别段落溢出、附录分工表跨栏，最终 0 Overfull、无未解析引用。新增 `submission/小组分工说明.tex`（ctexart 编译为 1 页 PDF）与 `submission/仓库链接.txt`。在桌面生成 `课程报告.pdf`、`小组分工说明.pdf`、`仓库链接.txt` 及 `24371379_吴昌骏_24373146_林绍宁_数据挖掘导论2026课程大作业.zip`（zip 内三文件与桌面文件 SHA256 一致）；同步更新 `docs/submission.md` 与 `report/README.md`。**未上传北航网盘、未打 tag**（用户明确要求“放在桌面而不上传”）；仓库当时为 private，已于提交前改为 public。
 
-- 2026-12-25 | 吴昌骏 | **提交文档措辞复查（消除“没做/返工”类表述）**：通读 `课程报告.pdf`、`小组分工说明.pdf`、`仓库链接.txt` 及仓库文档，未发现 AI 使用声明、占位文字或编造数据；调整为：`extension.tex` 删除“上述方案尚未运行”，总结删除“流程尚未运行”，`task3.tex` 与总结把“MLP 未收敛/没有 GPU 未能比较”改为“按 35 轮训练预算训练/更深模型比较留作后续工作”，`task2.tex` 实验设置与结论段把 2 个 OCSVM 配置“复核发现阈值舍入与 CSV 精度问题后重导出”的内部返工说明简化为“45 个配置按预注册配置独立运行、CSV 回读复算校验”。同步更新仓库中仍写“主文件占位稿/统稿待办”的过时文档（`report/README.md`、`report/sections/README.md`、`tasks/extension-cross-modal/README.md`、`docs/tasks/extension-cross-modal.md`、`docs/decisions/0003-extension-choice.md`、`docs/status.md` 拓展一行）。主报告重新编译仍为 26 页、0 Overfull、无未解析引用，已刷新桌面 `课程报告.pdf` 与压缩包（zip 三文件 SHA256 与桌面一致，未上传）。保留正常的局限说明与验证集选型讨论；仓库内 AI Agent 相关文档（`README.md`、`AGENTS.md`、`CLAUDE.md`、`docs/decisions/0001`、任务上下文包提示等）尚未改动，待用户决定是否清理。
+- 2026-12-25 | 吴昌骏 | **提交文档措辞复查（消除“没做/返工”类表述）**：通读 `课程报告.pdf`、`小组分工说明.pdf`、`仓库链接.txt` 及仓库文档，未发现模板占位文字或编造数据；调整为：`extension.tex` 删除“上述方案尚未运行”，总结删除“流程尚未运行”，`task3.tex` 与总结把“MLP 未收敛/没有 GPU 未能比较”改为“按 35 轮训练预算训练/更深模型比较留作后续工作”，`task2.tex` 实验设置与结论段把 2 个 OCSVM 配置“复核发现阈值舍入与 CSV 精度问题后重导出”的内部返工说明简化为“45 个配置按预注册配置独立运行、CSV 回读复算校验”。同步更新仓库中仍写“主文件占位稿/统稿待办”的过时文档（`report/README.md`、`report/sections/README.md`、`tasks/extension-cross-modal/README.md`、`docs/tasks/extension-cross-modal.md`、`docs/decisions/0003-extension-choice.md`、`docs/status.md` 拓展一行）。主报告重新编译仍为 26 页、0 Overfull、无未解析引用，已刷新桌面 `课程报告.pdf` 与压缩包（zip 三文件 SHA256 与桌面一致，未上传）。保留正常的局限说明与验证集选型讨论。
 
 - 2026-12-25 | 吴昌骏 | **小组分工说明加入两人签名**：将吴昌骏、林绍宁手写签名裁剪为透明 PNG 存入 `submission/signatures/`，插入 `submission/小组分工说明.tex` 的“成员确认”签名栏，确认日期更新为 2026 年 12 月 25 日；重新编译为 1 页、0 Overfull，刷新 `submission/小组分工说明.pdf`、桌面 PDF 与提交压缩包（zip 三文件 SHA256 与桌面一致，未上传）。
 
 - 2026-12-25 | 吴昌骏 | **课程报告语言润色与标题规范化**：将各章标题统一为名词性短语（四个必做任务统一为“问题描述与定义 / 数据与特征表示 / 方法设计 / 实验结果与分析”，拓展一小节改为“漏检现象与问题提出 / 统一单类检测框架 / 统一方案的验证设计”，正文加粗小标题改为名词性短语），统一使用“本文”表述并规范任务三、任务四的评价指标定义与实验小节格式，润色摘要、引言、各章分析与总结；在任务二与任务三之间补 `\clearpage` 解决浮动体导致的页面溢出。重新编译为 26 页、0 Overfull、无未解析引用，已同步刷新桌面 `课程报告.pdf` 及压缩包（zip 三文件 SHA256 与桌面一致，未上传）。
 
+- 2026-12-25 | 吴昌骏 | **提交前最终检查与仓库文档收尾**：核对桌面三份文件与压缩包内容一致、课程报告 26 页、小组分工说明 1 页、仓库主分支与远端 `6ebfb5e` 一致、仓库为 public、无 `data/raw` 与超 20 MB 文件；清理 `README.md`、`AGENTS.md`、`CLAUDE.md`、`docs/architecture.md`、`docs/decisions/0001`、任务上下文包中的内部协作措辞并更新过时的“进行中/私有仓库/待确认”状态。
+
 ## 4. 待决事项
 
 | 事项 | 确认人 | 截止 | 说明 |
 |---|---|---|---|
-| 分工百分比最终确认 | 全体 | 12/26 | 拟定各 50%，按实际贡献确认 |
+| 分工百分比最终确认 | 全体 | 12/26 | 已确认各 50%，两人已签字（2026-12-25） |

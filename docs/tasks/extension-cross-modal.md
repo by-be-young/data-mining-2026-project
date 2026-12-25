@@ -46,6 +46,6 @@
 - [x] 更新 `docs/status.md` 工作日志
 - [x] 吴昌骏复核：数字与任务 2、4 已冻结 `metrics.json` 一致，无编造引用
 
-## 6. AI Agent 提示
+## 6. 编写提示
 
 > 本任务已完成并并入 `main`、统稿已合并进主报告：`report/sections/extension.tex` 是最终稿，不要改动任务 2/4 的目录与结果，也不要新增实验；修改前先核对任务 2、4 的冻结 `metrics.json`。

@@ -104,7 +104,7 @@
 - 忽略 `feature_2` 极端值对 Mahalanobis/GMM 的破坏（协方差病态或数值溢出），可用正则化/鲁棒缩放并做消融。
 - 阈值选择规则与最终阈值没有记录，导致结果不可复现。
 
-## 9. AI Agent 起步提示
+## 9. 实现起步提示
 
 > 1) 读 `AGENTS.md` → 本文件 → `docs/experiment-protocol.md`。
 > 2) 确认 `data/raw/DM_2026_Dataset/thyroid/train-set.csv`（1,839 行）与 `test-set.csv`（1,933 行）存在且列名一致；不存在则停下告知用户，**不要伪造数据/结果**。

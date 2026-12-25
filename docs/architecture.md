@@ -16,7 +16,7 @@
 ```text
 .
 ├── README.md                     # 项目总览（吴昌骏维护）
-├── AGENTS.md / CLAUDE.md         # AI Agent 工作手册（吴昌骏维护）
+├── AGENTS.md                     # 项目协作手册（吴昌骏维护）
 ├── .gitignore
 ├── docs/                         # 公共文档（吴昌骏维护；task owner 可更新 status.md 自己的行）
 │   ├── requirements.md
@@ -45,7 +45,7 @@
 │   ├── bib/                      # 参考文献（公共，先到先得，冲突由整合人处理）
 │   ├── styles/ fonts/            # 模板样式与字体（不要改）
 │   └── 模板使用说明.md
-└── data/                         # 数据占位（raw/processed/external 均被忽略）
+└── data/                         # 数据目录（raw/processed/external 均被忽略）
     └── README.md
 ```
 

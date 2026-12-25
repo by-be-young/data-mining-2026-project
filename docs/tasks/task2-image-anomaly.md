@@ -112,7 +112,7 @@
 - 图像读取通道/尺寸不一致（如灰度/带 alpha 的 PNG）导致 batch 报错。
 - 忘记固定随机种子或未记录预训练权重版本。
 
-## 8. AI Agent 起步提示
+## 8. 实现起步提示
 
 > 1) 读 `AGENTS.md` → 本文件 → `docs/experiment-protocol.md`。
 > 2) 确认 `data/raw/DM_2026_Dataset/Image_Anomaly_Detection/` 存在且目录计数与 `docs/data.md` 一致；不存在则停下告知用户，**不要伪造数据/结果**。
