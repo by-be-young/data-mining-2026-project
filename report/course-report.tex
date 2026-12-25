@@ -26,14 +26,12 @@
 \makeatother
 
 \begin{abstract}
-本报告完成数据挖掘导论课程大作业的四个必做任务，并选做拓展一（跨模态异常检测分析短文）。
-任务一对 600 张六类工业图像做无监督聚类，以冻结的 DINOv2 ViT-B/14 特征（L2 归一化）配合 KMeans 为主方案，
-10 个随机种子下 ACC、NMI、ARI 均为 1.0000，Silhouette 为 0.9088，并系统比较了像素、手工特征、六种预训练骨干、九种聚类设定与预处理消融。
-任务二对 hazelnut、zipper 两类工业图像做图像级异常检测，比较单类、有监督、微调与 patch 方法共 45 个配置，
-推荐 DINOv2 ViT-S/14 冻结特征加逻辑回归，3 个种子下测试集 macro AUROC 与 AP 均为 1.0000，F1 为 0.9712，准确率为 0.9838。
-任务三用过去 2 小时 21 项气象指标预测下一时刻 CO$_2$ 浓度，以提升树拟合相邻时刻的浓度增量，测试 RMSE 3.350 ppm、$R^2$ 0.9802，较持续性基线降低约 5.1\%。
-任务四仅用 1839 条正常甲状腺记录训练鲁棒核密度估计，在校准集上取 97.5\% 分位数定阈值，测试 AUROC 0.976、F1 0.726。
-拓展一从任务二、四的误判出发，提出由分组正常参照库、近邻打分与组内共形校准组成的统一单类检测框架，并给出验证方案与适用边界。
+本报告围绕数据挖掘导论课程大作业的四个必做任务与选做拓展一（跨模态异常检测分析短文）展开。
+任务一针对 600 张六类工业图像的无监督聚类，以冻结的 DINOv2 ViT-B/14 特征（L2 归一化）配合 KMeans 为主方案，在 10 个随机种子下取得 ACC、NMI、ARI 均为 1.0000、Silhouette 为 0.9088 的结果，并系统比较了像素特征、手工特征、六种预训练骨干、九种聚类设定与预处理消融。
+任务二针对 hazelnut、zipper 两类工业图像的图像级异常检测，比较单类、有监督、微调与 patch 方法共 45 个配置，推荐 DINOv2 ViT-S/14 冻结特征与逻辑回归组合；3 个种子下测试集 macro AUROC 与 AP 均为 1.0000，F1 为 0.9712，准确率为 0.9838。
+任务三利用过去 2 小时 21 项气象指标预测下一时刻 CO$_2$ 浓度，以提升树拟合相邻时刻的浓度增量，测试 RMSE 为 3.350 ppm、$R^2$ 为 0.9802，较持续性基线降低约 5.1\%。
+任务四仅用 1839 条正常甲状腺记录训练鲁棒核密度估计，并在校准集上取 97.5\% 分位数作为阈值，测试 AUROC 为 0.976、F1 为 0.726。
+拓展一从任务二与任务四的误判出发，提出由分组正常参照库、近邻打分与组内共形校准构成的统一单类检测框架，并给出验证方案与适用边界。
 
 \noindent\textbf{关键词}\quad 数据挖掘；聚类；异常检测；时间序列预测；无监督学习；共形校准
 
@@ -41,21 +39,21 @@
 {\normalfont\zihao{5}\noindent\textbf{Abstract}\quad
 This report presents the course project of Introduction to Data Mining, covering four
 required tasks and an extension essay on cross-modal anomaly detection.
-Task~1 clusters 600 industrial images from six classes without labels: frozen DINOv2 ViT-B/14
+Task~1 addresses unsupervised clustering of 600 industrial images from six classes: frozen DINOv2 ViT-B/14
 features with L2 normalization and KMeans achieve ACC, NMI and ARI of 1.0000 and a Silhouette
-of 0.9088 across 10 random seeds, and pixel features, handcrafted features, six pretrained
+of 0.9088 across 10 random seeds; pixel features, handcrafted features, six pretrained
 backbones, nine clustering settings and preprocessing ablations are compared systematically.
 Task~2 addresses image-level anomaly detection on hazelnut and zipper across 45 configurations
 of one-class, supervised, fine-tuning and patch methods; the recommended frozen DINOv2
 ViT-S/14 features with logistic regression reach macro AUROC and AP of 1.0000, an F1 of 0.9712
 and an accuracy of 0.9838 over 3 seeds.
-Task~3 predicts the next CO$_2$ concentration from the past two hours of 21 meteorological
-indicators; a gradient boosting model fitted on concentration increments attains a test RMSE
+Task~3 predicts the next CO$_2$ concentration using 21 meteorological indicators over the past two hours;
+a gradient boosting model fitted on concentration increments attains a test RMSE
 of 3.350 ppm and an $R^2$ of 0.9802, about 5.1\% lower RMSE than the persistence baseline.
 Task~4 trains a robust kernel density estimator on 1839 normal thyroid records and sets the
 threshold at the 97.5\% quantile of a calibration set, reaching a test AUROC of 0.976 and an
 F1 of 0.726.
-The extension essay starts from misclassifications of Tasks~2 and~4 and proposes a unified
+Taking the misclassifications of Tasks~2 and~4 as a starting point, the extension essay proposes a unified
 one-class detection framework consisting of group-wise normal reference libraries,
 nearest-neighbour scoring and within-group conformal calibration, together with its
 validation plan and applicability limits.
@@ -83,14 +81,14 @@ time-series forecasting; unsupervised learning; conformal calibration\par}
   \item \textbf{拓展一（跨模态异常检测）}：以分析短文形式讨论任务二与任务四这两种模态在异常定义、监督信息与决策条件上的异同，并提出统一的检测框架。
 \end{itemize}
 
-报告的目标有三点：为每个任务给出可复现的完整流程（一份 YAML 配置对应一次独立实验，固定随机种子，结果写入 \nolinkurl{results/<exp_id>/metrics.json}）；为每个任务建立从简单基线到强方法的对比与消融，用可追溯的数字说明选择依据；全程执行评测纪律，真实标签只在最终评估时读取，不参与特征、模型、超参数与阈值的选择。
+本报告的目标包括以下三个方面：为每个任务提供可复现的完整流程（一份 YAML 配置对应一次独立实验，固定随机种子，结果写入 \nolinkurl{results/<exp_id>/metrics.json}）；为每个任务建立从简单基线到强方法的对比与消融，以可追溯的数据说明选择依据；全程遵守评测纪律，真实标签仅在最终评估时读取，不参与特征、模型、超参数与阈值的选择。
 
 \subsection{数据集与实验环境}
 \label{sec:sub12}
 
 报告使用课程提供的四份数据集。任务一的 Cluster 数据集含 bottle、cable、leather、pill、tile、transistor 六类各 100 张 RGB 图像，分辨率在 $800\times800$ 到 $1024\times1024$ 之间；任务二的图像异常检测数据集含 $1024\times1024$ 的 hazelnut 与 zipper 图像共 602 张，训练集每类 250 张（200 正常、50 异常），测试集 102 张（30 异常，占 29.4\%）；任务三的气象数据共 26200 行、21 个指标，每 10 分钟一条；任务四的甲状腺数据集含 6 个脱敏数值特征，训练集 1839 条全为正常，测试集 1933 条中 94 条阳性。
 
-全部实验在同一台不带 GPU 的计算机上完成：Windows 11、Python 3.13、numpy 2.5.5、scikit-learn 1.10.0、PyTorch 2.16.0（CPU）、timm 1.0.32。深度特征由 timm 加载冻结的预训练权重，输入统一为 $224\times224$。随机算法按任务分别重复 10 个（任务一，种子 0--9）、3 个（任务二，种子 0--2）或固定种子 42（任务四）。每个配置输出到独立的结果目录，内含 \texttt{config.json}、\texttt{metrics.json} 与运行日志；\texttt{metrics.json} 记录对应的代码提交，正文中的全部数字均可在其中核对。
+全部实验在同一台无 GPU 的计算机上完成：Windows 11、Python 3.13、numpy 2.5.5、scikit-learn 1.10.0、PyTorch 2.16.0（CPU）、timm 1.0.32。深度特征由 timm 加载冻结的预训练权重，输入统一为 $224\times224$。随机算法按任务分别重复 10 个（任务一，种子 0--9）、3 个（任务二，种子 0--2）或固定种子 42（任务四）。每个配置输出到独立的结果目录，内含 \texttt{config.json}、\texttt{metrics.json} 与运行日志；\texttt{metrics.json} 记录对应的代码提交，正文数据均可追溯至对应记录。
 
 \subsection{报告组织结构}
 \label{sec:sub13}
@@ -100,6 +98,7 @@ time-series forecasting; unsupervised learning; conformal calibration\par}
 \endgroup
 \input{sections/task1}
 \input{sections/task2}
+\clearpage
 \input{sections/task3}
 \input{sections/task4}
 \input{sections/extension}
@@ -109,19 +108,19 @@ time-series forecasting; unsupervised learning; conformal calibration\par}
 \label{sec:conclusion}
 \begingroup\sloppy
 
-本报告围绕数据挖掘导论的四个必做任务与拓展一，完成了从数据处理、方法对比、消融到误差分析的全流程实验。所有结果均在统一协议下产生：每个配置由一份 YAML 描述并写入独立的 \texttt{results/} 目录，指标保存在 \texttt{metrics.json} 中，测试标签只在最终评估时读取一次。
+本报告围绕数据挖掘导论的四个必做任务与拓展一，完成了从数据处理、方法对比、消融实验到误差分析的完整流程。所有结果均在统一协议下产生：每个配置由一份 YAML 描述并写入独立的 \texttt{results/} 目录，指标保存在 \texttt{metrics.json} 中，测试标签仅在最终评估时读取一次。
 
-任务一表明，该图像数据集在颜色、纹理和形状上高度可分：除 18 维 GLCM 外，从 $32\times32$ 像素到六种预训练骨干的所有特征，以及 KMeans、GMM、层次聚类、谱聚类等八种算法设定，都得到 ACC、NMI、ARI 全为 1.0000 的同一划分。在“所有方法同样好”的前提下，选择依据转向内部指标与代价：DINOv2 ViT-B/14 的 L2 特征配合 KMeans 在 10 个种子上 Silhouette 为 0.9088、stability 为 1.0，聚类仅耗时 1.85 s；L2$\to$PCA64$\to$L2 把维度压到 64 维后 Silhouette 升至 0.9328，而 PCA 白化与特征拼接都带来了明确的退化。
+任务一表明，该图像数据集在颜色、纹理和形状上高度可分：除 18 维 GLCM 外，从 $32\times32$ 像素到六种预训练骨干的所有特征，以及 KMeans、GMM、层次聚类、谱聚类等八种算法设定，均得到 ACC、NMI、ARI 全为 1.0000 的同一划分。在“所有方法表现相近”的前提下，选择依据转向内部指标与计算代价：DINOv2 ViT-B/14 的 L2 特征配合 KMeans 在 10 个种子上 Silhouette 为 0.9088、stability 为 1.0，聚类仅耗时 1.85 s；L2$\to$PCA64$\to$L2 将维度压缩至 64 维后 Silhouette 升至 0.9328，而 PCA 白化与特征拼接均带来明显的性能退化。
 
-任务二的 45 个配置呈现出清晰的梯度：全局手工特征的单类 AUROC 最高只有 0.8579，冻结深度特征的单类方法达到 0.96--0.98，有监督线性分类器在冻结特征上接近饱和（主方案 3 种子 macro AUROC 1.0000、AP 1.0000、F1 0.9712、Acc 0.9838），微调 ResNet-18 与 patch 方法为 0.98--0.99。消融表明训练增强、TTA 与分数融合的收益都在噪声范围内，阈值规则才是 F1 的主要杠杆；测试集只有 102 张（30 个异常），bootstrap 区间提示 1.0000 的 AUROC 不能解读为“方法完美”。
+任务二的 45 个配置呈现出清晰的性能分层：全局手工特征的单类 AUROC 最高仅为 0.8579，冻结深度特征的单类方法达到 0.96--0.98，有监督线性分类器在冻结特征上接近饱和（主方案 3 个种子下 macro AUROC 1.0000、AP 1.0000、F1 0.9712、Acc 0.9838），微调 ResNet-18 与 patch 方法为 0.98--0.99。消融实验表明，训练增强、TTA 与分数融合的收益均在噪声范围内，阈值规则是影响 F1 的主要因素；测试集仅有 102 张图像（30 个异常样本），bootstrap 区间表明 AUROC 1.0000 不应解读为方法已无改进空间。
 
-任务三的增量建模让提升树在测试集上取得 RMSE 3.350 ppm、MAE 1.845 ppm、$R^2$ 0.9802，较持续性基线（RMSE 3.530 ppm）降低约 5.1\%。误差主要集中在浓度突变的窗口：相邻浓度变化小于 5 ppm 的 3452 个窗口 MAE 为 1.107 ppm，其余 427 个窗口的 MAE 达到 7.810 ppm，是后续改进的重点。
+任务三的增量建模使提升树在测试集上取得 RMSE 3.350 ppm、MAE 1.845 ppm、$R^2$ 0.9802，较持续性基线（RMSE 3.530 ppm）降低约 5.1\%。误差主要集中在浓度突变窗口：相邻浓度变化小于 5 ppm 的 3452 个窗口 MAE 为 1.107 ppm，其余 427 个窗口的 MAE 达 7.810 ppm，可作为后续改进的重点。
 
-任务四在只有正常样本的条件下比较了六种异常检测方法。鲁棒核密度估计以校准集 97.5\% 分位数定阈值，测试 AUROC 0.976、AP 0.803、F1 0.726（召回 0.872、精确率 0.621）；百分比标准化的 KDE 精确率更高（0.636），说明排序的改善没有转化为固定阈值下更高的 F1。第二个特征在测试集上的右尾偏移与 56 条重复正常记录提醒我们，阈值效果同时取决于分数排序与正常群体是否稳定。
+任务四在仅有正常样本的条件下比较了六种异常检测方法。鲁棒核密度估计以校准集 97.5\% 分位数确定阈值，测试 AUROC 0.976、AP 0.803、F1 0.726（召回率 0.872、精确率 0.621）；百分比标准化的 KDE 精确率更高（0.636），说明排序指标的改善未转化为固定阈值下更高的 F1。第二个特征在测试集上的右尾偏移与 56 条重复正常记录表明，阈值效果同时取决于分数排序与正常群体的稳定性。
 
-拓展一把任务二与任务四放在同一视角下：两者都需要先回答“拿谁作参照”，再回答“偏离多少才报警”。所提出的分组正常参照库、近邻打分与组内共形校准流程，把两个任务的阈值规则统一为可解释的尾部概率；校准集大小对可取值报警水平的限制以及正常群体漂移，是它落地前必须验证的两个问题。
+拓展一将任务二与任务四置于同一视角：两者均需先确定参照群体，再确定报警阈值。所提出的分组正常参照库、近邻打分与组内共形校准流程，将两个任务的阈值规则统一为可解释的尾部概率；校准集规模对可取值报警水平的限制以及正常群体漂移，是实际应用前需要验证的两个问题。
 
-本工作仍有若干局限。任务一的数据完全可分，无法据此判断哪种深度特征在更难的数据上更好；任务二的测试集小、验证集每类仅 50 张，阈值与超参数估计的方差较大，结论限于 hazelnut 与 zipper 两类，patch 热力图缺少像素级标签只能定性；任务三的 MLP 按 35 轮训练预算训练，更深的时序模型比较留作后续工作；任务四的校准分位数与阈值规则是预先固定的，未尝试按实际复核成本选择报警水平。后续工作可以在更多异常类别与像素级标注上验证任务二的方法，用交叉验证稳定阈值选择，为任务三探索对浓度突变更敏感的特征与损失函数，并在多组数据上实际运行拓展一的统一流程、检验其误报率是否接近名义水平。
+本工作仍存在若干局限。任务一的数据完全可分，无法据此判断哪种深度特征在更难的数据上表现更优；任务二的测试集较小、验证集每类仅 50 张，阈值与超参数估计的方差较大，结论限于 hazelnut 与 zipper 两类，且 patch 热力图缺少像素级标签，只能进行定性分析；任务三的 MLP 按 35 轮训练预算训练，更深的时序模型比较留作后续工作；任务四的校准分位数与阈值规则预先固定，未尝试按实际复核成本选择报警水平。后续工作可在更多异常类别与像素级标注上验证任务二的方法，通过交叉验证稳定阈值选择，为任务三探索对浓度突变更敏感的特征与损失函数，并在多组数据上实际运行拓展一的统一流程、检验其误报率是否接近名义水平。
 
 \endgroup
 

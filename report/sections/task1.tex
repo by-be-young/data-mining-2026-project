@@ -13,8 +13,8 @@
 \textbf{任务与数据。} 给定 600 张未标注的 RGB 图像 $\{\vect x_1,\dots,\vect x_{600}\}$（$N=600$），分别来自 6 个类别
 bottle、cable、leather、pill、tile、transistor（每类 100 张）。原始图像均为 PNG，分辨率不统一：cable、leather、
 transistor 为 $1024\times1024$，bottle 为 $900\times900$，tile 为 $840\times840$，pill 为 $800\times800$。
-目标是不使用任何标签信息，把 600 张图像划分为 $K=6$ 个簇，使簇结构与真实类别尽可能一致；真实类别标签
-（\texttt{cluster\_labels.json}）只在聚类结束之后用于计算评测指标，不参与特征提取、预处理、算法或超参的任何选择。
+任务目标是在不使用任何标签信息的条件下，将 600 张图像划分为 $K=6$ 个簇，使簇结构与真实类别尽可能一致；真实类别标签
+（\texttt{cluster\_labels.json}）仅在聚类结束后用于计算评测指标，不参与特征提取、预处理、算法或超参数的选择。
 
 \begin{reportdefinition}[图像无监督聚类]
 给定图像集 $\mathcal X=\{\vect x_i\}_{i=1}^{N}$、特征映射 $\phi:\mathbb R^{H\times W\times 3}\to\mathbb R^{d}$ 与簇数 $K$，
@@ -73,7 +73,7 @@ L2 归一化后的欧氏 KMeans 与余弦/球形 KMeans 等价，距离度量与
 \end{equation}
 其中 $a(i)$ 为样本 $i$ 到同簇其余样本的平均距离，$b(i)$ 为它到最近的其他簇的平均距离；$\sigma_k$ 为簇 $k$ 内样本到质心的平均距离，$B_K,W_K$ 为簇间、簇内离差矩阵，$d$ 为距离度量。Silhouette 在聚类实际使用的特征空间上计算：特征经 L2 归一化时取 cosine 距离，否则取欧氏距离。最后，对随机算法在 10 个随机种子（0--9）下重复聚类，报告各指标的均值与标准差，并以跨种子两两 ARI 的均值（stability）衡量划分稳定性。
 
-\subsection{图像特征表示}
+\subsection{数据与特征表示}
 \label{sec:task1-feature}
 
 \textbf{预处理。} 所有图像读入为 RGB，用双三次插值统一缩放到 $224\times224$（E0 像素基线缩放到 $32\times32$），深度特征再按各自模型在 ImageNet 上的均值/方差逐通道标准化。特征提取后只做无监督预处理：L2 归一化、标准化（standardize）、中心化（center）、PCA\cite{jolliffe2002} 与 PCA 白化（whitening）。主流程统一先把特征 L2 归一化为单位向量；各预处理步骤的效果在 E4 消融中单独检验。附带说明：原始分辨率与类别高度相关（$1024^2$ 覆盖 cable/leather/transistor 三类，其余三类各占一种分辨率），这属于数据集的偶然属性；本文未使用分辨率或文件名信息，全部特征只来自缩放后的图像内容。
@@ -98,10 +98,10 @@ CLIP ViT-B/16 图像编码器（\texttt{vit\_\allowbreak base\_\allowbreak patch
 DINOv2 ViT-S/14（\texttt{vit\_\allowbreak small\_\allowbreak patch14\_\allowbreak dinov2.lvd142m}，384 维）与 DINOv2 ViT-B/14（\texttt{vit\_\allowbreak base\_\allowbreak patch14\_\allowbreak dinov2.lvd142m}，768 维，85.7M 参数，主特征）\cite{oquab2024}。
 所有模型都取池化后的全局特征，L2 归一化后聚类。全部 600 张图像的整批 CPU 提取耗时为 24.4 s（ConvNeXt-Tiny）、24.5 s（ResNet-50）、26.2 s（DINOv2 ViT-S/14）、86.9 s（DINOv2 ViT-B/14）、88.8 s（ViT-B/16）与 91.6 s（CLIP ViT-B/16）。
 
-\textbf{特征与数据的匹配性。} 六类图像的差异同时体现在颜色（皮革的棕色、瓷砖的灰白斑点、药片的白色与深色背景）、纹理（皮革的细密纹路、瓷砖的高频斑点、电缆的条纹）与形状（瓶口的同心圆、三线电缆与晶体管的条状结构）上。E1 的结果印证了这一点：颜色直方图、LBP、Gabor、HOG 单独使用都把 6 类完全分开（ACC $=1.000$，表~\ref{tab:task1-features}），其中 40 维的 LBP 取得全表最高的 Silhouette（0.9384），说明局部二值纹理在类内高度一致；唯一未满分的 GLCM（ACC $=0.9267$）则说明只有 18 维全局灰度共生统计、缺少空间布局信息的特征并不稳健（错误分析见第 \ref{sec:task1-result} 节）。
-预训练深度特征在单张图上聚合了颜色、纹理、形状与语义上下文，且不依赖任何标签，因此被选作主特征：在 6 个骨干中，自监督的 DINOv2 家族在内部指标上优于全部 ImageNet 有监督骨干与 CLIP，其 768 维全局特征在 L2 归一化后呈现清晰的簇结构。
+\textbf{特征与数据的匹配性。} 六类图像的差异同时体现在颜色（皮革的棕色、瓷砖的灰白斑点、药片的白色与深色背景）、纹理（皮革的细密纹路、瓷砖的高频斑点、电缆的条纹）与形状（瓶口的同心圆、三线电缆与晶体管的条状结构）上。E1 的结果印证了这一点：颜色直方图、LBP、Gabor、HOG 单独使用均可将 6 类完全分开（ACC $=1.000$，表~\ref{tab:task1-features}），其中 40 维的 LBP 取得全表最高的 Silhouette（0.9384），说明局部二值纹理在类内高度一致；唯一未取得满分的 GLCM（ACC $=0.9267$）则表明，仅有 18 维全局灰度共生统计而缺少空间布局信息的特征不够稳健（错误分析见第 \ref{sec:task1-result} 节）。
+预训练深度特征在单张图像上聚合了颜色、纹理、形状与语义上下文，且不依赖任何标签，因此被选作主特征：在 6 个骨干中，自监督的 DINOv2 家族在内部指标上优于全部 ImageNet 有监督骨干与 CLIP，其 768 维全局特征在 L2 归一化后呈现清晰的簇结构。
 
-\subsection{方法}
+\subsection{方法设计}
 \label{sec:task1-method}
 
 \textbf{总体流程。} 算法~\ref{alg:task1-pipeline} 给出完整流水线：先对全部图像离线提取特征并缓存；再在特征上做无监督预处理与聚类（只用 $\tilde{\vect z}_i$ 与 $K=6$）；最后才读取真实标签计算外部指标。E0--E4 共 31 个配置均按“一份 YAML 配置一个实验”独立运行并落盘，互不覆盖。
@@ -127,9 +127,9 @@ DINOv2 ViT-S/14（\texttt{vit\_\allowbreak small\_\allowbreak patch14\_\allowbre
 
 \textbf{候选聚类算法。}（1）KMeans：交替执行“样本分配到最近质心”与“重算质心”，k-means++ 初始化，\texttt{n\_init=20}，\texttt{max\_iter=300}，时间 $O(NKdT)$（$T$ 为迭代轮数）。（2）GMM：用 EM 算法\cite{dempster1977}极大化式~\eqref{eq:task1-gmm}，分别取对角协方差（768 维，\texttt{n\_init=5}，\texttt{max\_iter=200}）与全协方差（需先 PCA 降到 64 维）。（3）层次聚类：Ward 连接（欧氏，式中的 $\Delta$）与 average 连接（余弦），均为确定性算法。（4）谱聚类\cite{vonluxburg2007}：RBF 核（$\gamma$ 用无标签的 median heuristic，$\gamma=1/(2\,\mathrm{median}_{i<j}\lVert\tilde{\vect z}_i-\tilde{\vect z}_j\rVert^2)$）与 kNN 图（$k=15$）两种相似图，取 $L_{\mathrm{sym}}$ 前 6 个特征向量后用 KMeans 指派。（5）过聚类 + 层次合并：先 KMeans（$K=18$）过聚类，再对 18 个质心做 Ward 合并到 6 个簇。
 
-\textbf{簇形状、复杂度与选型。} DINOv2 ViT-B/14 的 L2 特征位于单位超球面上，6 个簇紧凑且彼此远离（Silhouette 0.9088、CH 1100.9、DB 0.5162），近似球形、方差相近的几何结构与 KMeans 的簇假设吻合。实验中 KMeans、GMM-diag、GMM-full（PCA64$\to$L2）、Ward、average/cosine、Spectral-RBF、Spectral-kNN 与过聚类合并这 8 种配置在 10 个种子（确定性算法 1 次）下都收敛到同一划分（第 \ref{sec:task1-result} 节），即 6 簇结构在 DINOv2 特征空间中是自然且稳健的。因此选型主要看效率与稳健性：KMeans 最简单、10 个种子聚类仅 1.85 s、无额外超参；GMM-full 需先降到 64 维且对白化敏感（见下节）；谱聚类要做 $O(N^3)$ 特征分解与构图（10 个种子 5.95 s，是 KMeans 的 3 倍以上）且 kNN 图需要调 $k$；层次聚类需要 $O(N^2)$ 存储、不适合大规模数据。据此选择 \textbf{KMeans（k-means++，n\_init=20）} 作为主算法，主方案为 \textbf{DINOv2 ViT-B/14（L2 归一化）+ KMeans}（预注册配置 \texttt{e2\_\allowbreak dinov2\_\allowbreak vitb14\_\allowbreak kmeans}）。
+\textbf{簇形状、复杂度与选型。} DINOv2 ViT-B/14 的 L2 特征位于单位超球面上，6 个簇紧凑且彼此远离（Silhouette 0.9088、CH 1100.9、DB 0.5162），近似球形、方差相近的几何结构与 KMeans 的簇假设相吻合。实验中 KMeans、GMM-diag、GMM-full（PCA64$\to$L2）、Ward、average/cosine、Spectral-RBF、Spectral-kNN 与过聚类合并这 8 种配置在 10 个种子（确定性算法 1 次）下均收敛到同一划分（第 \ref{sec:task1-result} 节），表明 6 簇结构在 DINOv2 特征空间中具有自然性与稳健性。因此选型主要依据效率与稳健性：KMeans 最简单，10 个种子聚类仅耗时 1.85 s，且无额外超参数；GMM-full 需先降至 64 维且对白化敏感（见下节）；谱聚类需进行 $O(N^3)$ 特征分解与构图（10 个种子耗时 5.95 s，为 KMeans 的 3 倍以上），且 kNN 图需要调节 $k$；层次聚类需要 $O(N^2)$ 存储，不适合大规模数据。据此，本文选择 \textbf{KMeans（k-means++，n\_init=20）} 作为主算法，主方案为 \textbf{DINOv2 ViT-B/14（L2 归一化）+ KMeans}（预注册配置 \texttt{e2\_\allowbreak dinov2\_\allowbreak vitb14\_\allowbreak kmeans}）。
 
-\subsection{实验结果分析}
+\subsection{实验结果与分析}
 \label{sec:task1-result}
 
 \textbf{实验设置。} 环境为 Windows 11、Python 3.13.9、numpy 2.5.5、scikit-learn 1.10.0、PyTorch 2.16.0（CPU）、timm 1.0.32，无 GPU。共 31 个配置（E0--E4），每个配置的结果目录 \texttt{results/<exp\_id>/} 下保存 \texttt{config.json}, \texttt{metrics.json}, \texttt{run.log}, \texttt{cluster\_\allowbreak assignments.csv}, \texttt{label\_mapping.json} 共 5 个文件，全部 \texttt{metrics.json} 的 \texttt{git\_commit} 字段为 \texttt{0663a02}（干净重跑）。随机算法在种子 0--9 上重复，报告均值（标准差全为 0，表中略去）；层次聚类为确定性算法，只运行 seeds=[0]，stability 记为 n/a。全量汇总见 \texttt{figures/summary\_\allowbreak table.md}。
@@ -169,12 +169,12 @@ DINOv2 ViT-S/14（\texttt{vit\_\allowbreak small\_\allowbreak patch14\_\allowbre
   \label{fig:task1-feature}
 \end{figure*}
 
-\textbf{(1) 特征对比（E0--E2）：任务被饱和。} 表~\ref{tab:task1-features} 与图~\ref{fig:task1-feature} 汇总了 14 个特征配置。最醒目的现象是任务被“饱和”：除 GLCM 外，所有特征——包括最弱的 $32\times32$ 像素基线——都给出 $\mathrm{ACC}=\mathrm{NMI}=\mathrm{ARI}=1.0000$。这与“E0 作为最弱基线用于证明特征处理必要性”的预期相反，原因是本数据集 6 个类别在颜色、纹理、形状上的差异极大，连粗像素也足以分开。因此在饱和的前提下，我们改用无监督内部指标（Silhouette、CH、DB）结合维度与提取代价比较各特征：
+\textbf{（1）E0--E2 特征对比。} 表~\ref{tab:task1-features} 与图~\ref{fig:task1-feature} 汇总了 14 个特征配置。最显著的现象是任务呈现饱和：除 GLCM 外，包括最弱的 $32\times32$ 像素基线在内的所有特征均给出 $\mathrm{ACC}=\mathrm{NMI}=\mathrm{ARI}=1.0000$。这与“E0 作为最弱基线用于检验特征处理的必要性”的预期相反，原因在于本数据集 6 个类别在颜色、纹理、形状上的差异极大，连粗像素也足以将其分开。因此，在饱和前提下，本文改用无监督内部指标（Silhouette、CH、DB），并结合维度与提取代价比较各特征：
 \begin{itemize}
-  \item \textbf{E0 像素基线}：3072 维像素的 Silhouette 只有 0.6138（欧氏）；standardize$\to$PCA50$\to$L2 后升到 0.8332、维度降到 50，说明单纯降维去噪就能改善簇的紧致度，但像素空间整体仍比语义特征松散。
-  \item \textbf{E1 经典手工特征}：LBP（40 维，0.9384）$>$ Gabor（48 维，0.9083）$>$ 颜色直方图（288 维，0.8873）$>$ GLCM（18 维，0.8684）$>$ 拼接（1690 维，0.7865）$>$ HOG（1296 维，0.7614）。低维的纹理、颜色统计反而给出最紧凑的簇；把五种特征直接拼接（handcrafted）没有收益，Silhouette 降到 0.7865，说明拼接引入的冗余维度稀释了簇结构。
-  \item \textbf{E2 预训练深度特征}：DINOv2 家族最好（ViT-S/14 0.9168、ViT-B/14 0.9088）$>$ ViT-B/16（0.8990）$>$ ConvNeXt-Tiny（0.8805）$>$ ResNet-50（0.8778）$>$ CLIP ViT-B/16（0.8626）。自监督的 DINOv2 全局特征比 ImageNet 有监督骨干和对比学习 CLIP 更贴合该数据的簇结构。
-  \item \textbf{跨组比较}：内部指标最高的是 40 维 LBP（0.9384），其 Silhouette、CH（7620.3）、DB（0.3231）全部优于 768 维的 DINOv2 ViT-B/14（0.9088）；但 LBP 只是局部灰度模式的直方图，语义表达与迁移能力有限。按预注册的文献先验，主特征取 DINOv2 ViT-B/14，同时在报告中如实给出 LBP 的内部指标优势。
+  \item \textbf{E0 像素基线}：3072 维像素的 Silhouette 仅为 0.6138（欧氏）；经 standardize$\to$PCA50$\to$L2 后升至 0.8332、维度降至 50，说明单纯降维去噪即可改善簇的紧致度，但像素空间整体仍比语义特征松散。
+  \item \textbf{E1 经典手工特征}：LBP（40 维，0.9384）$>$ Gabor（48 维，0.9083）$>$ 颜色直方图（288 维，0.8873）$>$ GLCM（18 维，0.8684）$>$ 拼接（1690 维，0.7865）$>$ HOG（1296 维，0.7614）。低维的纹理、颜色统计反而给出最紧凑的簇；将五种特征直接拼接（handcrafted）并未带来收益，Silhouette 降至 0.7865，说明拼接引入的冗余维度稀释了簇结构。
+  \item \textbf{E2 预训练深度特征}：DINOv2 家族表现最佳（ViT-S/14 0.9168、ViT-B/14 0.9088）$>$ ViT-B/16（0.8990）$>$ ConvNeXt-Tiny（0.8805）$>$ ResNet-50（0.8778）$>$ CLIP ViT-B/16（0.8626）。自监督的 DINOv2 全局特征比 ImageNet 有监督骨干与对比学习 CLIP 更贴合该数据的簇结构。
+  \item \textbf{跨组比较}：内部指标最高的是 40 维 LBP（0.9384），其 Silhouette、CH（7620.3）与 DB（0.3231）均优于 768 维的 DINOv2 ViT-B/14（0.9088）；但 LBP 仅为局部灰度模式的直方图，语义表达与迁移能力有限。按照预注册的文献先验，主特征取 DINOv2 ViT-B/14，文中同时给出 LBP 在内部指标上的优势。
 \end{itemize}
 
 \begin{table*}[tbp]
@@ -207,7 +207,7 @@ DINOv2 ViT-S/14（\texttt{vit\_\allowbreak small\_\allowbreak patch14\_\allowbre
   \label{fig:task1-algo}
 \end{figure*}
 
-\textbf{(2) 算法对比（E3）：所有算法收敛到同一划分。} 表~\ref{tab:task1-algo} 与图~\ref{fig:task1-algo} 比较了 DINOv2 ViT-B/14 特征上的 9 种聚类配置。KMeans、GMM-diag、GMM-full（PCA64$\to$L2）、层次聚类（Ward、average/cosine）、谱聚类（RBF 核、kNN 图）以及“过聚类 $K=18$ + Ward 合并”共 8 种配置全部得到与 KMeans 完全相同的划分：$\mathrm{ACC}=\mathrm{NMI}=\mathrm{ARI}=1.0000$、Silhouette 0.9088、跨种子 stability 1.000。唯一失败的是对“PCA 白化后的 64 维特征”拟合 full 协方差 GMM：ACC $0.5913\pm0.1022$、Silhouette $0.0683\pm0.0099$、stability 0.313。对照 E4 中同一白化特征上的 KMeans（ACC $0.6172\pm0.0761$、Silhouette 0.0725）可以判断，失败来自白化而不是 GMM：白化把 768 维特征中方差很小的噪声方向放大到与主方向同尺度，破坏了类别流形；只用 PCA 降维而不白化（PCA64$\to$L2）时 GMM-full 立即恢复正常（ACC 1.0000，Silhouette 0.9328）。综上，在“所有算法给出相同划分”的前提下，按简单、稳定、快三个标准选择 KMeans 作为主算法（10 种子聚类 1.85 s；谱聚类 5.95 s，层次聚类 0.07--0.14 s 但需 $O(N^2)$ 存储）。
+\textbf{（2）E3 聚类算法对比。} 表~\ref{tab:task1-algo} 与图~\ref{fig:task1-algo} 比较了 DINOv2 ViT-B/14 特征上的 9 种聚类配置。KMeans、GMM-diag、GMM-full（PCA64$\to$L2）、层次聚类（Ward、average/cosine）、谱聚类（RBF 核、kNN 图）以及“过聚类 $K=18$ + Ward 合并”共 8 种配置均得到与 KMeans 完全相同的划分：$\mathrm{ACC}=\mathrm{NMI}=\mathrm{ARI}=1.0000$、Silhouette 0.9088、跨种子 stability 1.000。唯一失败的是对 PCA 白化后的 64 维特征拟合 full 协方差 GMM：ACC $0.5913\pm0.1022$、Silhouette $0.0683\pm0.0099$、stability 0.313。对照 E4 中同一白化特征上的 KMeans（ACC $0.6172\pm0.0761$、Silhouette 0.0725）可以判断，失败源于白化而非 GMM：白化将 768 维特征中方差较小的噪声方向放大至与主方向同尺度，破坏了类别流形；仅使用 PCA 降维而不白化（PCA64$\to$L2）时，GMM-full 恢复至 ACC 1.0000、Silhouette 0.9328。综上，在“所有算法给出相同划分”的前提下，依据简单、稳定与高效三项标准，本文选择 KMeans 作为主算法（10 种子聚类 1.85 s；谱聚类 5.95 s；层次聚类 0.07--0.14 s，但需 $O(N^2)$ 存储）。
 
 \begin{table*}[tbp]
   \caption{E4 预处理与融合消融（DINOv2 ViT-B/14，KMeans，10 seeds；失败行报 mean$\pm$std）。exp\_id 为 \texttt{20261221-2051\_e4\_*}，基线为 \texttt{20261221-2050\_\allowbreak e2\_\allowbreak dinov2\_\allowbreak vitb14\_\allowbreak kmeans}。}
@@ -240,7 +240,13 @@ DINOv2 ViT-S/14（\texttt{vit\_\allowbreak small\_\allowbreak patch14\_\allowbre
   \label{fig:task1-ablation}
 \end{figure*}
 
-\textbf{(3) 消融（E4）：L2 归一化与 PCA 降维有效，白化崩溃，融合无增益。} 表~\ref{tab:task1-ablation} 与图~\ref{fig:task1-ablation} 给出 DINOv2 ViT-B/14 的预处理与融合消融。（a）去掉 L2 归一化后 ACC 仍为 1.0000，但 Silhouette 从 0.9088 降到 0.7113（欧氏），说明 L2 归一化让样本落到单位球面、消除范数差异对距离的干扰，是内部指标的关键。（b）先中心化再 L2 得 0.9098，与基线持平。（c）PCA 降维（不白化、降维后再 L2）：PCA64 得全表最高内部指标 Silhouette 0.9328（CH 1502.4，DB 0.4460），PCA128 为 0.9204；前 64 个主成分已足以刻画簇结构，维度从 768 压到 64（压缩 12 倍）而精度不变，是最佳“轻量部署”变体（exp\_id \texttt{20261221-2051\_\allowbreak e4\_\allowbreak dinov2\_\allowbreak pca64\_\allowbreak l2\_\allowbreak kmeans}）。（d）白化（PCA+白化）：PCAW64 的 ACC 仅 $0.6172\pm0.0761$、Silhouette $0.0725$；PCAW128 仅 $0.4345\pm0.0441$、Silhouette $0.0188$，全部崩溃（与 E3 中 GMM-full 的失败同因）。（e）特征融合：L2(DINOv2)$\oplus$L2(CLIP)（1536 维）ACC 1.0000、Silhouette 0.8986；L2(DINOv2)$\oplus$L2(ResNet-50)（2816 维）ACC 1.0000、Silhouette 0.8968；均略低于 DINOv2 单特征（0.9088），而 CLIP 与 ResNet-50 单独使用只有 0.8626、0.8778，拼接弱特征反而引入冗余；对融合特征再做 PCA 白化同样崩溃（ACC $0.3860\pm0.0500$）。
+\textbf{（3）E4 预处理与特征融合消融。} 表~\ref{tab:task1-ablation} 与图~\ref{fig:task1-ablation} 给出 DINOv2 ViT-B/14 的预处理与融合消融结果：
+\begin{itemize}
+  \item \textbf{归一化方式}：去掉 L2 归一化后 ACC 仍为 1.0000，但 Silhouette 从 0.9088 降至 0.7113（欧氏），说明 L2 归一化使样本落到单位球面、消除范数差异对距离的干扰，是影响内部指标的关键步骤；先中心化再 L2 归一化得 0.9098，与基线持平。
+  \item \textbf{PCA 降维}：不白化、降维后再做 L2 归一化时，PCA64 取得全表最高内部指标 Silhouette 0.9328（CH 1502.4，DB 0.4460），PCA128 为 0.9204；前 64 个主成分已足以刻画簇结构，维度从 768 降至 64（压缩 12 倍）而精度不变，构成较优的轻量部署变体（exp\_id \texttt{20261221-2051\_\allowbreak e4\_\allowbreak dinov2\_\allowbreak pca64\_\allowbreak l2\_\allowbreak kmeans}）。
+  \item \textbf{PCA 白化}：PCAW64 的 ACC 仅为 $0.6172\pm0.0761$、Silhouette 为 $0.0725$；PCAW128 仅为 $0.4345\pm0.0441$、Silhouette 为 $0.0188$，性能显著退化（与 E3 中 GMM-full 的失败原因相同）。
+  \item \textbf{特征融合}：L2(DINOv2)$\oplus$L2(CLIP)（1536 维）ACC 1.0000、Silhouette 0.8986；L2(DINOv2)$\oplus$L2(ResNet-50)（2816 维）ACC 1.0000、Silhouette 0.8968；二者均略低于 DINOv2 单特征（0.9088），而 CLIP 与 ResNet-50 单独使用仅为 0.8626 与 0.8778，说明拼接较弱特征引入了冗余信息；对融合特征再做 PCA 白化同样显著退化（ACC $0.3860\pm0.0500$）。
+\end{itemize}
 
 \begin{figure}[tbp]
   \centering
@@ -258,9 +264,9 @@ DINOv2 ViT-S/14（\texttt{vit\_\allowbreak small\_\allowbreak patch14\_\allowbre
   \label{fig:task1-tsne}
 \end{figure*}
 
-\textbf{(4) 最终划分、混淆矩阵与可视化。} 图~\ref{fig:task1-confusion} 是主方案（exp\_id \texttt{20261221-2050\_\allowbreak e2\_\allowbreak dinov2\_\allowbreak vitb14\_\allowbreak kmeans}）的混淆矩阵，行已按匈牙利匹配到的类别重排：对角线全为 100、无任何错分；匹配给出 $C_0$ 对应 pill，$C_1$ 对应 transistor，$C_2$ 对应 leather，$C_3$ 对应 bottle，$C_4$ 对应 tile，$C_5$ 对应 cable。图~\ref{fig:task1-tsne} 是同一特征的 t-SNE 嵌入\cite{vandermaaten2008}（perplexity=30）：左图（预测簇）与右图（真实类别）逐点一致，6 个类别各自成岛、岛间无重叠，直观说明簇结构完全对应真实类别。
+\textbf{（4）最终划分、混淆矩阵与可视化。} 图~\ref{fig:task1-confusion} 为主方案（exp\_id \texttt{20261221-2050\_\allowbreak e2\_\allowbreak dinov2\_\allowbreak vitb14\_\allowbreak kmeans}）的混淆矩阵，行已按匈牙利匹配到的类别重排：对角线全为 100，无任何错分；匹配结果为 $C_0$ 对应 pill，$C_1$ 对应 transistor，$C_2$ 对应 leather，$C_3$ 对应 bottle，$C_4$ 对应 tile，$C_5$ 对应 cable。图~\ref{fig:task1-tsne} 为同一特征的 t-SNE 嵌入\cite{vandermaaten2008}（perplexity=30）：左图（预测簇）与右图（真实类别）逐点一致，6 个类别各自成簇、簇间无重叠，直观表明聚类结构完全对应真实类别。
 
-\textbf{(5) 错误分析。} 31 个配置中只有 GLCM（18 维）没有满分：ACC 0.9267、NMI 0.9262、ARI 0.8651（exp\_id \texttt{20261221-2050\_\allowbreak e1\_\allowbreak glcm\_\allowbreak kmeans}）。它的混淆矩阵显示其余 5 类各 100\% 正确，唯独 pill 被拆成两半：44 张并入 bottle 簇，另外 56 张单独成一个簇。pill（白色药片）与 bottle（深色背景上的同心圆瓶口）的表面都较光滑、灰度共生统计相近，18 维 GLCM 只保留全局灰度共现属性、没有空间布局信息，于是把药片的平滑表面与瓶口的平滑区域混为一谈。这一失败从反面说明：稳健的判别力需要能描述空间结构或语义的特征（HOG、LBP、DINOv2 都能正确处理 pill/bottle）。
+\textbf{（5）错误分析。} 31 个配置中仅 GLCM（18 维）未取得满分：ACC 0.9267、NMI 0.9262、ARI 0.8651（exp\_id \texttt{20261221-2050\_\allowbreak e1\_\allowbreak glcm\_\allowbreak kmeans}）。其混淆矩阵显示其余 5 类均 100\% 正确，唯独 pill 被拆分为两部分：44 张并入 bottle 簇，另外 56 张单独成簇。pill（白色药片）与 bottle（深色背景上的同心圆瓶口）表面均较平滑、灰度共生统计相近，18 维 GLCM 仅保留全局灰度共现属性、缺少空间布局信息，因而难以区分药片平滑表面与瓶口平滑区域。这一失败从反面说明，稳健的判别能力需要能够描述空间结构或语义的特征（HOG、LBP 与 DINOv2 均能正确处理 pill/bottle）。
 
-\textbf{结论与推荐。}（i）本数据集的 6 类聚类高度饱和：几乎所有合理特征（含 $32\times32$ 像素基线）与全部四类聚类算法都达到 $\mathrm{ACC}=\mathrm{NMI}=\mathrm{ARI}=1.0000$，方法优劣只能通过无监督内部指标、稳定性与代价来区分。（ii）预注册主方案 \textbf{DINOv2 ViT-B/14（L2）+ KMeans} 在 10 个种子下稳定取得 ACC/NMI/ARI 1.0000、Silhouette 0.9088、stability 1.0，是推荐配置；若追求更紧凑的簇与更低维度，推荐变体 \textbf{L2$\to$PCA64$\to$L2 + KMeans}（64 维，Silhouette 0.9328，ACC 1.0000）。（iii）所有结论均来自无监督指标与预注册先验：真实标签只在聚类结束后用于评估与错误分析（post-hoc），未参与任何特征、预处理、算法或超参的选择。
+\textbf{结论与推荐。} （i）本数据集的 6 类聚类高度饱和：几乎所有合理特征（含 $32\times32$ 像素基线）与全部四类聚类算法均达到 $\mathrm{ACC}=\mathrm{NMI}=\mathrm{ARI}=1.0000$，方法优劣只能通过无监督内部指标、稳定性与计算代价区分。（ii）预注册主方案 \textbf{DINOv2 ViT-B/14（L2）+ KMeans} 在 10 个种子下稳定取得 ACC/NMI/ARI 1.0000、Silhouette 0.9088、stability 1.0，为推荐配置；若追求更紧凑的簇与更低维度，推荐变体 \textbf{L2$\to$PCA64$\to$L2 + KMeans}（64 维，Silhouette 0.9328，ACC 1.0000）。（iii）全部结论均来自无监督指标与预注册先验：真实标签仅在聚类结束后用于评估与错误分析（post-hoc），未参与任何特征、预处理、算法或超参数的选择。
 \endgroup
