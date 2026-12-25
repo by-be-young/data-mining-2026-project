@@ -6,7 +6,7 @@
 - 林绍宁（学号 24373146，软件学院）
 - `\shortauthors{吴昌骏、林绍宁}`
 
-> 模板作者区已按本组两位成员配置；正文示例段落仍为课程模板占位内容，整合时替换。
+> 模板作者区已按本组两位成员配置；正文示例段落已由最终稿替换。
 
 ## 编译
 
@@ -37,7 +37,7 @@ cd report
 > pdflatex -no-shell-escape -interaction=nonstopmode -halt-on-error -output-directory=build-course-report course-report.tex
 > ```
 >
-> 已验证模板可编译通过（5 页占位内容 PDF）。也可直接用 Overleaf（pdfLaTeX，Main document 为 `course-report.tex`）。
+> 已验证模板可编译通过（当前最终稿 26 页 PDF）。也可直接用 Overleaf（pdfLaTeX，Main document 为 `course-report.tex`）。
 
 - 构建产物：`report/build-course-report/`（缓存/辅助文件）与 `report/course-report.pdf`，均被 `.gitignore` 忽略，不提交。
 - Overleaf：上传 `report/` 目录内容，Compiler 选 pdfLaTeX，Main document 选 `course-report.tex`。

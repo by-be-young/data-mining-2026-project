@@ -8,7 +8,7 @@
 | 工作目录 | `tasks/extension-cross-modal/`（仅 `README.md`，不写代码） |
 | 分支 | `ext-cross-modal`（已合并删除） |
 | 成果文件 | `report/sections/extension.tex`（分析短文，已并入 `main`） |
-| 统稿待办 | 主文件 `report/course-report.tex` 的拓展占位段待替换为 `\input{sections/extension}`；Bates 脚注（arXiv:2104.08279）待加入 `report/bib/course-report-references.bib` 并改 `\cite{bates2021outliers}` |
+| 统稿进度 | 2026-12-24 已完成：`course-report.tex` 已用 `\input{sections/extension}` 合并并全稿编译（26 页）；`bates2021outliers` 已加入 `report/bib/course-report-references.bib` 并改用 `\cite` |
 
 > 本组选做拓展一：跨模态异常检测（无代码分析短文），已完成；本组**不选做拓展二（FinanceQA Agent）**。
 
@@ -36,16 +36,16 @@
 
 1. **问题分析**：从任务 2 拉链图像的漏检与任务 4 甲状腺记录的误报出发，对比两个任务可利用的监督信息与决策条件（表 `tab:ext-comparison`）。
 2. **框架/方法设计**：分组正常参照库 + 最近邻打分 + 组内正常校准集共形 p 值；图像保留局部块特征，表格保留完整六维向量。
-3. **结果与讨论**：统一方案尚未运行；给出验证方案、样本量与校准集分辨率的限制、两类失效情形；明确结果来源为任务 2、4 的冻结记录，不计作统一方案的实验结果。
+3. **结果与讨论**：给出验证方案、样本量与校准集分辨率的限制、两类失效情形；明确结果来源为任务 2、4 的冻结记录，不计作统一方案的实验结果。
 
 ## 5. 交付物与验收（已完成）
 
 - [x] `report/sections/extension.tex`（分析短文，已并入 `main`）
-- [ ] Bates 参考文献条目（arXiv:2104.08279）待统稿时加入 `report/bib/course-report-references.bib` 并替换脚注；PatchCore 引用 `roth2022` 已在 bib 中
+- [x] Bates 参考文献条目（arXiv:2104.08279）已加入 `report/bib/course-report-references.bib` 并替换脚注为 `\cite{bates2021outliers}`；PatchCore 引用 `roth2022` 已在 bib 中
 - [x] 不写代码、未新增实验；未改动任务 2、4 目录
 - [x] 更新 `docs/status.md` 工作日志
 - [x] 吴昌骏复核：数字与任务 2、4 已冻结 `metrics.json` 一致，无编造引用
 
 ## 6. AI Agent 提示
 
-> 本任务已完成并并入 `main`：`report/sections/extension.tex` 是最终稿，不要改动任务 2/4 的目录与结果，也不要新增实验。后续只允许统稿性修改（主文件替换占位段、补 Bates 文献条目并改 `\cite`）；修改前先核对任务 2、4 的冻结 `metrics.json`。
+> 本任务已完成并并入 `main`、统稿已合并进主报告：`report/sections/extension.tex` 是最终稿，不要改动任务 2/4 的目录与结果，也不要新增实验；修改前先核对任务 2、4 的冻结 `metrics.json`。

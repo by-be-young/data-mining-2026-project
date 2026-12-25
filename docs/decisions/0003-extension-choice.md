@@ -41,4 +41,4 @@
 
 - 林绍宁撰写 `report/sections/extension.tex`（《拓展一：跨模态异常检测》：分组正常参照库 + 最近邻打分 + 组内共形校准），开 PR #5；吴昌骏复核并 Approve 后 Squash merge 到 `main`（`228296f`），远程分支 `ext-cross-modal` 已删除。
 - 未写代码、未新增实验，只引用任务 2、4 冻结结果（`20261222-1634_e2_dinov2_vits14_logreg`、`20261221-2123_thyroid`）。
-- 遗留统稿待办：主文件 `report/course-report.tex` 的拓展占位段替换为 `\input{sections/extension}`；Bates 脚注（arXiv:2104.08279）加入 `report/bib/` 并改 `\cite{bates2021outliers}`。见 `docs/status.md`。
+- 统稿已完成（2026-12-24）：主文件 `report/course-report.tex` 已用 `\input{sections/extension}` 合并拓展一；Bates 条目（arXiv:2104.08279）已作为 `bates2021outliers` 加入 `report/bib/course-report-references.bib` 并改 `\cite`；全稿 26 页编译通过。

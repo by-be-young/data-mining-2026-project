@@ -18,4 +18,4 @@
 - 数字必须与 `tasks/<task>/results/<exp_id>/metrics.json` 一致，并在正文/表注注明 `exp_id`。
 - 初稿建议 12/23 完成，12/25 定稿；通过任务分支 PR 合入。
 
-当前状态（2026-12-24）：五个章节文件（`task1.tex`–`task4.tex`、`extension.tex`）均已合入 `main`；主文件 `course-report.tex` 仍为模板占位稿，待统稿时用 `\input` 合并。
+当前状态（2026-12-24）：五个章节文件（`task1.tex`–`task4.tex`、`extension.tex`）均已合入 `main`；主文件 `course-report.tex` 已完成统稿并用 `\input` 合并五个章节，pdfLaTeX + BibTeX 三遍编译为 26 页（0 错误、0 Overfull、无未解析引用）。

@@ -18,10 +18,10 @@
 
 ## 报告整合
 
-统稿时用 `\input{sections/extension}` 替换主文件 `report/course-report.tex` 中拓展任务的整段占位内容（当前 `main` 上主文件仍为占位稿）。章节已包含节标题和 `sec:extension` 标签。
+主文件 `report/course-report.tex` 已用 `\input{sections/extension}` 合并本章节（2026-12-24 统稿）。章节已包含节标题和 `sec:extension` 标签。
 
-局部特征库引用已有的 [Roth 等，CVPR 2022](https://arxiv.org/abs/2106.08265)（`roth2022`，已在 bib 中）。校准方法引用 [Bates 等，Testing for Outliers with Conformal p-values](https://arxiv.org/abs/2104.08279)，目前以脚注给出；统稿时把 PR 附带的 BibTeX 条目加入 `report/bib/course-report-references.bib`（`bates2021outliers`）并用 `\cite` 替换脚注。
+局部特征库引用已有的 [Roth 等，CVPR 2022](https://arxiv.org/abs/2106.08265)（`roth2022`，已在 bib 中）。校准方法引用 [Bates 等，Testing for Outliers with Conformal p-values](https://arxiv.org/abs/2104.08279)，已作为 `bates2021outliers` 加入 `report/bib/course-report-references.bib` 并在 `extension.tex` 中用 `\cite` 引用。
 
 ## 排版复核
 
-2026-12-22 在主报告副本中替换拓展占位段，用 pdfLaTeX、BibTeX、pdfLaTeX 两遍完成编译。核对第 5 页，两个实验编号均在栏内，三处段落标题由 acmart 自动补句点。占位稿的附录分工表仍跨页，统稿后需重新检查。
+2026-12-22 在主报告副本中用 pdfLaTeX、BibTeX、pdfLaTeX 两遍完成编译（核对两个实验编号均在栏内、三处段落标题单句点）。2026-12-24 全稿统稿编译（26 页，0 Overfull、无未解析引用）后复查：拓展一章节与附录分工表均排版完整。

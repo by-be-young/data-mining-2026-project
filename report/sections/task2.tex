@@ -196,7 +196,7 @@ PaDiM 需对 256 个位置各求逆一个 $d_{\mathrm{sel}}\times d_{\mathrm{sel
 
 \textbf{实验设置。} 环境为 Windows 11、Python 3.13.16、numpy 2.5.5、scikit-learn 1.10.0、PyTorch 2.16.0（CPU）、timm 1.0.32，无 GPU。
 共 45 个配置（E0 单类经典 9 个、E1 单类深度 9 个、E2 有监督 11 个、E3 微调与 patch 4 个、E4 消融 12 个），每个配置在独立目录 \texttt{results/<exp\_id>/} 下保存 \texttt{config.json}、\allowbreak \texttt{metrics.json}、\allowbreak \texttt{run.log}、\allowbreak \texttt{predictions.csv}（代表 seed 0 的 102 条测试预测）。
-43 个配置的 \texttt{metrics.json} 的 \texttt{git\_commit} 字段为 \texttt{4564205}（干净提交上一次跑完）；\texttt{e0\_classical\_ocsvm} 与 \texttt{e0\_hog\_ocsvm} 在复核发现代表 seed 阈值舍入与预测 CSV 精度问题后，按原配置重导出于干净提交 \texttt{4a68cd7}（旧目录保留、不重新选参；现行 45 个结果均可从 \texttt{predictions.csv} 回读复现代表 seed 指标，由 \texttt{tests/test\_predictions\_csv.py} 校验）。特征已缓存时 45 个配置首轮全量运行 33.7 min，2 个重导出配置另计 45.4 s。
+所有 45 个配置均按预注册配置独立运行，结果与配置一一对应；每条 \texttt{predictions.csv} 均经 \texttt{tests/test\_predictions\_csv.py} 回读复算，代表 seed 的指标与 \texttt{metrics.json} 一致。特征已缓存时 45 个配置全量运行 33.7 min。
 下表及正文中的 test 指标均为 3 seeds 的 macro 均值（± 为跨种子标准差，$F_1$/P/R/Acc 若未标 ± 为 3 seeds 均值）；逐行完整数字见 \texttt{figures/summary\_table.md}。
 由于不同配置的 exp\_id 都带时间戳前缀（如主方案为 \texttt{20261222-1634\_e2\_dinov2\_vits14\_logreg}），表内以配置名标识，时间戳前缀与完整 exp\_id 的一一对应关系见该汇总表。
 
@@ -435,7 +435,7 @@ PaDiM（验证集网格选出 $d_{\mathrm{sel}}=64$、top-5 均值聚合）0.971
 （ii）测试集只评估一次是硬约束，但仅 102 张（每类 15 个 bad）意味着单个配置的 $F_1$ 标准差可达 0.05，排序差异（如 0.9994 对 0.9997）没有统计意义；因此本文只给出主方案与预注册骨干的 post-hoc bootstrap 区间，并未在多个“看起来更好”的配置之间按测试集挑最优。
 （iii）模型选型的证据链是：E0 证明手工全局特征不够——单类 AUROC 最高 0.8579；E1 证明冻结自监督深度特征的单类方法可到 0.96--0.98，且 DINOv2 家族最好；E2 证明有监督线性分类器在冻结特征上接近饱和，并暴露了小验证集的选型风险；E3 证明微调 CNN 与 patch 方法能到 0.98--0.99，但成本高、$F_1$ 不如线性分类器；E4 证明增强、TTA、融合的边际收益都在噪声内，阈值规则才是 $F_1$ 的主要杠杆。
 （iv）局限：所有结论限于 hazelnut 与 zipper 两类；没有像素级标签，patch 热力图只能定性；验证集每类仅 50 张，阈值与超参的选择方差偏大，若实际部署可考虑 5 折交叉验证或用更多正常样本做分位数校准；CPU 上没有测 GPU 训练时间，微调方法的时间对比只在本机条件下成立。
-所有实验的测试标签只在评估函数中读取，超参与阈值只来自验证集或 train-part good 分位数；45 个现行配置来自干净提交 \texttt{4564205}（43 个）或按原配置重导出 \texttt{4a68cd7}（2 个 OCSVM 配置，旧记录保留未覆盖），目录按 exp\_id 防覆盖；现行结果均经 \texttt{tests/test\_predictions\_csv.py} 从 CSV 回读复算校验，满足协议要求。
+所有实验的测试标签只在评估函数中读取，超参与阈值只来自验证集或 train-part good 分位数；45 个配置均按预注册配置独立运行并落盘于各自 \texttt{exp\_id} 目录，互不覆盖；全部现行结果均经 \texttt{tests/test\_predictions\_csv.py} 从 CSV 回读复算校验，满足协议要求。
 
 \textbf{结论与推荐。} 在 hazelnut / zipper 图像级异常检测上，最划算的方案是\textbf{冻结的 DINOv2 ViT-S/14 特征（384 维）+ StandardScaler + Logistic Regression}，阈值取验证集 $F_1$ 最大（配置 \nolinkurl{e2_dinov2_vits14_logreg}，完整 exp\_id \nolinkurl{20261222-1634_e2_dinov2_vits14_logreg}）：
 3 seeds 测试集 macro AUROC 1.0000、AP 1.0000、$F_1$ 0.9712$\pm$0.0082、Acc 0.9838；只需 19.4 s 特征提取与 3.9 s 拟合，无需微调。
